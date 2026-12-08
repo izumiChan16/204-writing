@@ -3,12 +3,15 @@ set -euo pipefail
 
 # ==============================================================================
 # 一页写作 · 1Panel 自动拉取 GitHub 源码并构建部署脚本
-# 对齐生产发版流程：独立发布记录对比 -> 变更才构建 -> 先推静态资源 -> 原子切换入口 HTML
+# 自动识别当前仓库目录，兼容非 root 用户仓库 + 1Panel(root) 计划任务权限
 # ==============================================================================
+
+SCRIPT_DIR=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
+DEFAULT_REPO_DIR=$(cd "$SCRIPT_DIR/../.." && pwd)
 
 REPO_URL="${REPO_URL:-https://github.com/izumiChan16/204-writing.git}"
 BRANCH="${BRANCH:-main}"
-REPO_DIR="${REPO_DIR:-/opt/204-writing}"
+REPO_DIR="${REPO_DIR:-$DEFAULT_REPO_DIR}"
 SITE_INDEX_DIR="${SITE_INDEX_DIR:-}"
 STATE_FILE="${STATE_FILE:-${REPO_DIR}/.last-deployed-commit}"
 NPM_REGISTRY="${NPM_REGISTRY:-https://registry.npmmirror.com}"
@@ -34,6 +37,10 @@ log() {
 fail() {
   printf '[%s] [ERROR] %s\n' "$(date '+%Y-%m-%d %H:%M:%S')" "$*" >&2
   exit 1
+}
+
+run_git() {
+  git -c "safe.directory=${REPO_DIR}" -C "$REPO_DIR" "$@"
 }
 
 # 1. 校验必填站点目录环境变量
@@ -64,7 +71,7 @@ trap cleanup EXIT INT TERM
 
 # 3. 拉取代码并对比「上次成功发布的提交」
 if ! command -v git >/dev/null 2>&1; then
-  fail "服务器未安装 git，请先安装 git（如 apt install -y git 或 yum install -y git）。"
+  fail "服务器未安装 git，请先安装 git（如 apt install -y git）。"
 fi
 
 LAST_DEPLOYED_SHA=""
@@ -80,17 +87,44 @@ if [ ! -d "$REPO_DIR/.git" ]; then
   log "首次克隆仓库 ($BRANCH)：$REPO_URL -> $REPO_DIR"
   mkdir -p "$(dirname "$REPO_DIR")"
   git clone --branch "$BRANCH" --depth 1 "$REPO_URL" "$REPO_DIR"
-  REMOTE_SHA=$(git -C "$REPO_DIR" rev-parse HEAD)
+  REMOTE_SHA=$(run_git rev-parse HEAD)
 else
-  log "检查远端更新 ($BRANCH)..."
-  git -C "$REPO_DIR" fetch origin "$BRANCH" --depth 1
-  REMOTE_SHA=$(git -C "$REPO_DIR" rev-parse "origin/$BRANCH")
-  git -C "$REPO_DIR" reset --hard "origin/$BRANCH" >/dev/null
+  log "检查远端更新 ($BRANCH) | 仓库：$REPO_DIR"
+  run_git fetch origin "$BRANCH" --depth 1
+  REMOTE_SHA=$(run_git rev-parse "origin/$BRANCH")
+  run_git reset --hard "origin/$BRANCH" >/dev/null
 fi
+
+REPO_UID=$(stat -c '%u' "$REPO_DIR" 2>/dev/null || id -u)
+REPO_GID=$(stat -c '%g' "$REPO_DIR" 2>/dev/null || id -g)
+CURRENT_UID=$(id -u)
+
+restore_repo_ownership() {
+  if [ "$CURRENT_UID" = "0" ] && [ "$REPO_UID" != "0" ]; then
+    for target in \
+      "$REPO_DIR/.git" \
+      "$REPO_DIR/web/dist" \
+      "$REPO_DIR/web/node_modules" \
+      "$REPO_DIR/web/src/data/generated" \
+      "$PNPM_STORE_DIR"; do
+      if [ -e "$target" ]; then
+        chown -R "${REPO_UID}:${REPO_GID}" "$target"
+      fi
+    done
+    case "$STATE_FILE" in
+      "$REPO_DIR"/*)
+        if [ -e "$STATE_FILE" ]; then
+          chown "${REPO_UID}:${REPO_GID}" "$STATE_FILE"
+        fi
+        ;;
+    esac
+  fi
+}
 
 SHORT_NEW=$(printf '%.7s' "$REMOTE_SHA")
 
 if [ "$LAST_DEPLOYED_SHA" = "$REMOTE_SHA" ] && [ "$FORCE_BUILD" != "1" ] && [ -f "$SITE_INDEX_DIR/index.html" ]; then
+  restore_repo_ownership
   log "[SKIP] 上次成功发布提交 ($SHORT_NEW) 已是最新，且站点 index.html 存在，跳过本次构建。"
   exit 0
 fi
@@ -131,16 +165,19 @@ else
   docker run --rm \
     -e NODE_OPTIONS="--max-old-space-size=1536" \
     -e npm_config_registry="$NPM_REGISTRY" \
+    -e NPM_CONFIG_PREFIX="/pnpm-store/npm-global" \
+    -e HOME="/tmp" \
     -v "$REPO_DIR:/workspace" \
     -v "$PNPM_STORE_DIR:/pnpm-store" \
     -w /workspace/web \
     "$NODE_IMAGE" \
-    sh -c "npm i -g pnpm@${PNPM_VERSION} --registry=${NPM_REGISTRY} && pnpm install --frozen-lockfile --store-dir /pnpm-store --registry=${NPM_REGISTRY} && pnpm build"
+    sh -c "export PATH=\"/pnpm-store/npm-global/bin:\$PATH\"; command -v pnpm >/dev/null 2>&1 || npm i -g pnpm@${PNPM_VERSION} --registry=${NPM_REGISTRY}; pnpm install --frozen-lockfile --store-dir /pnpm-store --registry=${NPM_REGISTRY} && pnpm build"
 fi
 
 # 5. 零中断发布：先复制静态资源 -> 再原子切换 index.html -> 最后清理旧哈希文件（保护 .well-known）
 DIST_DIR="$REPO_DIR/web/dist"
 if [ ! -f "$DIST_DIR/index.html" ]; then
+  restore_repo_ownership
   fail "构建产物缺失：$DIST_DIR/index.html 未生成（未更新发布记录 $STATE_FILE，下次任务将自动重试）。"
 fi
 
@@ -166,9 +203,10 @@ if [ -d "$SITE_INDEX_DIR/assets" ] && [ -d "$DIST_DIR/assets" ]; then
   done
 fi
 
-# 6. 全部成功后才记录本次发布 commit SHA
+# 6. 全部成功后记录本次发布 commit SHA，并恢复非 root 用户对仓库目录的属主
 mkdir -p "$(dirname "$STATE_FILE")"
 printf '%s\n' "$REMOTE_SHA" > "$STATE_FILE"
+restore_repo_ownership
 
 END_TS=$(date +%s)
 ELAPSED=$((END_TS - START_TS))

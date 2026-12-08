@@ -3,6 +3,8 @@ web/node_modules/
 web/dist/
 web/dist-release.zip
 web/src/data/generated/
+.last-deployed-commit
+.pnpm-store/
 *.tgz
 *.local
 

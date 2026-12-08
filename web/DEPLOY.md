@@ -68,47 +68,45 @@
    }
    ```
 
-### 3. 在服务器首次 clone 并配置独立发布脚本
-SSH 登录腾讯云服务器，先执行一次初始化：
+### 3. 在服务器用户目录 clone 并配置独立发布脚本
+SSH 登录腾讯云服务器（非 root 用户完全不需要动 `/opt`），直接放在你自己的项目目录：
 
 ```bash
-# 1) 首次克隆代码到独立目录（Private 仓库换用 git@github-204-writing:...）
-git clone --branch main --depth 1 https://github.com/izumiChan16/204-writing.git /opt/204-writing
+# 1) 克隆代码到你的项目目录（Private 仓库换用 git@github-204-writing:...）
+mkdir -p /home/ubuntu/kaoyan_projects
+git clone --branch main --depth 1 https://github.com/izumiChan16/204-writing.git /home/ubuntu/kaoyan_projects/204-writing
 
 # 2) 创建本项目独立的发布入口脚本（把站点目录换成你第 2 步的真实路径）
-mkdir -p /opt/scripts
-cat << 'EOF' > /opt/scripts/deploy-204-writing.sh
+cat << 'EOF' > /home/ubuntu/kaoyan_projects/deploy-204-writing.sh
 #!/usr/bin/env bash
 set -euo pipefail
 
-export REPO_DIR="/opt/204-writing"
+export REPO_DIR="/home/ubuntu/kaoyan_projects/204-writing"
 export SITE_INDEX_DIR="/opt/1panel/apps/openresty/openresty/www/sites/你的站点名/index"
-export STATE_FILE="/opt/scripts/.last-deployed-204-writing"
+export STATE_FILE="/home/ubuntu/kaoyan_projects/.last-deployed-204-writing"
 
 bash "${REPO_DIR}/web/scripts/1panel-deploy.sh" "$@"
 EOF
-chmod +x /opt/scripts/deploy-204-writing.sh
-
-# 3) 手动跑通首次构建发布，核对站点是否立即生效
-bash /opt/scripts/deploy-204-writing.sh
+chmod +x /home/ubuntu/kaoyan_projects/deploy-204-writing.sh
 ```
 
 > **核心发布脚本 [1panel-deploy.sh](scripts/1panel-deploy.sh) 的发布保障**：
+> - 自动识别脚本所在仓库目录，并自动通过 `safe.directory` 与属主恢复（`chown`）兼容 **1Panel 计划任务（root 身份）操作 `ubuntu` 用户的仓库目录**，不会引发 Git 权限报错或锁死 `ubuntu` 用户权限；
 > - 对比 `origin/main` 与独立发布记录 `STATE_FILE`：只有存在新提交（或上次构建失败未写入记录）才执行构建；
-> - 优先用宿主机 Node >= 20 + pnpm，若宿主机未安装则自动调用 1Panel 的 Docker（`node:22-alpine` + 持久化 `.pnpm-store` 缓存 + `npmmirror` 源）编译；
+> - 优先用宿主机 Node >= 20 + pnpm，若宿主机未安装则自动调用 1Panel 的 Docker（`node:22-alpine` + 持久化 `.pnpm-store` 缓存全局 `pnpm` 与依赖 + `npmmirror` 源）编译；
 > - 零中断原子发布：**先复制 `assets/` 等新静态资源 → 再通过临时文件 `mv -f` 原子切换 `index.html` → 最后清理已淘汰的旧哈希文件**（绝不触碰 `.well-known` 证书目录）；
 > - 全部完成后才把最新 commit SHA 写入 `STATE_FILE`。
 
-### 4. 在 1Panel 添加 Shell 计划任务
+### 4. 在 1Panel 添加 Shell 计划任务并首次执行
 1. 打开 1Panel 左侧 **「计划任务」→「创建计划任务」**；
 2. **任务类型**：`Shell 脚本`；**执行节点**：设为主机执行；
 3. **任务名称**：`204-writing 自动构建发布`；
 4. **执行周期**：Cron 填 `*/5 * * * *`（每 5 分钟检查一次；无新提交时 1 秒跳过，有新提交时自动拉取并发布）；
 5. **脚本内容**：
    ```bash
-   bash /opt/scripts/deploy-204-writing.sh
+   bash /home/ubuntu/kaoyan_projects/deploy-204-writing.sh
    ```
-6. 保存后随时可在计划任务列表点击 **「执行」** 立即发布，或在 **「日志」** 中查看每次检查、构建与发布详情。
+6. 保存后，直接在计划任务列表点击 **「执行」** 即可完成首次拉取构建与上线（因为 1Panel 站点目录通常归属 root，在面板点「执行」最省心；如果要在 SSH 终端手动测试可加 `sudo bash /home/ubuntu/kaoyan_projects/deploy-204-writing.sh`）。每次结果均可在 **「日志」** 中查看。
 
 ---
 
@@ -116,7 +114,7 @@ bash /opt/scripts/deploy-204-writing.sh
 
 - **强制忽略 commit 对比重新构建一次**：
   ```bash
-  bash /opt/scripts/deploy-204-writing.sh --force
+  sudo bash /home/ubuntu/kaoyan_projects/deploy-204-writing.sh --force
   ```
 - **Docker 镜像加速**（若首次使用 Docker 拉取 `node:22-alpine` 较慢）：在 1Panel **「容器 → 配置 → 镜像加速」** 配置腾讯云内网镜像源即可。
 
