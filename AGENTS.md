@@ -116,10 +116,11 @@
 - 明确要求用户在当前练习文档的 `Draft 2` 区域完成订正，默认采用**「一稿底稿手术法」**（Day 4 共识，杜绝无效硬默写带来的卡壳与新错）：
   - **常规情况（无论硬伤几处，只要未严重跑题）**：直接把自己的 `Draft 1` 复制粘贴到 `Draft 2` 区域，**逐处亲手修改标红的错点 + 从定稿中自选吸收 1–2 个喜欢的表达**，不要求从空白硬背默写，也不盲目全文照抄；
   - **仅当出现严重跑偏/漏整条要点时**：才要求重新组织该段主干。
-- 用户提交二稿后，复核至**语法硬伤清零**，再执行三项收口：
+- 用户提交二稿后，复核至**语法硬伤清零**，再执行四项收口：
   1. 更新 [logs/progress.md](logs/progress.md) 中当天的「一稿硬伤数」「二稿清零」与「当日复盘要点」；
   2. 将本地 [logs/grammar-errors.md](logs/grammar-errors.md) 及 Notion `作文踩坑` 中已改正的条目标记 `已清零 = __YES__`；
-  3. 按第 7 节铁律，把本次二稿提炼出的可复用好句/自写范段精准归位到 Notion `作文复习材料` 的对应板块槽位中。
+  3. 按第 7 节铁律，把本次二稿提炼出的可复用好句/自写范段精准归位到 Notion `作文复习材料` 的对应板块槽位中；
+  4. **当日训练全部结束时，按第 8 节铁律同步更新网站（`web/`）**：写入当日新坑、收束模板变化、同步采用对应模板的范文，并执行本地预构建验证。
 
 ---
 
@@ -167,6 +168,31 @@
 - **页面内置精准锚点槽位清单**：
   - 大作文首段：`【实战沉淀｜多选柱图】`、`【实战沉淀｜单选饼图】`、`【实战沉淀｜动态趋势】`、`【实战沉淀｜二维表格】`
   - 大作文中段：`【实战沉淀｜视角 1】`、`【实战沉淀｜视角 2】`、`【实战沉淀｜视角 3】`、`【实战沉淀｜视角 4】`、`【实战沉淀｜视角 5】`
-  - 大作文尾段：`【实战沉淀｜尾段-正向】`、`【实战沉淀｜尾段-建议】`
+  - 大作文尾段：`【实战沉淀｜尾段-正向】`、`【实战沉淀｜尾段-建议】`、`【实战沉淀｜尾段-个人平衡】`
   - 小作文各功能：`【实战沉淀｜小作文-邀请活动】`、`【实战沉淀｜小作文-建议推荐】`、`【实战沉淀｜小作文-计划征询】`、`【实战沉淀｜小作文-社交回复】`、`【实战沉淀｜小作文-道歉改期】`、`【实战沉淀｜小作文-投诉维权】`、`【实战沉淀｜小作文-Notice】`
   - 考前标杆定稿库：`【定稿精选｜Part A 友善自然档】`、`【定稿精选｜Part A 礼貌正式档】`、`【定稿精选｜Part A Notice】`、`【定稿精选｜Part B 多选柱状图】`、`【定稿精选｜Part B 单选饼图】`、`【定稿精选｜Part B 动态趋势图】`、`【定稿精选｜Part B 二维表格】`
+
+---
+
+## 8. 每日结束训练后网站（`web/`）同步与发布铁律
+
+> **核心目标**：确保网站永远与当日最新实战保持 100% 同源，绝不再出现“笔记/模板已升级，但网站还停留在旧版本”的割裂。每天训练收口（当日任务二稿清零）后，AI 必须自动完成以下 4 步网站同步：
+
+### 8.1 写入当日新坑（错题库 + 排雷题 + 拼写盲打）
+1. **自动同步错题与白名单**：已更新的 [logs/grammar-errors.md](logs/grammar-errors.md)（新坑登记、红榜与当日白名单）与 [logs/progress.md](logs/progress.md) 会在构建时通过 [web/scripts/sync-content.mjs](web/scripts/sync-content.mjs) 自动生成 `errors.json` 与 `progress.json`；
+2. **典型新坑进判错题库**：将当日暴露的典型语法/审题/搭配新坑追加为新题写入 [web/src/data/judge-drills.ts](web/src/data/judge-drills.ts)（`JUDGE_DRILLS`），并在对应模板卡的 `pitfallNotes` 中补写排雷锚点；
+3. **高危手滑拼写进盲打词库**：将当日关掉拼写提示后新暴露的高频拼错词去重追加到 [web/src/data/flashcards.ts](web/src/data/flashcards.ts) 的 `HIGH_RISK_SPELLING_WORDS`。
+
+### 8.2 同步收束模板的变化（模板卡 + 闪卡 + 高亮器三对齐）
+凡当日训练中对大小作文骨架、槽位、连接词或积木做了收束或微调，必须同步更新：
+1. [web/src/data/handbook-cards.ts](web/src/data/handbook-cards.ts)：更新对应模板卡的 `segments`、`summary`、`pitfallNotes` 及 `benchmarkEssay`（与本地 [docs/style-guide.md](docs/style-guide.md)、[docs/part-a-templates.md](docs/part-a-templates.md) 保持 100% 一致）；
+2. [web/src/data/flashcards.ts](web/src/data/flashcards.ts)：同步更新或新增对应卡组的填空闪卡（`CORE_FLASHCARDS`）；
+3. [web/src/lib/mold-highlighter.ts](web/src/lib/mold-highlighter.ts)：将新收束的骨架动词、逻辑衔接词与通用词块同步加入 `PART_B_PHRASES` / `PART_A_PHRASES`，保证真题库「模具高亮 / 遮模具自测」能完整识别新骨架。
+
+### 8.3 同步采用相应模板的范文（模板 ↔ 范文 100% 同源）
+1. 当日二稿清零产出的高质量个人定稿，优先回填替换 [sources/models/past-exam-models-2010-2026.md](sources/models/past-exam-models-2010-2026.md) 中对应年份的范文（经 `sync-content.mjs` 自动同步至 `exams.json`）；
+2. 若当日收束或调整了某条通用模板/积木，**必须一并检查并同步修订 [sources/models/past-exam-models-2010-2026.md](sources/models/past-exam-models-2010-2026.md) 中所有采用该模板的对应年份范文**，保证网站真题库任意一篇都严格贴合当前最新锁定模板。
+
+### 8.4 本地预构建验证与推送规则
+1. 上述更新完成后，在 `web/` 目录执行 `pnpm build`（自动运行 `sync-content.mjs` + `tsc -b` + `vite build`），确认零 TypeScript / 构建报错；
+2. 构建通过后，向用户简明汇报当日网站新增的新坑、模板微调与范文更新清单，并询问是否运行 [web/scripts/git-sync.ps1](web/scripts/git-sync.ps1) 推送至 GitHub `origin main`（触发 1Panel 定时自动发布）；**除非用户明确要求直接推送，否则不擅自执行 `git push`**。
