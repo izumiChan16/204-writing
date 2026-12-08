@@ -1,87 +1,64 @@
-# 腾讯云 1Panel 上线与自动构建指南
+# 腾讯云 1Panel 自动构建与发版指南（对齐 408 生产流程）
 
-本站采用 **纯前端静态构建（React + Vite）+ Hash 路由（`#/study`）**，无后端、无数据库，个人进度保存在浏览器本地并支持 JSON 导入/导出备份。  
-构建脚本 `prebuild` 会在每次构建时**自动读取仓库中的最新 Markdown 笔记**（`logs/grammar-errors.md`、`logs/progress.md`、`docs/past-exams-index.md`、`sources/models/past-exam-models-2010-2026.md`），因此在服务器上自动构建后，**你每天新练的错题与进度也会同步上线**。
+本站采用 **纯前端静态构建（React + Vite）+ Hash 路由（`#/study`）**，无后端、无数据库。  
+每次构建前 `prebuild` 会自动解析仓库最新的 Markdown 笔记（`logs/grammar-errors.md`、`logs/progress.md`、`docs/past-exams-index.md`、`sources/models/past-exam-models-2010-2026.md`），因此在服务器构建成功后，你的练习进度与踩坑记录也会同步上线。
 
 ---
 
-## 方案一（推荐）：GitHub + 1Panel 计划任务全自动拉取与构建
+## 日常开发和发版节奏
 
-**日常开发与更新工作流**：
-- 本地只需正常改代码、写作文练习，更新完直接执行一行：
+```text
+本地修改代码/更新笔记 → pnpm dev 预览 → pnpm build 构建通过 → 推送 main
+→ 1Panel 每 5 分钟检查一次 → 对比上次成功发布提交 → 服务器构建 → 原子切换上线
+```
+
+- **日常本地开发**：
   ```powershell
   cd c:\Users\izumi\Documents\dev\writing\web
+  pnpm install   # 首次拉取后执行；严格锁版本可用 pnpm install --frozen-lockfile
+  pnpm dev       # 本地实时预览
+  ```
+- **准备发版上线**：直接运行一行命令（内置先跑 `pnpm build`，构建通过才 `git add / commit / push origin main`）：
+  ```powershell
   pnpm git:push
   ```
-  （或者按常规执行 `git add -A`、`git commit`、`git push origin main`）
-- 代码推到 `https://github.com/izumiChan16/204-writing.git` 后，1Panel 服务器会自动拉取变更并在服务器完成构建，无需手工打包或传 zip。
+  *(未完成的草稿或实验性改动可先留在本地独立分支，只把验证通过的内容合并/推送到 `main`。)*
 
-### 1Panel 一次性配置步骤（约 3 分钟）
+---
 
-1. **创建静态网站**：
-   - 登录 1Panel → 左侧菜单 **「网站」** → **「创建网站」** → 选择 **「静态网站」**；
-   - **主域名**：填写已备案域名（如 `writing.yourdomain.com`）；若暂未备案，先填服务器公网 IP 或使用自定义端口（如 `8088`）；
-   - 创建完成后，点击站点名称进入管理或点击右侧目录图标，记下它的 **网站根目录（`index` 目录）绝对路径**，通常形如：  
-     `/opt/1panel/apps/openresty/openresty/www/sites/你的站点名/index`
+## 方案一（推荐）：1Panel 四步接入清单
 
-2. **创建自动构建计划任务**：
-   - 打开 1Panel 左侧 **「计划任务」** → **「创建计划任务」**；
-   - **任务类型**：`Shell 脚本`；
-   - **任务名称**：`204-writing 自动构建部署`；
-   - **执行周期**：建议 **每 15 分钟** 或 **每小时**（脚本内置 commit SHA 对比，没新提交时 **1 秒跳过、零 CPU/流量浪费**；每次你刚 push 完想立刻生效，也可直接在计划任务列表点一下 **「执行」** 按钮）；
-   - **脚本内容**（把第一行路径替换成你第 1 步记下的真实 `index` 目录）：
+> 与你现有的 408 项目共用同一台服务器与 OpenResty（80/443），但使用**独立的仓库目录、站点目录、包装脚本与发布记录文件（`.last-deployed-commit`）**，互不干扰。
+
+### 1. GitHub 仓库与只读拉取配置
+- 本项目仓库：`https://github.com/izumiChan16/204-writing.git`
+- **当前为 Public 仓库**：服务器可以直接免密 HTTPS 克隆与拉取，无需配置密钥。
+- **如果日后把仓库改为 Private（私有）**，推荐按 408 同款方式配**只读 Deploy Key**：
+  1. 在服务器 SSH 终端生成一把本项目专用的密钥：
      ```bash
-     export SITE_INDEX_DIR="/opt/1panel/apps/openresty/openresty/www/sites/你的站点名/index"
-     [ -d /opt/204-writing/.git ] || git clone --branch main --depth 1 https://github.com/izumiChan16/204-writing.git /opt/204-writing
-     bash /opt/204-writing/web/scripts/1panel-deploy.sh
+     ssh-keygen -t ed25519 -C "204-writing-deploy" -f ~/.ssh/id_ed25519_204_writing -N ""
+     cat ~/.ssh/id_ed25519_204_writing.pub
      ```
+  2. 打开 GitHub 仓库 → **Settings → Deploy keys → Add deploy key**，粘贴公钥，**不要勾选** Allow write access（保持只读）；
+  3. 在服务器 `~/.ssh/config` 追加一段独立 Host 别名（与 408 的 key 完全隔离）：
+     ```sshconfig
+     Host github-204-writing
+       HostName github.com
+       User git
+       IdentityFile ~/.ssh/id_ed25519_204_writing
+       IdentitiesOnly yes
+     ```
+  4. 后续克隆地址改用 `git@github-204-writing:izumiChan16/204-writing.git`。
 
-3. **首次点击执行并查看日志**：
-   - 保存后点击该任务右侧 **「执行」**，再点 **「日志」** 即可看到完整拉取与构建过程。
-   - 脚本会自动检测环境：如果服务器宿主机已装 Node >= 20 + pnpm 则直接编译；如果没有，则**自动调用 1Panel 自带的 Docker 启一次性 `node:22-alpine` 容器编译**（并把 `.pnpm-store` 缓存在 `/opt/204-writing/.pnpm-store`，第二次起只需十余秒）。
-   - 部署同步时只会清理 `assets/` 与 `index.html`，**绝不会误删 `.well-known` 目录**，不影响 1Panel 的 Let's Encrypt HTTPS 证书自动续签。
-
-### 腾讯云服务器实用排坑提示
-
-- **1. Docker 拉取镜像慢 / 超时**：  
-  在 1Panel 左侧 **「容器」→「配置」→「镜像加速」** 中填入腾讯云内网镜像源（或可用的国内镜像加速地址）后保存。
-- **2. 需要强制重新构建（即使远端没有新 commit）**：  
-  在计划任务脚本顶部加一行 `export FORCE_BUILD=1`，或者手动在服务器终端执行：
-  ```bash
-  SITE_INDEX_DIR="/opt/1panel/apps/openresty/openresty/www/sites/你的站点名/index" \
-    bash /opt/204-writing/web/scripts/1panel-deploy.sh --force
-  ```
-- **3. 如果日后把 GitHub 仓库改成了 Private（私有）**：  
-  生成一个只读仓库权限（`Contents: Read-only`）的 GitHub Personal Access Token，在脚本最前面加：
-  ```bash
-  export REPO_URL="https://<你的GitHub用户名>:<你的PAT>@github.com/izumiChan16/204-writing.git"
-  ```
-  如果服务器此前已用无密码 URL 克隆过 `/opt/204-writing`，记得更新该仓库 remote：`git -C /opt/204-writing remote set-url origin "$REPO_URL"`。
-- **4. 宿主机直接克隆国内网络拉取 GitHub 慢**：  
-  可先试能否正常 `git clone`；如偶尔抽风，可在服务器配置 GitHub 代理或临时切换使用下方「方案二」。
-
----
-
-## 方案二（离线兜底）：本地打包 zip 上传到 1Panel / 宝塔面板
-
-如果某次服务器网络抽风无法拉取 GitHub，可随时在本地打好成品包直接拖进面板：
-
-1. 在本地运行一键打包：
-   ```powershell
-   cd c:\Users\izumi\Documents\dev\writing\web
-   pnpm package:zip
-   ```
-   会在 `web/` 生成 `dist-release.zip`。
-2. 在 **1Panel**（网站 → 网站目录）或 **宝塔面板**（网站 → 根目录，PHP 选纯静态）中删除默认 `index.html`，上传并解压 `dist-release.zip`，保证根目录直接看到 `index.html` 与 `assets/`。
-
----
-
-## 常见访问与安全设置
-
-1. **刷新页面会不会 404？**  
-   **不会。** 本站全部使用 Hash 路由（如 `/#/exams/2025`），无需配置复杂的 `try_files` 伪静态规则，纯静态模式开箱即用。
-2. **可选 Nginx 静态资源长缓存**：
+### 2. 在 1Panel 创建独立静态网站
+1. 登录 1Panel → **「网站」→「创建网站」→「静态网站」**；
+2. 填入为本项目准备的独立域名，并记下站点根目录绝对路径（如 `/opt/1panel/apps/openresty/openresty/www/sites/writing.你的域名/index`）；
+3. 同一台服务器上的多个站点共用 OpenResty 80/443 即可。在站点设置 → **「HTTPS」** 中申请 **Let's Encrypt 证书** 并开启自动续签；
+4. **单页应用回退（可选配置）**：在站点配置文件中可加入 `/index.html` 回退规则（本站默认使用 Hash 路由 `#/study` 本身刷新不 404，加上回退更稳妥）：
    ```nginx
+   location / {
+       try_files $uri $uri/ /index.html;
+   }
    location /assets/ {
        expires 30d;
        add_header Cache-Control "public, immutable";
@@ -90,8 +67,61 @@
        add_header Cache-Control "no-cache";
    }
    ```
-3. **HTTPS 与端口放行**：
-   - 使用已备案域名时，在 1Panel 站点 **「HTTPS」** 中勾选启用并一键申请 Let's Encrypt 免费证书；
-   - 腾讯云控制台「轻量应用服务器防火墙」或「云服务器安全组」务必放行 **80 / 443**（或自定义端口）。
-4. **电脑与手机之间同步学习进度**：  
-   在电脑端打开 **「冲刺看板」→「导出学习记录 JSON」**，手机打开网站后点击 **「导入 JSON 恢复」** 即可无缝迁移所有 FSRS 记忆进度、已免疫错题与收藏。
+
+### 3. 在服务器首次 clone 并配置独立发布脚本
+SSH 登录腾讯云服务器，先执行一次初始化：
+
+```bash
+# 1) 首次克隆代码到独立目录（Private 仓库换用 git@github-204-writing:...）
+git clone --branch main --depth 1 https://github.com/izumiChan16/204-writing.git /opt/204-writing
+
+# 2) 创建本项目独立的发布入口脚本（把站点目录换成你第 2 步的真实路径）
+mkdir -p /opt/scripts
+cat << 'EOF' > /opt/scripts/deploy-204-writing.sh
+#!/usr/bin/env bash
+set -euo pipefail
+
+export REPO_DIR="/opt/204-writing"
+export SITE_INDEX_DIR="/opt/1panel/apps/openresty/openresty/www/sites/你的站点名/index"
+export STATE_FILE="/opt/scripts/.last-deployed-204-writing"
+
+bash "${REPO_DIR}/web/scripts/1panel-deploy.sh" "$@"
+EOF
+chmod +x /opt/scripts/deploy-204-writing.sh
+
+# 3) 手动跑通首次构建发布，核对站点是否立即生效
+bash /opt/scripts/deploy-204-writing.sh
+```
+
+> **核心发布脚本 [1panel-deploy.sh](scripts/1panel-deploy.sh) 的发布保障**：
+> - 对比 `origin/main` 与独立发布记录 `STATE_FILE`：只有存在新提交（或上次构建失败未写入记录）才执行构建；
+> - 优先用宿主机 Node >= 20 + pnpm，若宿主机未安装则自动调用 1Panel 的 Docker（`node:22-alpine` + 持久化 `.pnpm-store` 缓存 + `npmmirror` 源）编译；
+> - 零中断原子发布：**先复制 `assets/` 等新静态资源 → 再通过临时文件 `mv -f` 原子切换 `index.html` → 最后清理已淘汰的旧哈希文件**（绝不触碰 `.well-known` 证书目录）；
+> - 全部完成后才把最新 commit SHA 写入 `STATE_FILE`。
+
+### 4. 在 1Panel 添加 Shell 计划任务
+1. 打开 1Panel 左侧 **「计划任务」→「创建计划任务」**；
+2. **任务类型**：`Shell 脚本`；**执行节点**：设为主机执行；
+3. **任务名称**：`204-writing 自动构建发布`；
+4. **执行周期**：Cron 填 `*/5 * * * *`（每 5 分钟检查一次；无新提交时 1 秒跳过，有新提交时自动拉取并发布）；
+5. **脚本内容**：
+   ```bash
+   bash /opt/scripts/deploy-204-writing.sh
+   ```
+6. 保存后随时可在计划任务列表点击 **「执行」** 立即发布，或在 **「日志」** 中查看每次检查、构建与发布详情。
+
+---
+
+## 常用维护命令（服务器终端）
+
+- **强制忽略 commit 对比重新构建一次**：
+  ```bash
+  bash /opt/scripts/deploy-204-writing.sh --force
+  ```
+- **Docker 镜像加速**（若首次使用 Docker 拉取 `node:22-alpine` 较慢）：在 1Panel **「容器 → 配置 → 镜像加速」** 配置腾讯云内网镜像源即可。
+
+---
+
+## 方案二（离线兜底）：本地打包 zip 手动上传
+
+若服务器临时网络受限无法连 GitHub，可在本地运行 `pnpm package:zip` 生成 `web/dist-release.zip`，在 1Panel 网站根目录上传解压即可。

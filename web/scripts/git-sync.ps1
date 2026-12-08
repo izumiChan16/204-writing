@@ -1,15 +1,26 @@
 ﻿param(
-  [string]$Message = ""
+  [string]$Message = "",
+  [switch]$SkipBuild
 )
 
 $ErrorActionPreference = "Stop"
-$RepoRoot = Resolve-Path (Join-Path $PSScriptRoot "..\..")
-Set-Location $RepoRoot
+$WebRoot = Resolve-Path (Join-Path $PSScriptRoot "..")
+$RepoRoot = Resolve-Path (Join-Path $WebRoot "..")
 
 if (-not (Test-Path (Join-Path $RepoRoot ".git"))) {
   throw "当前目录尚未初始化 Git 仓库：$RepoRoot"
 }
 
+if (-not $SkipBuild) {
+  Set-Location $WebRoot
+  Write-Host "==> 0/3 本地预构建检查 (pnpm build)..." -ForegroundColor Cyan
+  pnpm build
+  if ($LASTEXITCODE -ne 0) {
+    throw "本地构建未通过（退出码：$LASTEXITCODE），已取消推送！请先修复报错后再 push。"
+  }
+}
+
+Set-Location $RepoRoot
 $Changes = git status --porcelain
 if ($LASTEXITCODE -ne 0) {
   throw "git status 检查失败，退出码：$LASTEXITCODE"
@@ -43,4 +54,4 @@ if ($LASTEXITCODE -ne 0) {
   throw "git push 失败，退出码：$LASTEXITCODE"
 }
 
-Write-Host "推送完成！1Panel 计划任务将在下次检查时自动拉取并重建站点（也可在面板点击「立即执行」）。" -ForegroundColor Green
+Write-Host "推送完成！1Panel 5 分钟定时任务检查到新提交后会自动构建发布。" -ForegroundColor Green
