@@ -1,0 +1,18 @@
+# Web dependencies & build artifacts
+web/node_modules/
+web/dist/
+web/dist-release.zip
+web/src/data/generated/
+*.tgz
+*.local
+
+# OS / editor noise
+.DS_Store
+Thumbs.db
+
+# Local-only / copyrighted / unrelated files (kept safely on local disk)
+sources/*.pdf
+sources/*.txt
+考研英语二翻译专项练习.md
+考研英语二翻译真题分析.md
+.agents/
