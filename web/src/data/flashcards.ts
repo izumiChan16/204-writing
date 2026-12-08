@@ -97,11 +97,11 @@ export const CORE_FLASHCARDS: FlashcardItem[] = [
   {
     id: 'fc-bm-02',
     deck: 'partB-body',
-    title: '中段底座 · 句 2–3（第一因：高便利低门槛 + 赋能轻松做）',
-    promptZh: '首先，[A] 因其高便利性和低入门门槛而脱颖而出。这使得受众能够在日常生活中毫不费力地完成核心动作。',
+    title: '中段底座 · 句 2–3（第一因：高便利低门槛 + 赋能动作）',
+    promptZh: '首先，[A] 因其高便利性和低入门门槛而脱颖而出。这使得受众能够在日常生活中轻松（或更有效地）完成核心动作。',
     template:
-      '{{First and foremost}}, [A] {{stand(s) out for}} its/their {{high accessibility and low entry barrier}}. This {{enables}} [人群] {{to}} [动作] {{effortlessly}} in their daily routines.',
-    hint: 'foremost 含 e；effortlessly 拼写；enable sb. to do',
+      '{{First and foremost}}, [A] {{stand(s) out for}} its/their {{high accessibility and low entry barrier}}. This {{enables}} [人群] {{to}} [动作] {{effortlessly / more effectively}} in their daily routines.',
+    hint: 'foremost 含 e；休闲便利题用 effortlessly，考研/就业/城镇化等努力类换 more effectively',
     sourceCardId: 'B-M-00',
   },
   {
@@ -147,11 +147,21 @@ export const CORE_FLASHCARDS: FlashcardItem[] = [
   {
     id: 'fc-bm-07',
     deck: 'partB-body',
-    title: '尾段 · ② 建议平衡款（2025 标杆）',
-    promptZh: '总体而言，这种模式在现代生活中可以理解，但必须在被动休息与主动社交参与之间取得平衡；为支持老人身心健康，社区与地方政府可提供更多满足不同需求的便利选择。',
+    title: '尾段 · ② 机构改善款（解绑 3 选 1 目标槽 · 2025/2018/2014/2012）',
+    promptZh: '总体而言，这种模式在现代生活中可以理解，但必须在 A 与 B 之间取得平衡；为支持群体的身心健康/长远发展/日益增长的期待，责任方可提供满足不同需求的便利选择或更好服务。',
     template:
       "Overall, this pattern is {{understandable}} in modern life, yet it is essential to {{strike a balance between}} {{passive rest and active social engagement}}. To support older adults' {{physical and mental well-being}}, communities and {{local governments}} could provide more accessible options {{that cater to different needs}}.",
-    hint: 'between A and B 优先填「形容词+名词」反义对子；local governments 不漏 n；cater to 绝不漏 to',
+    hint: '非健康题把目标槽换 long-term development（2014）或 growing expectations（2018）+ better services；cater to 绝不漏 to',
+    sourceCardId: 'B-C-01',
+  },
+  {
+    id: 'fc-bm-10',
+    deck: 'partB-body',
+    title: '尾段 · ③ 个人平衡款（专治 2019 毕业去向 / 2013 兼职 / 2016 旅游 / 2015 春节）',
+    promptZh: '总体而言，这一趋势在现代生活中可以理解，但毕业生必须在学术知识与实用技能之间取得平衡；在高校与社会的持续支持下，毕业生有望在未来数年获得持久益处并实现更好发展。',
+    template:
+      'Overall, this trend is {{understandable}} in modern life, yet {{it is essential for}} graduates to {{strike a balance between}} academic knowledge and practical skills. {{With continued support from}} universities and society, graduates {{are likely to gain lasting benefits}} and {{achieve better development}} in the years ahead.',
+    hint: '主语是人（graduates/students）必须用 gain lasting benefits（事物才用 bring）；2013/2015/2016 可换 With proper planning',
     sourceCardId: 'B-C-01',
   },
   {
@@ -321,11 +331,31 @@ export const CORE_FLASHCARDS: FlashcardItem[] = [
   {
     id: 'fc-pa-10',
     deck: 'partA-core',
-    title: '小作文 · 模板 3B 教授选题与辩论安排（2019）',
+    title: '小作文 · 积木 5B 教授选题与辩论安排（2019）',
     promptZh: '感谢您委托我组织辩论会，我写信提议具体辩题并简述安排供您审阅；至于安排，辩论会将于下周五下午两点在 201 报告厅举行；感谢您的指导。',
     template:
       'Thank you for {{entrusting me with}} organizing the upcoming debate. I am writing to {{propose a specific debate topic}} and outline the arrangements {{for your review}}. {{As for the arrangements}}, the debate {{will be held in}} {{Lecture Hall}} 201 at 2:00 p.m. next Friday. {{Thank you for your guidance}}.',
     hint: '提辩题用冒号+引号+简单疑问句绕开从句；报告厅 lecture hall；给教授不用 prompt attention，改用 guidance',
+    sourceCardId: 'A-F-03',
+  },
+  {
+    id: 'fc-pa-11',
+    deck: 'partA-core',
+    title: '小作文 · 积木 4 介绍古迹 / 个人生活习惯（2020 / 2014）',
+    promptZh: '故宫以宏伟的木质宫殿闻名；此外它提供了解中国古代文化的生动窗口。日常生活中我偏好安静整洁的居住空间并乐意分担家务。',
+    template:
+      'The Forbidden City {{is well known for}} its grand wooden halls. {{In addition}}, it offers a vivid window into ancient Chinese culture. {{In my daily life}}, I prefer {{a quiet and tidy living space}} and am always happy to share household chores.',
+    hint: '积木 4A 介绍地点/作品，后可直接拼积木 3（建议）；积木 4B 介绍生活习惯，后可直接拼积木 6B（求建议）',
+    sourceCardId: 'A-F-06',
+  },
+  {
+    id: 'fc-pa-12',
+    deck: 'partA-core',
+    title: '小作文 · 接受教授邀请 + 积木 5A 两段大纲（2017）',
+    promptZh: '非常感谢您盛情邀请我作中国文化讲座，我荣幸接受并写信概述演讲大纲供您审阅；我计划将讲座分为两个清晰部分；敬请指导反馈是否需要调整。',
+    template:
+      'Thank you very much for your kind invitation to give a talk on Chinese culture. {{I am honored to accept}} and am writing to {{outline my presentation for your review}}. {{I plan to divide}} the talk into {{two clear parts}}. {{Thank you for your guidance}}. I would appreciate your feedback on whether this outline {{needs any adjustment}}.',
+    hint: '2017 正式接受+汇报大纲直接复用积木 5A + 教授正式尾；单数 outline 配 needs',
     sourceCardId: 'A-F-03',
   },
 ]
@@ -388,6 +418,6 @@ export const DECK_LABELS: Record<FlashcardItem['deck'], { title: string; subtitl
   'partB-intro': { title: 'Part B 四类首段骨架', subtitle: '柱图 / 饼图 / 动态 / 表格' },
   'partB-body': { title: 'Part B 中段底座与尾段', subtitle: '6 句短句底座 + 插件 A/B + 收尾' },
   'partB-angles': { title: 'Part B 五套通用词块', subtitle: '跨题复用高质感词块' },
-  'partA-core': { title: 'Part A 高质感 5+1 模板', subtitle: '五类信件锚定模板 + Notice + 固定搭配' },
+  'partA-core': { title: 'Part A 固定头尾 + 8 块积木', subtitle: '头尾外壳 + 8 大功能积木 + Notice' },
   spelling: { title: '高危手滑拼写盲打', subtitle: '关掉拼写提示的真错词精选' },
 }

@@ -121,13 +121,16 @@
 
 ---
 
-### 3.2 中段骨架与 5 套跨题通用论证视角
+### 3.2 中段唯一锁定 6 句短句底座 + 5 套跨题通用论证视角
 
-**中段固定 4–5 句骨架**：
-1. **总起过渡句**：`Several factors explain this pattern.` / `This trend reflects two main drivers.` / `Two primary reasons lie behind this preference.`
-2. **视角 1（主因/核心价值）**：`First, [现象] is closely linked to [词块 1].` + **1 句具体展开**（解释为什么对当事人有用/方便/划算）。
-3. **视角 2（次因/补充维度）**：`Beyond that, [现象] also stems from / promotes [词块 2].` + **1 句具体展开**（或用 `In addition, ...` 补充另一维度）。
-4. *(可选收束句)*：`Together, these factors shape [人群]'s current choices.`
+**中段唯一锁定 6 句短句底座（17 年通杀 · 一因两短句 · 9–19 词）**：
+1. **句 1（总起）**：`This notable [preference / trend / pattern] primarily stems from two key factors.`
+2. **句 2（主因特质）**：`First and foremost, [A] stand(s) out for its/their [核心词块 / 基础形容词 nature].`（收获类题主语填事物本身）
+3. **句 3（具体赋能）**：`This enables [人群] to [核心动作] [effortlessly / more effectively] [简洁状语].`
+4. **句 4–5（二选一插件）**：
+   - **插件 A（对比受限型）**：`Beyond that, [other options/gains such as ...] rely heavily on [条件]. Yet such [条件] remain(s) relatively scarce [范围].`
+   - **插件 B（双正向驱动型）**：`Beyond that, [外部动力/压力] prompt(s) [人群] to [动作]. Consequently, [人群] increasingly treat [A] as [正向定位] rather than [次要定位].`
+5. **句 6（收束）**：`Taken together, these factors largely shape [人群]'s [选择 / 收获 / 生活方式].`
 
 #### 5 套跨题通用论证视角 + 预制零错学术词块
 
@@ -141,16 +144,17 @@
 
 ---
 
-### 3.3 尾段骨架（2–3 句，稳重收尾）
+### 3.3 尾段唯一锁定 3 套通用收尾（2 句 · 35–45 词 · 17 年 100% 严丝合缝）
 
-- **结构**：① 客观定性/总结当前趋势（积极为主，或客观指出需平衡之处）→ ② 提出 1 条温和、具体、可落地的展望或建议。
-- **万能安全尾段词块**：
-  - **正向趋势总结（如 2017/2020/2022/2023/2024/2026）**：
-    `Overall, this trend is encouraging and reflects positive social progress.`
-    `With continued support from [schools / communities / families], it is important to turn awareness into daily habits and bring lasting benefits in the years ahead.`
-  - **中性/需要引导的现象（如 2012/2018/2021/2025）**：
-    `Overall, this pattern is understandable in modern life, yet it is essential to strike a balance between [A] and [B].`
-    `To encourage healthier choices, [communities / companies] could provide more accessible options that cater to different needs.`
+- **① 正向展望款（8/17 年：2010 / 2011 / 2017 / 2020 / 2022 / 2023 / 2024 / 2026）**：
+  - `Overall, this [upward trend / positive pattern] is encouraging and reflects [积极意义，如 the practical value of ... / positive social progress].`
+  - `With continued support from [相关方], [核心主体] is/are likely to bring lasting benefits in the years ahead.`
+- **② 机构改善款（5/17 年：2012 / 2014 / 2018 / 2021 / 2025）**：
+  - `Overall, this [pattern / trend] is understandable in modern life, yet it is essential to strike a balance between [A] and [B].`
+  - `To support [人群]'s [physical and mental well-being / long-term development / growing expectations], [责任方] could provide [more accessible options / better services] that cater to different needs.`
+- **③ 个人平衡款（4/17 年：2013 / 2015 / 2016 / 2019）**：
+  - `Overall, this [trend / pattern] is understandable in modern life, yet it is essential for [人群] to strike a balance between [A] and [B].`
+  - `With [proper planning / continued support from 相关方], [人群] are likely to gain lasting benefits and [achieve better development / enjoy a more meaningful life] in the years ahead.`
 
 ---
 

@@ -136,8 +136,12 @@ export function StudyPage({ routeQuery, onNavigate }: StudyPageProps) {
         }}
       >
         <TabsList className="w-full sm:w-auto">
-          <TabsTrigger value="partB">Part B 大作文 (10)</TabsTrigger>
-          <TabsTrigger value="partA">Part A 小作文 (5)</TabsTrigger>
+          <TabsTrigger value="partB">
+            Part B 大作文 ({HANDBOOK_CARDS.filter((c) => c.part === 'partB').length})
+          </TabsTrigger>
+          <TabsTrigger value="partA">
+            Part A 小作文 ({HANDBOOK_CARDS.filter((c) => c.part === 'partA').length})
+          </TabsTrigger>
           <TabsTrigger value="whitelist">个人白名单 ({ERRORS_DATA.whitelistDays.length}天)</TabsTrigger>
           <TabsTrigger value="emergency">考前急救卡</TabsTrigger>
         </TabsList>

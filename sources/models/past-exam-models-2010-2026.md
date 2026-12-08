@@ -1,438 +1,434 @@
-# 2010–2026 考研英语（二）统一风格 18–20 分标杆范文库（全 17 年 34 篇）
+# 2010–2026 考研英语（二）唯一锁定模板同源标杆范文库（全 17 年 34 篇）
 
-> **使用说明**：本库严格按照本项目锁定的双文风（Part A 自然得体现代应用风 / Part B 轻量级简明学术风）、[docs/style-guide.md](../../docs/style-guide.md) 中的「5 大安全句式」与「5 套跨题通用视角」统一优化编写，零语法硬伤、不堆砌生僻词。可直接作为 **18–20 分考场标杆范例**、段落拆解对照与词块复用素材。
+> **使用说明**：本库全部 34 篇范文均 **100% 严格套用你当前锁定的唯一模板体系** 编写（Part A =「固定头尾外壳 + 8 块标准化要点积木 + Notice 独立壳」；Part B =「4 类首段 + 唯一 6 句短句底座 + 插件 A/B + 3 套解绑通用尾段」），并完整保留你 Day 1–9 亲手通关的个人标杆定稿。翻开任意一年，只需看「哪些关键词被填进了固定槽位」，彻底做到模板与范文 100% 同源对齐。
 
 ---
 
 ## 2026 年
 
-### Part A（47 · 友善自然档 · 社交回复，署名 `Li Ming`）
+### Part A（47 · 友善自然档 · 积木 6A 感谢回应 + 积木 6B 追问 · 署名 `Li Ming`）
 > Dear Jack,
 >
-> Thank you so much for sending me the video of your family's trip to China. I really enjoyed watching it—the scenery looked stunning, and it was wonderful to see everyone smiling and having such a great time together.
+> Thank you so much for sending me the video of your family's trip to China. I am glad that you had such a wonderful time there, and I could almost feel the same joy through your video. I especially loved the Guilin part of the video, as the scenery looked truly stunning.
 >
-> I would love to hear more about the journey whenever you have a moment. Which city did your family enjoy the most, and did you try any local dishes that surprised you? I am also curious about any funny or memorable moments that did not make it into the video.
+> I would love to hear more stories about your trip! Which city's scenery impressed you the most, and did you try any local dishes that are very different from American food? I am also curious about how your family felt about this trip to China.
 >
-> Thanks again for sharing such a warm glimpse of your trip. Looking forward to catching up soon.
+> Thanks again for sharing such a wonderful glimpse of your trip. Looking forward to your reply and catching up soon.
 >
 > Yours,  
 > Li Ming
 
-### Part B（48 · 轻量级简明学术风 · 多选柱状图：儿童户外活动看法）
-> The bar chart illustrates public views on the benefits of children's outdoor activities. Satisfying curiosity ranks first, cited by 54.6% of respondents, followed almost evenly by improving observation skills at 54.5%. By contrast, strengthening physical health and enhancing parent-child interaction receive noticeably lower shares, at 37.2% and 33.2% respectively.
+### Part B（48 · 轻量级简明学术风 · 多选柱状图 · 底座插件 A + 尾段①）
+> The bar chart illustrates the results of a survey on the main views of children's outdoor activities among the public. Satisfying curiosity ranks first, cited by 54.6% of respondents, followed closely by improving observation skills at 54.5%. By contrast, strengthening physical health and enhancing parent-child interaction receive noticeably lower shares, at 37.2% and 33.2% respectively.
 >
-> Several factors explain this strong focus on cognitive growth. First, in an era dominated by digital screens and indoor routines, parents increasingly recognize that direct contact with nature sparks children's curiosity and independent thinking far better than passive screen time. Beyond physical exercise, outdoor exploration also encourages children to observe details in the real world and supports their all-round development while creating relaxed moments for family bonding.
+> This notable pattern primarily stems from two key factors. First and foremost, outdoor activities stand out for their interactive and open nature. This enables children to explore real-world details and build observation skills effortlessly outside the classroom. Beyond that, other benefits such as enhancing parent-child interaction rely heavily on parents' free time and active involvement. Yet such quality family time remains relatively scarce in busy urban lives. Taken together, these factors largely shape public views on children's outdoor activities.
 >
-> Overall, this awareness of the wide benefits of outdoor time is encouraging. With continued support from families and schools, it is important to turn awareness into daily habits so that children grow up healthier, more curious, and more observant.
+> Overall, this positive pattern is encouraging and reflects the educational value of outdoor activities. With continued support from families and schools, outdoor activities are likely to bring lasting benefits in the years ahead.
 
-- **复用标签**：`多选柱图（cited by / ranks first）`｜`视角 4（all-round development / curiosity）+ 视角 3`｜`尾段-正向（turn awareness into daily habits）`
+- **复用标签**：`多选柱图（ranks first / cited by）`｜`6 句底座 + 插件 A（[形容词] nature）`｜`尾段①正向展望`
 
 ---
 
 ## 2025 年
 
-### Part A（47 · 友善自然档 · 活动介绍与邀请，署名 `Li Ming`）
+### Part A（47 · 友善自然档 · 积木 4A 短剧介绍 + 积木 1 + 积木 2B 单人邀约 · 署名 `Li Ming`）
 > Dear John,
 >
-> How have you been? I am writing to share some exciting news: our drama club is preparing a short stage play adapted from the classic Chinese novel *Journey to the West*, and I would love for you to take part in it.
+> I hope this email finds you well. We are preparing a short play adapted from a classic Chinese novel, and I am writing to introduce it and warmly invite you to take part.
 >
-> The play lasts about twenty minutes and tells a lively story about teamwork and courage, blending traditional Chinese costumes with light humor so that everyone can follow it easily. We will perform it at the campus auditorium next month.
+> The play is based on Journey to the West and is well known for its lively story of teamwork and courage. It will be held in the campus auditorium next month, featuring traditional costumes along with light humor. Knowing your strong interest in Chinese culture, I would love for you to join our drama group and help with stage design or rehearsals.
 >
-> Knowing how creative you are, I think you would be a great fit for our team, either playing a fun supporting role or helping with stage design and rehearsals. Let me know if you are interested!
+> It will be a great opportunity to experience Chinese classics and make new friends. Please reply to this email before Friday if you would like to join us or have any questions.
 >
 > Yours,  
 > Li Ming
 
-### Part B（48 · 轻量级简明学术风 · 多选柱状图：老年人日常休闲活动）
-> The bar chart illustrates the main daily leisure activities of older adults in a community. Watching TV ranks first, chosen by 90.8% of respondents, followed by walking at 68.3%. By contrast, gardening, reading, and playing chess receive noticeably lower shares, at 34.7%, 31.8%, and 18.4% respectively.
+### Part B（48 · 轻量级简明学术风 · 多选柱状图 · 底座插件 A + 尾段②）
+> The bar chart illustrates the results of a survey on the main daily leisure activities among older adults in a community. Watching TV ranks first, chosen by 90.8% of respondents, followed by walking at 68.3%. By contrast, gardening, reading, and playing chess receive noticeably lower shares, at 34.7%, 31.8%, and 18.4% respectively.
 >
-> Two primary reasons lie behind this preference. First, passive and relaxing activities such as watching TV and taking a walk offer high accessibility and require little physical effort, which makes them fit easily into seniors' daily routines. Beyond that, more active options like reading groups or chess clubs often depend on community facilities and companions, yet many neighborhoods still provide limited organized activities for older residents.
+> This notable preference primarily stems from two key factors. First and foremost, watching TV and walking stand out for their high accessibility and low entry barrier. This enables older adults to relax and stay energetic effortlessly in their daily routines. Beyond that, more active choices such as gardening, reading, and playing chess rely heavily on suitable venues and company. Yet such community facilities and organized programs remain relatively scarce in many neighborhoods. Taken together, these factors largely shape older adults' choices of leisure activities.
 >
-> Overall, this pattern is understandable in an aging society, yet it is essential to strike a balance between passive rest and active social engagement. To support seniors' physical and mental well-being, communities could organize more accessible cultural and social programs that cater to different needs.
+> Overall, this pattern is understandable in modern life, yet it is essential to strike a balance between passive rest and active social engagement. To support older adults' physical and mental well-being, communities and local governments could provide more accessible options that cater to different needs.
 
-- **复用标签**：`多选柱图`｜`视角 1（high accessibility）+ 视角 3（passive and relaxing activities vs more active options）+ 视角 5`｜`尾段-建议（cater to different needs）`
+- **复用标签**：`多选柱图（个人标杆）`｜`6 句底座 + 插件 A（视角 1 + 视角 5）`｜`尾段②机构改善`
 
 ---
 
 ## 2024 年
 
-### Part A（47 · 友善自然档 · 调研计划与征询意见，署名 `Li Ming`）
+### Part A（47 · 友善自然档 · 积木 5A 三步调研计划 + 同伴征询尾 · 署名 `Li Ming`）
 > Dear Jack,
 >
-> As we are planning a survey on how old houses in the ancient town are being protected, I am writing to share a draft plan and ask for your thoughts.
+> I hope this email finds you well. As we are planning a survey on how old houses in the ancient town are being protected, I am writing to share a draft plan and ask for your thoughts.
 >
-> I suggest dividing our survey into three clear steps. First, we can spend two days reviewing local records online to understand the history and current protection rules. Next, we can visit the town this weekend to inspect the condition of representative old houses and take photos. Finally, we can interview a few local residents and preservation staff to learn about the main challenges they face.
+> I suggest dividing our survey into three clear steps. First, we can gather some useful information online before we start our field trip, which helps us carry out our plan efficiently. Next, we can split up to investigate different kinds of old buildings at the same time. Finally, we can compile all our results into a concise report and propose practical protection measures.
 >
-> Could you let me know if this plan sounds reasonable, or if anything needs adjustment before we start? Looking forward to hearing from you soon.
+> Please let me know what you think of this plan and whether we should make any changes. Looking forward to your reply.
 >
 > Yours,  
 > Li Ming
 
-### Part B（48 · 轻量级简明学术风 · 乱序多选横柱图：劳动实践课主要收获）
-> The bar chart illustrates the main gains reported by university students from practical labor courses. Learning relevant knowledge ranks first, cited by 91.3% of respondents, followed closely by improving hands-on ability at 84.8%. Meanwhile, feeling relaxed is reported by 54.4% of students, whereas strengthening teamwork skills receives the lowest share at 32.6%.
+### Part B（48 · 轻量级简明学术风 · 乱序多选横柱图 · 底座插件 A + 尾段①）
+> The bar chart illustrates the results of a survey on the main gains from practical labor courses among university students. Learning relevant knowledge ranks first, cited by 91.3% of respondents, followed closely by improving hands-on skills at 84.8%. By contrast, feeling relaxed and enhancing teamwork skills receive noticeably lower shares, at 54.4% and 32.6% respectively.
 >
-> Two primary reasons explain these positive outcomes. First, labor courses offer hands-on experience that helps students apply ideas beyond theoretical knowledge and develop practical skills for daily life and future work. Beyond academic growth, spending time on physical tasks gives students a welcome break from heavy coursework, helping them relieve daily stress and refresh their minds.
+> This notable pattern primarily stems from two key factors. First and foremost, practical labor courses stand out for their hands-on nature and high student participation. This enables students to apply classroom knowledge and build hands-on skills effortlessly in an immersive learning environment. Beyond that, other gains such as enhancing teamwork skills rely heavily on students' willingness to collaborate with others. Yet such proactive awareness remains relatively scarce among many students. Taken together, these factors largely shape students' main gains from practical labor courses.
 >
-> Overall, this survey reflects the strong value of practical education in universities. With continued support from schools, offering more well-designed labor courses that also encourage group projects can bring lasting benefits to students' all-round development.
+> Overall, this positive pattern is encouraging and reflects the practical value of labor courses. With continued support from universities and education departments, practical labor courses are likely to bring lasting benefits in the years ahead.
 
-- **复用标签**：`乱序多选柱图（先按降序重排）`｜`视角 4（hands-on experience / practical skills）+ 视角 3（relieve daily stress）`｜`尾段-正向`
+- **复用标签**：`乱序多选柱图（个人 184 词标杆）`｜`6 句底座 + 插件 A（hands-on nature）`｜`尾段①正向展望`
 
 ---
 
 ## 2023 年
 
-### Part A（47 · 友善自然档 · 二选一推荐，署名 `Li Ming`）
+### Part A（47 · 友善自然档 · 积木 3 二选一推荐 + 建议尾 · 署名 `Li Ming`）
 > Dear David,
 >
-> Thanks for asking for my advice on Sunday's events. Between the art exhibition and the robot show, I would strongly recommend the robot show.
+> Thanks for your email. I am glad that you asked for my advice. To be honest, it is hard to choose between the art exhibition and the robot show, but I would strongly recommend the robot show.
 >
-> First, knowing your strong interest in technology, I think you will really enjoy seeing the latest smart robots in action, especially the interactive demos where visitors can try controlling them. Second, several engineering students and tech designers will be there to answer questions, which gives you a great chance to exchange ideas and meet people with similar hobbies.
+> First, since you are interested in technology, you will really enjoy trying to control a robot and experiencing cutting-edge robots from leading tech companies in person. Second, many famous tech designers will be there, which gives you a great chance to broaden your horizons and meet people with similar hobbies.
 >
-> If you decide to go, remember to book a ticket online in advance to avoid long lines. Let me know how it goes!
+> I hope my advice helps you make a good choice. Feel free to write back if you have any questions.
 >
 > Yours,  
 > Li Ming
 
-### Part B（48 · 轻量级简明学术风 · 单折线动态图：2012–2021 居民健康素养）
-> The line chart tracks changes in the health literacy level of Chinese residents aged 15 to 69 between 2012 and 2021. The rate rose gradually from 8.80% in 2012 to 11.58% in 2016, while it climbed much faster in the following five years, nearly tripling overall to reach 25.40% by 2021.
+### Part B（48 · 轻量级简明学术风 · 单折线动态图 · 底座插件 B + 尾段①）
+> The line chart tracks changes in the health literacy level of Chinese residents aged 15 to 69 between 2012 and 2021. The level rose gradually from 8.80% in 2012 to 11.58% in 2016, while it climbed much faster in the following five years, nearly tripling overall to reach 25.40% by 2021.
 >
-> Several factors explain this steady improvement. First, rising disposable income and growing health awareness have encouraged more people to take an active role in managing their physical and mental well-being rather than waiting until illness occurs. Beyond that, expanded public health campaigns and digital media have made reliable medical information far easier for ordinary citizens to access and apply in daily life, especially after 2019.
+> This notable trend primarily stems from two key factors. First and foremost, public health campaigns and digital media stand out for their high accessibility and wide reach. This enables ordinary residents to acquire reliable health knowledge effortlessly in their daily routines. Beyond that, rising living standards and growing health awareness prompt citizens to take an active role in disease prevention. Consequently, Chinese residents increasingly treat health management as an essential daily habit rather than a last resort. Taken together, these factors largely shape the steady rise in residents' health literacy.
 >
-> Overall, this upward trend is encouraging and reflects meaningful social progress. With continued investment in public health education, residents' health literacy is likely to keep rising and support healthier lifestyles across the country.
+> Overall, this upward trend is encouraging and reflects positive social progress and stronger public health services. With continued support from local governments and medical institutions, public health education is likely to bring lasting benefits in the years ahead.
 
-- **复用标签**：`动态折线图（抓首尾+2016加速点，过去时）`｜`视角 3（growing health awareness）+ 视角 5（expanded public services）`｜`尾段-正向`
+- **复用标签**：`十年折线图（个人首段标杆）`｜`6 句底座 + 插件 B（视角 3 + 视角 5）`｜`尾段①正向展望`
 
 ---
 
 ## 2022 年
 
-### Part A（47 · 友善自然档 · 活动介绍与邀请，署名 `Li Ming`）
+### Part A（47 · 友善自然档 · 积木 1 活动详情 + 积木 2A 群体邀约 · 署名 `Li Ming`）
 > Dear International Students,
 >
-> I am writing on behalf of the Student Union to introduce our upcoming campus food festival and warmly invite all of you to take part.
+> I hope this email finds you well. I am writing on behalf of the Student Union to introduce our upcoming campus food festival and warmly invite you to join us.
 >
-> The festival will be held on the central square from 10:00 a.m. to 5:00 p.m. next Saturday. It will feature a wide variety of traditional Chinese snacks from different regions, along with interactive cooking booths where you can learn to make dumplings and tea. You are also welcome to share dishes from your home countries with other students.
+> The festival will be held in the school dining hall from July 15 to 17. It will feature traditional Chinese dishes such as dumplings and mooncakes, along with interactive cooking stalls. You are also welcome to share dishes from your hometown, which will make the event a lively multicultural party.
 >
-> It will be a fun chance to enjoy great food, experience different cultures, and make new friends. If you would like to join or host a booth, please reply by Wednesday.
+> It will be a great opportunity to enjoy delicious food and make new friends. Please reply to this email before July 10 if you would like to apply for a stall or join us.
 >
 > Yours,  
 > Li Ming
 
-### Part B（48 · 轻量级简明学术风 · 动态对比双柱图：2018–2020 快递业务量，单位 billion）
-> The bar chart compares China's total and rural express delivery volumes from 2018 to 2020. Overall volume rose steadily from 51 billion parcels in 2018 to 64 billion in 2019, and reached 83 billion in 2020. Rural express delivery grew even more remarkably, increasing slightly from 12 billion to 15 billion in 2019 before doubling to 30 billion parcels in 2020.
+### Part B（48 · 轻量级简明学术风 · 动态对比双柱图 · 底座插件 B + 尾段①）
+> The bar chart tracks changes in China's express delivery volume between 2018 and 2020. The total volume rose steadily from 51 billion in 2018 to 64 billion in 2019, and reached 83 billion in 2020. Meanwhile, the volume in rural areas experienced an even sharper rise, edging up from 12 billion to 15 billion in 2019 and then doubling to 30 billion in 2020.
 >
-> Two primary drivers lie behind this rapid expansion. First, the wide popularity of e-commerce and improved logistics networks brought high accessibility to online shopping, allowing consumers to order daily goods anytime and anywhere. Beyond that, rising disposable income and stronger purchasing power in rural areas unlocked huge demand, while faster rural delivery services bridged the gap between urban markets and village households.
+> This notable trend primarily stems from two key factors. First and foremost, online shopping stands out for its high accessibility and digital convenience. This enables most consumers to buy daily necessities effortlessly anytime and anywhere. Beyond that, rising disposable income and upgraded rural express services prompt rural residents to shop online more frequently. Consequently, both urban and rural residents increasingly treat express delivery as an indispensable daily service rather than a rare choice. Taken together, these factors largely shape Chinese residents' lifestyle.
 >
-> Overall, this surge reflects both digital convenience and stronger domestic consumption. With continued upgrades in green packaging and rural logistics, the express industry is likely to bring even greater benefits in the years ahead.
+> Overall, this upward trend is encouraging and reflects digital convenience and stronger domestic consumption. With continued support from local governments and express enterprises, China's express industry is likely to bring lasting benefits in the years ahead.
 
-- **复用标签**：`动态双柱图（一般过去时 + doubled）`｜`视角 1（digital convenience）+ 视角 2（purchasing power）+ 视角 5（bridge the gap）`
+- **复用标签**：`动态双柱图（个人全篇标杆）`｜`6 句底座 + 插件 B（视角 1 + 视角 2）`｜`尾段①正向展望`
 
 ---
 
 ## 2021 年
 
-### Part A（47 · 友善自然档 · 线上会议邀请，署名 `Li Ming`）
+### Part A（47 · 友善自然档 · 积木 1 线上会议详情 + 积木 2A 邀约 · 署名 `Li Ming`）
 > Dear Jack,
 >
-> How have you been? I am organizing an online meeting for students in our department, and I would like to invite you to join us.
+> I hope this email finds you well. I am writing to introduce our upcoming online meeting for department students and warmly invite you to join us.
 >
-> The meeting will take place via Zoom from 2:00 p.m. to 4:00 p.m. this Sunday, focusing on cross-cultural study tips and thesis preparation. Two senior professors will first share practical suggestions for about an hour, followed by an open discussion where international and local students can exchange ideas. I have attached the meeting link and agenda to this email for your convenience.
+> The meeting will be held online via Zoom from 2:00 p.m. to 4:00 p.m. this Sunday. It will feature practical study tips from two senior professors, along with an open discussion on thesis preparation. You are also welcome to share your own study experience, which will make the meeting truly memorable. I have attached the meeting link for your convenience.
 >
-> We would be delighted to have your voice in the discussion. Please let me know by Friday if you can make it.
+> It will be a great opportunity to exchange ideas and make new friends. Please reply to this email before Friday if you would like to join us or have any questions.
 >
 > Yours,  
 > Li Ming
 
-### Part B（48 · 轻量级简明学术风 · 多选柱状图：居民体育锻炼方式）
-> The bar chart illustrates how residents in a city prefer to do physical exercise. Exercising alone ranks first, chosen by 54.3% of respondents, followed closely by working out with friends at 47.7%. By contrast, exercising with family members and joining group activities receive noticeably lower shares, at 23.9% and 15.8% respectively.
+### Part B（48 · 轻量级简明学术风 · 多选柱状图 · 底座插件 A + 尾段②）
+> The bar chart illustrates the results of a survey on the main ways of doing physical exercise among residents in a city. Exercising alone ranks first, chosen by 54.3% of respondents, followed closely by working out with friends at 47.7%. By contrast, exercising with family members and joining group activities receive noticeably lower shares, at 23.9% and 15.8% respectively.
 >
-> Several factors explain this distribution. First, working out alone offers high accessibility and flexibility, allowing busy urban residents to fit exercise easily into their daily routines without matching other people's schedules. Beyond that, exercising with friends remains highly popular because shared workouts help relieve daily stress, provide social enjoyment, and motivate people to stick to healthy habits over time.
+> This notable preference primarily stems from two key factors. First and foremost, exercising alone and working out with friends stand out for their high accessibility and flexible nature. This enables busy residents to relieve daily stress and stay energetic effortlessly in their daily routines. Beyond that, other options such as family workouts and group activities rely heavily on shared schedules and organized community programs. Yet such accessible fitness facilities and group programs remain relatively scarce in many neighborhoods. Taken together, these factors largely shape urban residents' exercise habits.
 >
-> Overall, the growing enthusiasm for regular exercise is encouraging regardless of the format. To promote physical and mental well-being even further, communities could provide more accessible fitness spaces and organize flexible family or group events that cater to different needs.
+> Overall, this pattern is understandable in modern life, yet it is essential to strike a balance between individual workouts and group exercise. To support residents' physical and mental well-being, communities and local governments could provide more accessible options that cater to different needs.
 
-- **复用标签**：`多选柱图（chosen by）`｜`视角 1（high accessibility）+ 视角 3（fit easily into daily routines / relieve daily stress）`｜`尾段-建议`
+- **复用标签**：`多选柱图（chosen by）`｜`6 句底座 + 插件 A（flexible nature）`｜`尾段②机构改善`
 
 ---
 
 ## 2020 年
 
-### Part A（47 · 礼貌友善档 · 古迹介绍与建议，署名 `Li Ming`）
+### Part A（47 · 友善自然档 · 积木 4A 古迹介绍 + 积木 3 参观建议 · 署名 `Li Ming`）
 > Dear International Students,
 >
-> I am writing to share details about our upcoming visit to the Forbidden City this Saturday and offer a few practical tips for the trip.
+> I hope this email finds you well. I am writing to introduce the Forbidden City and share two practical suggestions for Saturday's visit.
 >
-> Located in the heart of Beijing, the Forbidden City served as the imperial palace for nearly five hundred years and is one of the largest and best-preserved ancient wooden complexes in the world. During the tour, you will see grand halls, traditional roofs, and valuable historical treasures that reflect Chinese history and art.
+> The Forbidden City is well known for its grand wooden halls and nearly five hundred years of royal history. During the tour, you will see traditional roofs and valuable treasures. In addition, it offers a vivid window into ancient Chinese culture.
 >
-> To make your visit smoother, please bring your passport for ticket entry and wear comfortable walking shoes, as the palace grounds are quite large. Renting an English audio guide at the entrance is also a great way to understand the stories behind each hall.
+> First, please bring your passport and wear comfortable shoes, which helps you enter smoothly and walk easily. Second, renting an English audio guide gives you a great chance to broaden your horizons and learn the history behind each hall.
 >
-> Looking forward to a wonderful trip together!
+> I hope my suggestions help you enjoy a wonderful trip. Feel free to write back if you have any questions.
 >
 > Yours,  
 > Li Ming
 
-### Part B（48 · 轻量级简明学术风 · 单选饼图：高校学生手机阅读目的）
-> The pie chart breaks down the purposes of mobile phone reading among university students. Learning knowledge accounts for the largest share at 59.5%, followed by killing time at 21.3%. Meanwhile, obtaining information represents 17.0%, whereas other purposes make up only 2.2% of the total.
+### Part B（48 · 轻量级简明学术风 · 单选饼图 · 底座插件 B + 尾段①）
+> The pie chart breaks down the purposes of smartphone reading among university students. Acquiring knowledge constitutes the majority at 59.5%, while passing the time ranks second at 21.3%. Meanwhile, accessing information represents 17.0%, whereas other purposes make up merely 2.2% of the total.
 >
-> Two primary reasons explain why most students use mobile reading for study and information. First, mobile reading offers high accessibility and digital convenience, allowing students to search for new knowledge and review course materials anytime and anywhere during short breaks. Beyond that, facing a competitive job market and demanding coursework, college students increasingly value practical skills and self-directed learning, which leads them to treat smartphones as efficient learning tools rather than pure entertainment devices.
+> This notable preference primarily stems from two key factors. First and foremost, smartphone reading stands out for its high accessibility and low entry barrier. This enables students to access knowledge and information effortlessly in their daily study routines. Beyond that, demanding coursework and a competitive job market prompt students to focus on practical learning. Consequently, they increasingly treat smartphones as efficient learning tools rather than pure entertainment devices. Taken together, these factors largely shape students' purposes of smartphone reading.
 >
-> Overall, this trend is encouraging and shows that students are making productive use of digital technology. With mindful time management, mobile reading can continue to support both academic growth and lifelong learning.
+> Overall, this positive pattern is encouraging and reflects the educational value of digital reading. With continued support from universities and digital platforms, smartphone reading is likely to bring lasting benefits in the years ahead.
 
-- **复用标签**：`单选饼图（accounts for / represents / makes up）`｜`视角 1（high accessibility）+ 视角 4（competitive job market）`｜`尾段-正向`
+- **复用标签**：`单选饼图（个人首中段标杆）`｜`6 句底座 + 插件 B（视角 1 + 视角 4）`｜`尾段①正向展望`
 
 ---
 
 ## 2019 年
 
-### Part A（47 · 礼貌正式档·零缩写 · 辩论选题与安排汇报，署名 `Li Ming`）
+### Part A（47 · 礼貌正式档·零缩写 · 积木 5B 提辩题 + 积木 1 活动安排 · 署名 `Li Ming`）
 > Dear Professor Smith,
 >
 > Thank you for entrusting me with organizing the upcoming debate on urban traffic. I am writing to propose a specific debate topic and outline the arrangements for your review.
 >
-> I would like to propose the topic: "Should cities restrict private car use to ease traffic congestion?" This question is closely linked to students' daily lives and allows both sides to present clear arguments regarding public transportation, personal convenience, and environmental protection.
+> I would like to propose the topic: "Should cities limit private cars to ease traffic jams?" This question is closely linked to students' daily lives and allows both sides to share clear views on convenience and environmental protection.
 >
-> As for the arrangements, the debate is scheduled for 2:00 p.m. next Friday in Lecture Hall 201. Two teams of four students will compete across three rounds, followed by a brief question-and-answer session with the audience.
+> As for the arrangements, the debate will be held in Lecture Hall 201 at 2:00 p.m. next Friday. Two teams of four students will debate in three rounds, followed by a brief question-and-answer session.
 >
 > Thank you for your guidance. I would appreciate your feedback on whether this topic and plan need any adjustment.
 >
 > Sincerely,  
 > Li Ming
 
-### Part B（48 · 轻量级简明学术风 · 动态对比柱图：2013 与 2018 毕业生去向）
-> The bar chart compares the post-graduation choices of undergraduate students at a university in 2013 and 2018. Seeking employment remained the main path, though its share declined from 68.1% in 2013 to 60.7% in 2018. By contrast, the proportion choosing to pursue further education rose noticeably from 26.3% to 34.0%, while the share starting their own businesses doubled from 1.3% to 2.6%.
+### Part B（48 · 轻量级简明学术风 · 动态对比双柱图 · 底座插件 B + 尾段③）
+> The bar chart tracks changes in the post-graduation choices of undergraduate students at a university between 2013 and 2018. Seeking employment remained the main path, though its share declined from 68.1% in 2013 to 60.7% in 2018. Meanwhile, the share pursuing further education rose steadily from 26.3% to 34.0%, while the proportion starting their own businesses experienced an even sharper rise, doubling from 1.3% to 2.6%.
 >
-> Several factors explain these shifts. First, facing an increasingly competitive job market, more undergraduates realize that pursuing further education can strengthen their academic qualifications and long-term career prospects. Beyond that, stronger university support and a more encouraging innovation environment have given ambitious graduates greater confidence to start their own businesses rather than following traditional job paths alone.
+> This notable trend primarily stems from two key factors. First and foremost, pursuing further education stands out for its clear academic and career advantages. This enables graduates to build stronger qualifications more effectively in a competitive job market. Beyond that, supportive university policies and a better innovation environment prompt ambitious graduates to start their own businesses. Consequently, they increasingly treat further study and entrepreneurship as practical career paths rather than risky choices. Taken together, these factors largely shape university graduates' post-graduation choices.
 >
-> Overall, this growing diversity in graduation paths reflects positive social and educational development. Whatever route they choose, it is essential for graduates to strike a balance between academic knowledge and practical skills to thrive in their future careers.
+> Overall, this trend is understandable in modern life, yet it is essential for graduates to strike a balance between academic knowledge and practical skills. With continued support from universities and society, graduates are likely to gain lasting benefits and achieve better development in the years ahead.
 
-- **复用标签**：`动态对比柱图（一般过去时 + doubled）`｜`视角 4（competitive job market / pursue further education）`｜`尾段（strike a balance between）`
+- **复用标签**：`动态对比柱图（declined / doubling）`｜`6 句底座 + 插件 B（more effectively）`｜`尾段③个人平衡`
 
 ---
 
 ## 2018 年
 
-### Part A（47 · 礼貌正式档·零缩写 · 取消拜访道歉与改期，署名 `Li Ming`）
+### Part A（47 · 礼貌正式档·零缩写 · 积木 7 道歉解释与改期 · 署名 `Li Ming`）
 > Dear Professor Smith,
 >
-> I am writing to sincerely apologize for having to cancel my planned visit to your office next Monday.
+> I hope this email finds you well. I am truly sorry that I have to cancel my travel plan and will not be able to visit you next Friday. I am writing to explain the situation and suggest a new time for our meeting.
 >
-> Unfortunately, I just received notice of an important academic interview that conflicts directly with my travel schedule, which prevents me from arriving as originally arranged. I deeply regret any inconvenience this sudden change may cause to your plans.
+> Unfortunately, my brother's wedding conflicts with my travel schedule, which prevents me from traveling as planned. I deeply regret any inconvenience this sudden change may cause. Would you mind rescheduling our meeting to July 15 to refine my paper?
 >
-> I still very much hope to meet you and discuss my research in person. Would it be convenient for you if we rescheduled our meeting for any afternoon between July 10 and July 14? Please let me know a time that works best for you.
->
-> Thank you very much for your understanding, and I look forward to your reply.
+> Please let me know a time that works best for you. Thank you very much for your understanding, and I look forward to your reply.
 >
 > Sincerely,  
 > Li Ming
 
-### Part B（48 · 轻量级简明学术风 · 单选饼图：2017 消费者选餐厅关注因素）
-> The pie chart breaks down the main factors consumers considered when choosing a restaurant in a city in 2017. Unique features accounted for the largest share at 36.3%, followed by service at 26.8% and environment at 23.8%. By contrast, price made up only 8.4% of the total, while other factors represented 4.7%.
+### Part B（48 · 轻量级简明学术风 · 单选饼图（过去年份 2017） · 底座插件 B + 尾段②）
+> The pie chart breaks down the main factors consumers considered when choosing a restaurant in a city in 2017. Unique features accounted for the largest share at 36.3%, while service ranked second at 26.8%. Meanwhile, environment represented 23.8%, whereas price and other factors made up 8.4% and 4.7% of the total respectively.
 >
-> Two primary reasons explain this shift away from price alone. First, rising disposable income has enabled more urban residents to dine out comfortably, leading to a clear shift toward quality and personal experience rather than focusing mainly on low cost. Beyond that, fierce competition in the catering industry pushes restaurants to invest in distinctive dishes, attentive service, and pleasant surroundings to attract and retain customers.
+> This notable preference primarily stems from two key factors. First and foremost, unique features, quality service, and a comfortable environment stand out for the enjoyable dining experience they create. This enables most consumers to relax and spend time with family effortlessly in their busy daily lives. Beyond that, rising disposable income prompts consumers to prioritize quality and personal experience. Consequently, they increasingly treat dining out as a pleasant social experience rather than a basic need. Taken together, these factors largely shape consumers' restaurant choices.
 >
-> Overall, this preference reflects higher living standards and more mature consumption habits. While uniqueness and atmosphere are appealing, restaurants should also maintain strict food safety and reasonable value to win lasting customer trust.
+> Overall, this pattern is understandable in modern life, yet it is essential to strike a balance between unique dining experiences and reasonable prices. To support consumers' growing expectations, restaurants and local regulators could provide better services that cater to different needs.
 
-- **复用标签**：`单选饼图（过去年份2017用过去时）`｜`视角 2（rising disposable income / a shift toward quality / attract and retain customers）`
+- **复用标签**：`单选饼图（2017 过去时）`｜`6 句底座 + 插件 B（个人中段标杆）`｜`尾段②机构改善`
 
 ---
 
 ## 2017 年
 
-### Part A（47 · 礼貌正式档·零缩写 · 接受教授讲座邀请与大纲，署名 `Li Ming`）
+### Part A（47 · 礼貌正式档·零缩写 · 接受邀请头 + 积木 5A 两段大纲 · 署名 `Li Ming`）
 > Dear Professor Williams,
 >
-> Thank you very much for your kind invitation to speak about Chinese culture to the international students. I am honored to accept and look forward to the presentation.
+> Thank you very much for your kind invitation to give a talk on Chinese culture to the international students. I am honored to accept and am writing to outline my presentation for your review.
 >
-> To make the talk both informative and engaging, I plan to divide it into two main parts. First, I will briefly introduce the evolution of Chinese characters, showing how everyday words reflect ancient history and values. Second, I will highlight traditional Chinese festivals such as the Spring Festival and Mid-Autumn Festival, focusing on family traditions and seasonal foods.
+> I plan to divide the talk into two clear parts. First, I will introduce the evolution of Chinese characters, which helps students understand how everyday words reflect ancient history and values. Second, I will highlight traditional Chinese festivals such as the Spring Festival and Mid-Autumn Festival, focusing on family traditions and seasonal foods.
 >
-> Please let me know if you would like me to adjust any part of this outline or add specific topics. Thank you again for this opportunity, and I look forward to your reply.
+> Thank you for your guidance. I would appreciate your feedback on whether this outline needs any adjustment.
 >
 > Sincerely,  
 > Li Ming
 
-### Part B（48 · 轻量级简明学术风 · 双折线动态图：2013–2015 博物馆数量与人次）
-> The line chart tracks changes in the number of museums and museum visits in China between 2013 and 2015. The number of museums rose steadily from 4,165 in 2013 to 4,510 in 2014, and reached 4,692 in 2015. Over the same period, annual visits increased markedly from 637.8 million to 781.1 million, showing strong and growing public interest.
+### Part B（48 · 轻量级简明学术风 · 双折线动态图（2013–2015） · 底座插件 B + 尾段①）
+> The line chart tracks changes in the number of museums and museum visits in China between 2013 and 2015. The number of museums rose steadily from 4,165 in 2013 to 4,510 in 2014, and reached 4,692 in 2015. Meanwhile, annual visits experienced an even sharper rise, jumping from 637.8 million in 2013 to 781.1 million in 2015.
 >
-> Two main factors lie behind this encouraging growth. First, rising disposable income has prompted more citizens to look beyond material comfort and pursue cultural enrichment and lifelong learning in their spare time. Beyond that, expanded public services—including free admission policies, new exhibition halls, and interactive displays—have made museums far more accessible and appealing to visitors of all ages.
+> This notable trend primarily stems from two key factors. First and foremost, modern museums stand out for their free admission and interactive nature. This enables citizens of all ages to acquire cultural knowledge and enjoy history effortlessly in their spare time. Beyond that, rising disposable income and expanded public services prompt more families to seek cultural enrichment. Consequently, Chinese residents increasingly treat museum visits as a popular weekend activity rather than a rare outing. Taken together, these factors largely shape the steady growth in museum visits.
 >
-> Overall, this upward trend reflects both cultural confidence and improved public services. With continued support for museum innovation and heritage preservation, museums will play an even stronger role in enriching citizens' cultural literacy.
+> Overall, this upward trend is encouraging and reflects the cultural value of public museums. With continued support from local governments and cultural institutions, museums are likely to bring lasting benefits in the years ahead.
 
-- **复用标签**：`双折线动态图（number of + million visits，过去时）`｜`视角 2 + 视角 5（expanded public services）`｜`尾段-正向`
+- **复用标签**：`双折线动态图（million visits + 过去时）`｜`6 句底座 + 插件 B（视角 2 + 视角 5）`｜`尾段①正向展望`
 
 ---
 
 ## 2016 年
 
-### Part A（47 · 友善自然档 · 感谢祝贺与分享翻译建议，署名 `Li Ming`）
+### Part A（47 · 友善自然档 · 感谢祝贺头 + 积木 3 双建议 · 署名 `Li Ming`）
 > Dear Jack,
 >
-> Thank you so much for your warm congratulations on my award in the translation competition! Your encouragement really means a lot to me.
+> Thank you so much for your warm congratulations on my award in the translation competition! Based on my experience, I am writing to share two practical suggestions on improving translation skills.
 >
-> Regarding your question about improving translation skills, I would be happy to share a few tips that helped me most. First, read widely in both Chinese and English, paying close attention to how natural expressions differ between the two languages rather than translating word for word. Second, try translating a short paragraph every day and comparing your version with a polished reference to spot recurring grammar and word-choice habits.
+> First, read widely in both Chinese and English, which helps you notice natural expressions rather than translating word for word. Second, try translating a short paragraph every day and comparing it with a good reference, which gives you a great chance to broaden your horizons and fix recurring grammar habits.
 >
-> I hope these suggestions are helpful. Feel free to write back if you would like to practice together sometime!
+> I hope my advice helps you make steady progress. Feel free to write back if you have any questions.
 >
 > Yours,  
 > Li Ming
 
-### Part B（48 · 轻量级简明学术风 · 单选饼图：高校学生旅游目的）
-> The pie chart breaks down the travel purposes of students at a university. Enjoying scenery accounts for the largest share at 37%, followed closely by relieving pressure at 33%. By contrast, making friends and developing independence make up much smaller shares, at 9% and 6% respectively, while other purposes represent 15% of the total.
+### Part B（48 · 轻量级简明学术风 · 单选饼图 · 底座插件 A + 尾段③）
+> The pie chart breaks down the travel purposes of students at a university. Enjoying scenery accounts for the largest share at 37%, while relieving pressure ranks second at 33%. Meanwhile, making friends and developing independence represent 9% and 6% respectively, whereas other purposes make up 15% of the total.
 >
-> Two primary reasons explain why sightseeing and relaxation dominate students' travel choices. First, facing heavy coursework and exam stress, college students naturally treat holidays as a welcome opportunity to enjoy natural beauty and relieve daily stress. Beyond that, rising living standards and more convenient transportation have made short leisure trips easy to arrange without requiring extensive planning.
+> This notable preference primarily stems from two key factors. First and foremost, enjoying scenery and relieving pressure stand out for their relaxing nature and low entry barrier. This enables busy students to ease academic stress and stay energetic effortlessly during short holidays. Beyond that, other purposes such as making friends and developing independence rely heavily on careful route planning and active social engagement. Yet such experience and opportunities remain relatively scarce during brief student trips. Taken together, these factors largely shape university students' travel purposes.
 >
-> Overall, traveling for enjoyment and mental recovery is healthy and understandable, yet it is also valuable to broaden the experience. By planning routes independently and engaging with local culture, students can combine relaxation with personal growth and practical skills.
+> Overall, this pattern is understandable in modern life, yet it is essential for students to strike a balance between relaxation and personal growth. With proper planning, students are likely to gain lasting benefits and enjoy a more meaningful life in the years ahead.
 
-- **复用标签**：`单选饼图`｜`视角 3（relieve daily stress）+ 视角 2/4`｜`尾段-建议`
+- **复用标签**：`单选饼图（accounts for the largest share）`｜`6 句底座 + 插件 A（relaxing nature）`｜`尾段③个人平衡`
 
 ---
 
 ## 2015 年
 
-### Part A（47 · 正式公告 Notice · 严格无个人名与大学名）
+### Part A（47 · 正式公告 Notice · 独立 Notice 公告壳 · 严格无个人名与大学名）
 > Notice  
 > June 5, 2026
 >
-> Our university will host a five-day summer camp for high school students starting on July 15. Designed to broaden participants' horizons and build teamwork skills, the camp will include campus tours, science workshops, English speech activities, and an evening bonfire party.
+> Our university will hold a summer camp for high school students, which will start on July 15 and last five days. To help students adapt to university life in advance, the camp will include some small public lectures, campus tours, and an evening bonfire party.
 >
-> We are now recruiting enthusiastic and responsible student volunteers to assist with event organization and guide the high school guests. Good communication skills and availability throughout the five days are required.
+> We are now looking for enthusiastic student volunteers with strong organizational skills to assist with related activities and answer participants' questions. Applicants should have free time during the whole program and have good communication skills.
 >
-> Anyone interested can sign up by sending a brief introduction to volunteer@abc.com before June 25.
+> Anyone interested can sign up by sending a brief introduction to volunteer@abc.com before 7:00 p.m. on June 25.
 >
 > The Student Union
 
-### Part B（48 · 轻量级简明学术风 · 单选饼图：春节假期花销比例）
+### Part B（48 · 轻量级简明学术风 · 单选饼图 · 底座插件 B + 尾段③）
 > The pie chart breaks down residents' holiday spending during the Spring Festival in a Chinese city. New Year gifts account for the largest share at 40% of the total. Meanwhile, dining gatherings, transportation, and other expenses represent equal shares, making up 20% each.
 >
-> Two main factors lie behind this spending pattern. First, the Spring Festival is the most important occasion for family reunions and social visits, and exchanging gifts remains a traditional way to show care and strengthen close relationships. Beyond that, rising disposable income has strengthened households' purchasing power, enabling families to spend more freely on holiday presents, meals, and travel.
+> This notable preference primarily stems from two key factors. First and foremost, exchanging New Year gifts stands out for its cultural and emotional value. This enables urban residents to express care and strengthen family bonds effortlessly during the holiday season. Beyond that, rising disposable income and stronger purchasing power prompt families to spend more freely on gifts, meals, and travel. Consequently, people increasingly treat holiday spending as a warm way to celebrate reunions rather than a heavy financial burden. Taken together, these factors largely shape residents' Spring Festival spending habits.
 >
-> Overall, holiday spending reflects both warmer living standards and cherished family traditions. At the same time, it is helpful for residents to keep consumption rational and remember that genuine care matters far more than expensive gifts.
+> Overall, this pattern is understandable in modern life, yet it is essential for residents to strike a balance between festive traditions and rational spending. With proper planning, families are likely to gain lasting benefits and enjoy a more meaningful holiday in the years ahead.
 
-- **复用标签**：`Notice 标杆格式` / `单选饼图`｜`视角 2（rising disposable income / purchasing power）`｜`尾段-建议`
+- **复用标签**：`Notice 个人标杆`｜`单选饼图`｜`6 句底座 + 插件 B（视角 2）`｜`尾段③个人平衡`
 
 ---
 
 ## 2014 年
 
-### Part A（47 · 友善自然档 · 介绍生活习惯与求建议，署名 `Li Ming`）
+### Part A（47 · 友善自然档 · 积木 4B 个人习惯 + 积木 6B 求建议 · 署名 `Li Ming`）
 > Dear John,
 >
-> I am really excited that we will share an apartment while I study abroad next semester. Before I arrive, I would like to share a bit about my daily habits so we can get along smoothly.
+> I hope this email finds you well. As we will share an apartment next semester, I am writing to introduce my daily habits and ask for some practical advice on local life.
 >
-> I keep a fairly regular schedule, usually going to bed around 11:00 p.m. and getting up at 7:00 a.m. I prefer a quiet and tidy living space, and I am always happy to share household chores. In my free time, I enjoy reading and cooking simple meals.
+> In my daily life, I keep a regular schedule, sleeping around 11:00 p.m. and waking up at 7:00 a.m. I prefer a quiet and tidy living space and am happy to share chores. In addition, I enjoy reading and cooking simple meals.
 >
-> Since this is my first time living in your city, could you give me some practical advice on daily life there, such as local transportation, grocery shopping, or what clothes to pack?
+> I would love to ask for your advice before arriving. Could you tell me what clothes to pack and how local transportation works? I am also curious about where students usually buy groceries nearby.
 >
-> Looking forward to meeting you soon.
+> Looking forward to your reply and meeting you soon.
 >
 > Yours,  
 > Li Ming
 
-### Part B（48 · 轻量级简明学术风 · 动态双柱图：1990–2010 城乡人口，单位 million）
-> The bar chart tracks changes in China's urban and rural populations between 1990 and 2010. During this twenty-year period, the urban population rose steadily from 300 million in 1990 to 458 million in 2000, and then climbed sharply to 666 million in 2010. By contrast, the rural population declined gradually from 834 million to 674 million, leaving the two groups almost equal in size by 2010.
+### Part B（48 · 轻量级简明学术风 · 动态对比双柱图（1990–2010，单位 million） · 底座插件 B + 尾段②）
+> The bar chart tracks changes in China's urban and rural populations between 1990 and 2010. The urban population rose steadily from 300 million in 1990 to 458 million in 2000, and climbed sharply to 666 million in 2010. By contrast, the rural population declined gradually from 834 million in 1990 to 674 million in 2010, leaving the two groups almost equal in size.
 >
-> Several factors explain this rapid shift toward urbanization. First, expanding industries and service sectors in cities created far more job opportunities and higher incomes, encouraging millions of rural residents to move for better livelihoods. Beyond that, cities generally offered expanded public services, including better healthcare, schools, and transportation, which made urban living increasingly attractive to younger families.
+> This notable trend primarily stems from two key factors. First and foremost, urban areas stand out for their abundant job opportunities and higher incomes. This enables millions of rural residents to improve their living standards more effectively. Beyond that, expanded public services in healthcare and education prompt younger families to settle in cities. Consequently, people increasingly treat urban living as a practical path to better development rather than a distant dream. Taken together, these factors largely shape China's urban and rural population shift.
 >
-> Overall, this trend reflects China's remarkable economic transformation and modernization. At the same time, to ensure balanced growth in the years ahead, greater efforts are needed to ease urban pressure while improving infrastructure and opportunities in rural areas.
+> Overall, this trend is understandable in modern life, yet it is essential to strike a balance between urban expansion and rural development. To support residents' long-term development, local governments could provide better services and infrastructure that cater to different needs.
 
-- **复用标签**：`动态双柱图（million 单位 + 过去时）`｜`视角 2（收入就业）+ 视角 5（expanded public services）`｜`尾段-建议`
+- **复用标签**：`动态双柱图（million + declined）`｜`6 句底座 + 插件 B（more effectively）`｜`尾段②机构改善`
 
 ---
 
 ## 2013 年
 
-### Part A（47 · 友善自然档 · 义卖通知与动员，署名 `Li Ming`）
+### Part A（47 · 友善自然档 · 积木 1 义卖详情 + 积木 2A 群体动员 · 署名 `Li Ming`）
 > Dear Classmates,
 >
-> I am writing to share the details of our class charity sale for children in need and invite all of you to take part.
+> I hope this email finds you well. I am writing to introduce our upcoming class charity sale for children in need and warmly invite all of you to take part.
 >
-> The sale will be held on the campus playground from 2:00 p.m. to 5:00 p.m. this Saturday. We plan to collect and sell secondhand books, stationery, handmade crafts, and clean everyday items. All the money raised will be donated to support the education of children in remote areas.
+> The sale will be held on the campus playground from 2:00 p.m. to 5:00 p.m. this Saturday. It will feature secondhand books and stationery, along with handmade crafts and clean everyday items. All the money raised will support children's education in remote areas. You are also welcome to donate useful items before Friday evening or buy something on Saturday, which will make the event truly meaningful.
 >
-> Every small contribution makes a real difference. You can join by donating useful items before Friday evening or by stopping by on Saturday to buy something you like. Let us work together to make this event meaningful!
+> It will be a great opportunity to help others and share kindness. Please reply to this email before Friday if you would like to donate items or have any questions.
 >
 > Yours,  
 > Li Ming
 
-### Part B（48 · 轻量级简明学术风 · 独立柱状图：高校各年级兼职比例）
-> The bar chart illustrates the proportion of students taking part-time jobs across four college years at a university. The rate stays relatively high and climbs slightly during the first three years, rising from 67.77% among freshmen to 71.13% among sophomores and 71.93% among juniors. In the senior year, however, the figure surges noticeably to 88.24%.
+### Part B（48 · 轻量级简明学术风 · 独立柱状图 · 底座插件 B + 尾段③）
+> The bar chart illustrates the proportion of students taking part-time jobs across four college years at a university. Seniors rank first at 88.24%, followed by juniors at 71.93%. By contrast, sophomores and freshmen show slightly lower rates, at 71.13% and 67.77% respectively.
 >
-> Two primary reasons lie behind this pattern. First, taking part-time work offers hands-on experience that helps students build practical skills and adapt to a competitive job market. As graduation approaches, seniors naturally feel stronger pressure to prepare for future careers, which explains the sharp jump in the fourth year. Beyond that, earning extra income allows college students to relieve financial pressure on their families and gain greater personal independence.
+> This notable pattern primarily stems from two key factors. First and foremost, taking part-time jobs stands out for its practical and hands-on nature. This enables students to build workplace skills and gain financial independence more effectively outside the classroom. Beyond that, a competitive job market prompts senior students to prepare for future careers earlier. Consequently, college students increasingly treat part-time work as an essential career preparation rather than a simple way to earn pocket money. Taken together, these factors largely shape college students' participation in part-time jobs.
 >
-> Overall, part-time work brings valuable benefits when managed wisely, yet it is essential for students to strike a balance between academic studies and work experience. With proper time management, students can gain practical competence without falling behind in their coursework.
+> Overall, this pattern is understandable in modern life, yet it is essential for students to strike a balance between academic studies and part-time work. With proper planning, students are likely to gain lasting benefits and achieve better development in the years ahead.
 
-- **复用标签**：`独立柱图（禁 account for）`｜`视角 4（hands-on experience / practical skills / competitive job market）`｜`尾段（strike a balance between）`
+- **复用标签**：`独立柱图（降序排布·禁 account for）`｜`6 句底座 + 插件 B（practical nature）`｜`尾段③个人平衡`
 
 ---
 
 ## 2012 年
 
-### Part A（47 · 礼貌正式档·零缩写 · 电子词典投诉，署名 `Zhang Wei`）
+### Part A（47 · 礼貌正式档·零缩写 · 陌生客服头 + 积木 8 双故障投诉 · 署名 `Zhang Wei`）
 > Dear Sir or Madam,
 >
-> I am writing to report a quality problem with an electronic dictionary that I ordered from your online store last week (Order No. 20260812).
+> As a customer who recently purchased an electronic dictionary from your online store, I am writing to complain about a few annoying issues with my device and seek a proper solution.
 >
-> When the dictionary arrived, I found two serious defects that prevent me from using it properly. First, several keys on the keypad are unresponsive and require repeated pressing. Second, the device frequently shuts down on its own after only a few minutes of use, even when the battery is fully charged.
+> I found two serious problems when it arrived. First, the battery always feels burning hot as soon as I turn it on, which makes it difficult to use. Second, the screen often flashes randomly for no reason and hurts my eyes.
 >
-> Since I need this dictionary for my daily studies, I would appreciate it if you could arrange a replacement or a full refund as soon as possible. Thank you for your prompt attention to this matter, and I look forward to your early reply.
+> I would appreciate it if you could arrange a replacement or a full refund as soon as possible. Thank you for your prompt attention to this matter, and I look forward to your reply.
 >
 > Sincerely,  
 > Zhang Wei
 
-### Part B（48 · 轻量级简明学术风 · 二维交叉表格：公司员工工作满意度）
-> The table compares employee job satisfaction across three age groups in a company. Employees over 50 stand out with the highest satisfaction rate at 40.0% and the lowest dissatisfaction rate at only 10.0%. In sharp contrast, workers aged 41 to 50 report zero satisfaction (0.0%) and a striking 64.0% dissatisfaction rate, while half of both the under-40 and over-50 groups remain uncertain at 50.0%.
+### Part B（48 · 轻量级简明学术风 · 二维交叉表格 · 底座插件 A + 尾段②）
+> The table compares employee job satisfaction across three age groups in a company. Employees over 50 stand out with the highest satisfaction rate at 40.0% and the lowest dissatisfaction rate at only 10.0%. In sharp contrast, workers aged 41 to 50 report zero satisfaction and a striking 64.0% dissatisfaction rate, while half of those aged 40 and under remain uncertain at 50.0%.
 >
-> Several factors explain this sharp age gap. First, mid-career employees between 41 and 50 often face heavy pressure from both workplace expectations and family responsibilities. When career advancement slows down while daily stress rises, dissatisfaction easily grows. Beyond that, employees over 50 generally enjoy greater financial stability and more realistic career goals, which allows them to feel more content with their current roles.
+> This notable pattern primarily stems from two key factors. First and foremost, employees over 50 stand out for their stable careers and realistic goals. This enables them to feel more satisfied with their daily work. Beyond that, workers aged 41 to 50 rely heavily on clear career growth and adequate workplace support to balance heavy family and job pressure. Yet such support and advancement opportunities remain relatively scarce in many companies. Taken together, these factors largely shape employee job satisfaction across age groups.
 >
-> Overall, this pattern highlights the need for companies to pay closer attention to mid-career staff. To build a healthier workplace, management could offer clearer growth paths, fair recognition, and better social support that cater to employees at different life stages.
+> Overall, this pattern is understandable in modern life, yet it is essential to strike a balance between workplace demands and personal well-being. To support employees' physical and mental well-being, companies could provide better services and support programs that cater to different needs.
 
-- **复用标签**：`二维交叉表格（stands out / In sharp contrast）`｜`视角 5（职场压力与社会支持）`｜`尾段-建议（cater to）`
+- **复用标签**：`二维交叉表格（个人首段标杆）`｜`6 句底座 + 插件 A（视角 5）`｜`尾段②机构改善`
 
 ---
 
 ## 2011 年
 
-### Part A（47 · 友善自然档 · 祝贺与大学建议，收件人 `Li Ming`，署名 `Zhang Wei`）
+### Part A（47 · 友善自然档 · 祝贺头 + 积木 3 双建议 + 祝贺尾 · 收件人 `Li Ming` · 署名 `Zhang Wei`）
 > Dear Li Ming,
 >
-> Congratulations on being admitted to your dream university! I am genuinely happy for you—all your hard work over the past few years has truly paid off.
+> Congratulations on your admission! I am sincerely glad to hear that you have just been admitted to a university. Based on my experience, I am writing to share two practical suggestions on how to get prepared for your upcoming university life.
 >
-> As you prepare for campus life, I would like to share a few practical suggestions. First, try to build good time-management habits early, since university study requires much more independent planning than high school. Second, practice basic daily living skills, such as budgeting and taking care of yourself, so you can settle into the new environment smoothly. Finally, stay open to making new friends and joining clubs that match your interests.
+> First, you will have more free time at university, so gradually learning to manage your leisure time helps you study efficiently rather than waste it. Second, cultivating some hobbies and joining some clubs will help you make more friends, which gives you a great chance to broaden your horizons and enhance your sense of well-being.
 >
-> Wishing you an exciting and rewarding start to university life! Write back whenever you have time.
+> Once again, congratulations! I wish you a wonderful and fulfilling college life. Feel free to write back if you have any questions.
 >
 > Yours,  
 > Zhang Wei
 
-### Part B（48 · 轻量级简明学术风 · 动态对比柱图：2008/2009 部分汽车品牌市场份额）
-> The bar chart compares the domestic market shares of selected car brands in China in 2008 and 2009. Domestic brands rose noticeably from roughly 26% in 2008 to around 32% in 2009, overtaking Japanese brands as the leading group. By contrast, Japanese brands dropped from about 35% to roughly 26% over the same period, whereas American brands remained nearly stable, edging up from around 12% to 13%.
+### Part B（48 · 轻量级简明学术风 · 动态对比多柱图（2008–2009） · 底座插件 B + 尾段①）
+> The bar chart tracks changes in the domestic market shares of selected car brands in China between 2008 and 2009. Domestic brands rose steadily from around 26% in 2008 to roughly 32% in 2009, overtaking Japanese brands as the leading group. By contrast, Japanese brands declined from about 35% to roughly 26%, while American brands remained relatively stable at around 12% to 13%.
 >
-> Two primary reasons lie behind this shift. First, domestic automakers invested heavily in independent technology and improved product quality while keeping prices competitive, which made their vehicles increasingly attractive to cost-conscious buyers. Beyond that, rising disposable income and changing consumer preferences led more Chinese drivers to value cost-effectiveness and reliable local after-sales service rather than relying solely on foreign brand names.
+> This notable trend primarily stems from two key factors. First and foremost, domestic car brands stand out for their improving quality and cost-effectiveness. This enables ordinary families to access reliable cars effortlessly at affordable prices. Beyond that, rising disposable income and better local after-sales services prompt Chinese drivers to trust domestic automakers. Consequently, consumers increasingly treat domestic cars as a practical first choice rather than a low-end alternative. Taken together, these factors largely shape the changing car market in China.
 >
-> Overall, the growth of domestic brands is encouraging and reflects stronger local manufacturing capacity. To sustain this momentum in a competitive market, Chinese automakers should continue improving innovation, safety standards, and customer service.
+> Overall, this upward trend is encouraging and reflects the rising strength of domestic manufacturing. With continued support from local governments and automakers, China's car industry is likely to bring lasting benefits in the years ahead.
 
-- **复用标签**：`动态对比柱图（selected brands + 过去时）`｜`视角 2（rising disposable income / value cost-effectiveness）`
+- **复用标签**：`动态对比柱图（selected brands + declined）`｜`6 句底座 + 插件 B（视角 2）`｜`尾段①正向展望`
 
 ---
 
 ## 2010 年
 
-### Part A（47 · 半正式友善档·零缩写 · 感谢款待与邀访华，署名 `Zhang Wei`）
+### Part A（47 · 半正式友善档·零缩写 · 积木 6A 感谢款待 + 积木 2B 单人邀访华 · 署名 `Zhang Wei`）
 > Dear Bob,
 >
-> I have just returned safely from the United States, and I am writing to thank you for your warm hospitality during last month's China-U.S. cultural exchange program.
+> Thank you so much for your warm hospitality during my stay in the United States. I am writing to express my sincere thanks and warmly invite you to visit China. I especially loved your patient introductions and generous help, as they made me feel completely at home.
 >
-> Your generous help and patient introductions made me feel completely at home and helped me get the most out of every activity. I also deeply appreciate the book you gave me, which offered a wonderful window into American culture and left me with lasting memories.
+> Knowing your strong interest in Chinese culture, I would love for you to visit China whenever it is convenient for you. I would be delighted to show you around famous landmarks and share authentic local dishes with you.
 >
-> To return your kindness, I would like to sincerely invite you to visit China whenever it is convenient for you. I would be delighted to show you around local landmarks and share authentic Chinese food with you.
->
-> Looking forward to welcoming you here someday.
+> Thanks again for your kindness. Please reply to this email whenever you have a travel plan, and I look forward to welcoming you here soon.
 >
 > Sincerely,  
 > Zhang Wei
 
-### Part B（48 · 轻量级简明学术风 · 动态多柱图：2000–2008 手机用户，单位 billion）
-> The bar chart compares mobile-phone subscriptions in developing and developed countries from 2000 to 2008. Subscriptions in developing countries surged dramatically from roughly 0.4 billion in 2000 to about 4.0 billion in 2008, overtaking developed countries around 2003. By contrast, subscriptions in developed countries climbed slowly from approximately 0.6 billion to 1.0 billion, remaining nearly unchanged in the final two years.
+### Part B（48 · 轻量级简明学术风 · 动态对比多柱图（2000–2008，单位 billion） · 底座插件 B + 尾段①）
+> The bar chart tracks changes in mobile-phone subscriptions in developing and developed countries between 2000 and 2008. Subscriptions in developed countries rose steadily from about 0.6 billion in 2000 to 1.0 billion in 2008. Meanwhile, subscriptions in developing countries experienced an even sharper rise, jumping from about 0.4 billion in 2000 to 4.0 billion in 2008.
 >
-> Two primary reasons explain this widening gap. First, large populations combined with rapid economic growth gave residents in developing countries stronger purchasing power, while more affordable mobile devices and expanded communication networks made phones widely accessible. Beyond that, developed markets had already reached high ownership levels earlier, leaving far less room for rapid expansion compared with emerging economies.
+> This notable trend primarily stems from two key factors. First and foremost, mobile phones stand out for their high accessibility and affordable prices. This enables ordinary residents to communicate and access information effortlessly anytime and anywhere. Beyond that, rapid economic growth and expanded communication networks prompt residents in developing countries to adopt mobile services faster. Consequently, people increasingly treat mobile phones as an indispensable daily necessity rather than a rare luxury. Taken together, these factors largely shape the global spread of mobile phones.
 >
-> Overall, this rapid spread of mobile technology reflects major economic progress and digital convenience in developing regions. As connectivity continues to expand, greater attention should also be paid to healthy usage habits and electronic waste management.
+> Overall, this upward trend is encouraging and reflects digital convenience and rapid economic growth. With continued support from governments and telecom enterprises, mobile technology is likely to bring lasting benefits in the years ahead.
 
-- **复用标签**：`动态对比柱图（billion 单位 + overtaking + 过去时）`｜`视角 1（digital convenience）+ 视角 2（stronger purchasing power）`
+- **复用标签**：`动态对比柱图（billion + 零生词退档 jumping）`｜`6 句底座 + 插件 B（视角 1 + 视角 2）`｜`尾段①正向展望`

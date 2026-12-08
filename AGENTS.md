@@ -60,8 +60,12 @@
         - **句 3（具体好处 · 全真题万能 3 选 1）**：① **放松/享受/省心**：`relax and enjoy ... effortlessly` / `save time and energy effortlessly`；② **成长/提能**：`acquire knowledge and build practical skills effortlessly`；③ **满足日常**：`meet their daily needs effortlessly`；
         - **句 5 插件 B（`treat A as [新定位] rather than [旧定位]` · 全真题 3 条万能升级轴）**：① **基本生存 → 品质体验**（餐厅/旅游/春节/博物馆：`a pleasant experience / a way to enjoy life rather than a basic need`）；② **稀罕物 → 日常必需品**（快递/网购/手机：`an indispensable daily service / necessity rather than a rare luxury`）；③ **纯娱乐/应付 → 成长实用工具**（手机阅读/兼职/劳动：`an efficient tool for growth rather than pure entertainment`）。今后开练中段时，直接引导用户从“3 选 1 好处 + 3 条升级轴”里勾选装配，不再要求凭空编造生活细节。
    - **小作文高质感「5+1 唯一锚定模板库」与偏离回拉铁律（Day 9 新增核心共识）**：
-     1. **一类信件一套专属高阶模具（100% 源自用户已通关好句）**：严格以 [docs/part-a-templates.md](docs/part-a-templates.md) 中的 5 套高质感独立书信模板（① 活动介绍+邀请 / ② 建议+二选一推荐 / ③ 计划汇报+征询 / ④ 社交感谢+回复 / ⑤ 礼貌正式双子星：道歉改期 & 投诉维权）+ Notice 公告壳为唯一锚定标准，每套严格控在 **105–120 词**、**8.5–9/10 一档质感**，绝不另起炉灶塞陌生句型；
+     1. **一类信件一套专属高阶模具（100% 源自用户已通关好句）**：严格以 [docs/part-a-templates.md](docs/part-a-templates.md) 中的模板体系为唯一锚定标准，每篇严格控在 **105–120 词**、**8.5–9/10 一档质感**，绝不另起炉灶塞陌生句型；
      2. **闭卷偏离即主动拉回原模具**：后续每日闭卷小作文批改时，除修复语法硬伤外，若用户词数失控（>135 词）或写偏对应模板骨架（如临场造出 `introduce that`、`Welcome sb. to do` 等），必须明确点出偏离并将原句拉回 [docs/part-a-templates.md](docs/part-a-templates.md) 的固定高阶骨架，用纯重复焊死肌肉记忆。
+   - **「万变中的不变」100% 严丝合缝与范文库同源铁律（Day 10 新增核心共识）**：
+     1. **宁可把模板/积木拆清拆细，绝不为了凑数量硬塞导致考场“套不上”**：严禁在通用模板中写死单一话题专用词（如大作文尾段写死 `physical and mental well-being` 导致 2019/2018/2015 等非健康题套不上），也严禁把混搭类小作文强行塞进整篇僵化模板；
+     2. **小作文采用「固定头尾外壳 + 标准化要点功能积木」拼装体系**：考题千变万化本质是 2 个要点的排列组合，头尾和核心句式锁死不变，中间按题干 2 个要点分别调用对应标准化功能积木，确保 100% 覆盖 2010–2026 全 17 年及任意新混搭组合；
+     3. **网站与本地范文库必须与个人锁定模板 100% 同源对齐**：[sources/models/past-exam-models-2010-2026.md](sources/models/past-exam-models-2010-2026.md) 与网站展示的 34 篇标杆范文必须严格使用当前锁定的同一套模板/积木写就，做到“只换关键词槽位，骨架一眼完全对应”，彻底消除模板与范文割裂带来的考前不安全感。
 
 ---
 
