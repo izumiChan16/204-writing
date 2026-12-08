@@ -164,6 +164,16 @@ export const CORE_FLASHCARDS: FlashcardItem[] = [
     hint: '复数和不可数不加 a；形容词+抽象词（a comfortable environment）必加 a；stand out for 莫漏 out；用 the ... they create 理顺因果',
     sourceCardId: 'B-M-00',
   },
+  {
+    id: 'fc-bm-09',
+    deck: 'partB-body',
+    title: '中段万能光环 · [形容词] nature 与尾段 value（2024 标杆）',
+    promptZh: '首先，劳动实践课因其实操本质脱颖而出，使学生轻松应用课堂知识、培养动手技能；总体而言，这反映了劳动课的实用价值。',
+    template:
+      'First and foremost, practical labor courses {{stand out for}} their {{hands-on nature}}. This enables students to {{apply}} {{classroom knowledge}} and {{build}} practical skills effortlessly. Overall, {{this positive pattern}} reflects the {{practical value}} of labor courses.',
+    hint: '收获类题 stand out for 主语必为事物本身；[形容词]+nature 通杀（practical/convenient/relaxing/interactive/flexible nature）；2 词名词压缩省去定语从句',
+    sourceCardId: 'B-M-00',
+  },
 
   // ===== Part B 5 套母题高质感词块 =====
   {
@@ -308,6 +318,16 @@ export const CORE_FLASHCARDS: FlashcardItem[] = [
     hint: 'along with 接名词短语放句尾；不用 Welcome sb. to do；reply to 与 apply for 不漏介词；泛指用 food，具体菜用 dishes',
     sourceCardId: 'A-F-01',
   },
+  {
+    id: 'fc-pa-10',
+    deck: 'partA-core',
+    title: '小作文 · 模板 3B 教授选题与辩论安排（2019）',
+    promptZh: '感谢您委托我组织辩论会，我写信提议具体辩题并简述安排供您审阅；至于安排，辩论会将于下周五下午两点在 201 报告厅举行；感谢您的指导。',
+    template:
+      'Thank you for {{entrusting me with}} organizing the upcoming debate. I am writing to {{propose a specific debate topic}} and outline the arrangements {{for your review}}. {{As for the arrangements}}, the debate {{will be held in}} {{Lecture Hall}} 201 at 2:00 p.m. next Friday. {{Thank you for your guidance}}.',
+    hint: '提辩题用冒号+引号+简单疑问句绕开从句；报告厅 lecture hall；给教授不用 prompt attention，改用 guidance',
+    sourceCardId: 'A-F-03',
+  },
 ]
 
 const HIGH_RISK_SPELLING_WORDS: Array<{
@@ -339,6 +359,12 @@ const HIGH_RISK_SPELLING_WORDS: Array<{
   { word: 'stronger', promptZh: '更强劲的（~ domestic consumption）', hint: 'strong + er，别敲成 a 变成 stranger（陌生人）' },
   { word: 'socializing', promptZh: '社交（动名词）', hint: '动词 socialize 去 e 加 -ing（social 是形容词不能直接加 -ing）' },
   { word: 'multicultural', promptZh: '多元文化的（美食节高频词）', hint: 'multi + cultural 连写（a lively ~ party）' },
+  { word: 'relevant', promptZh: '相关的（学习相关知识 ~ knowledge）', hint: 're-le-vant，中间是 e 不是 a' },
+  { word: 'knowledge', promptZh: '知识（不可数名词）', hint: 'know + ledge，莫漏中间的 l' },
+  { word: 'noticeably', promptZh: '明显地（多选柱图高频副词）', hint: 'noticeable 去 e 加 -ly（不是 noticeablely）' },
+  { word: 'billion', promptZh: '十亿（动态图高频单位）', hint: 'bi-lli-on，双 l 莫敲成 biliion' },
+  { word: 'practical', promptZh: '实用的/实践的（高频形容词）', hint: 'prac-ti-cal，莫手滑倒置为 parctical' },
+  { word: 'reflects', promptZh: '反映（尾段高频三单动词）', hint: 're-flects，莫漏中间的 f' },
 ]
 
 export function buildAllFlashcards(errorItems: GrammarErrorItem[]): FlashcardItem[] {
