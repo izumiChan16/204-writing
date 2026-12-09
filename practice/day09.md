@@ -175,7 +175,7 @@
 >
 > Thank you for entrusting me with organizing the upcoming debate on urban traffic. I am writing to propose a specific debate topic and outline the arrangements for your review.
 >
-> I would like to propose the topic: "Should cities limit private cars to ease traffic jams?" This question is closely linked to students' dail lives and allows both sides to share clear views on convenience and environmental protection.
+> I would like to propose the topic: "Should cities limit private cars to ease traffic jams?" This question is closely linked to students' daily lives and allows both sides to share clear views on convenience and environmental protection.
 >
 > As for the arrangements, the debate will be held in Lecture Hall 201 at 2:00 p.m. next Friday. Two teams of four students will debate in three rounds, followed by a brief question-and-answer session.
 >

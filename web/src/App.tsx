@@ -10,6 +10,7 @@ import { ExamsPage } from '@/pages/ExamsPage'
 import { DashboardPage } from '@/pages/DashboardPage'
 import { ALL_FLASHCARDS, ERRORS_DATA } from '@/data/content'
 import { isCardDue } from '@/lib/fsrs'
+import { startCloudSyncLifecycle } from '@/lib/cloud-sync'
 import { buildHashUrl, useHashRoute } from '@/lib/useHashRoute'
 import { useStudyStore } from '@/store/useStudyStore'
 
@@ -23,6 +24,8 @@ export default function App() {
   const fsrsCards = useStudyStore((s) => s.fsrsCards)
   const markHandbookViewed = useStudyStore((s) => s.markHandbookViewed)
   const setLastRoute = useStudyStore((s) => s.setLastRoute)
+
+  useEffect(() => startCloudSyncLifecycle(), [])
 
   // Apply theme class & font scale attribute
   useEffect(() => {

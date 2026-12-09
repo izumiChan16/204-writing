@@ -84,7 +84,7 @@ function extractSection(text, startHeadingRegex, endHeadingRegex) {
 }
 
 // 1. Parse logs/grammar-errors.md
-function parseGrammarErrors() {
+function parseGrammarErrors(validationErrors) {
   const md = readUtf8('logs/grammar-errors.md')
 
   // 1a. Categories table
@@ -111,16 +111,13 @@ function parseGrammarErrors() {
   // 1b. Detailed error log table
   const errLines = extractSection(md, /^##\s+三、/, /^##\s+四、/)
   const items = []
-  let errHeaderSkipped = false
   for (const line of errLines) {
     const cells = splitMarkdownTableRow(line)
-    if (!cells || cells.length < 6) continue
-    if (isSeparatorRow(cells)) {
-      errHeaderSkipped = true
+    if (!cells || isSeparatorRow(cells) || cells[0] === '日期 / 题目' || cells[0].includes('示例')) continue
+    if (cells.length < 7) {
+      validationErrors.push(`Section 三 row has ${cells.length} columns (expected 7): ${line.trim()}`)
       continue
     }
-    if (!errHeaderSkipped) continue
-    if (cells[0].includes('示例')) continue
 
     const dateAndSource = cleanInlineMd(cells[0])
     const parts = dateAndSource.split('·').map((p) => p.trim())
@@ -128,9 +125,10 @@ function parseGrammarErrors() {
     const sourceTitle = parts.slice(1).join(' · ') || dateAndSource
     const tag = stripOuterBackticks(cells[1])
     const wrongSentence = cleanInlineMd(cells[2])
-    const correctSentence = cleanInlineMd(cells[3])
-    const rule = cleanInlineMd(cells[4])
-    const clearedInDraft2 = cells[5].includes('✅')
+    const hint = cleanInlineMd(cells[3])
+    const correctSentence = cleanInlineMd(cells[4])
+    const rule = cleanInlineMd(cells[5])
+    const clearedInDraft2 = cells[6].includes('✅')
 
     const idx = items.length + 1
     items.push({
@@ -139,6 +137,7 @@ function parseGrammarErrors() {
       sourceTitle,
       tag,
       wrongSentence,
+      hint,
       correctSentence,
       rule,
       clearedInDraft2,
@@ -504,7 +503,25 @@ function parseExams() {
   }
 }
 
-const errorsData = parseGrammarErrors()
+const errorLogIssues = []
+const errorsData = parseGrammarErrors(errorLogIssues)
+const validTags = new Set(errorsData.categories.map((category) => category.tag))
+const requiredErrorFields = ['wrongSentence', 'hint', 'correctSentence', 'rule']
+for (const item of errorsData.items) {
+  const rowLabel = `${item.id} (${item.dateLabel} · ${item.sourceTitle})`
+  if (!validTags.has(item.tag)) {
+    errorLogIssues.push(`${rowLabel}: invalid tag ${JSON.stringify(item.tag)}`)
+  }
+  for (const field of requiredErrorFields) {
+    if (!item[field]) errorLogIssues.push(`${rowLabel}: empty ${field}`)
+  }
+}
+if (errorLogIssues.length > 0) {
+  console.error('Grammar error log integrity check failed (logs/grammar-errors.md):')
+  for (const issue of errorLogIssues) console.error(`  - ${issue}`)
+  process.exit(1)
+}
+
 const progressData = parseProgress()
 const examsData = parseExams()
 

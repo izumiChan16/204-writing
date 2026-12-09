@@ -21,6 +21,7 @@ export interface GrammarErrorItem {
   sourceTitle: string
   tag: ErrorCategoryTag
   wrongSentence: string
+  hint: string
   correctSentence: string
   rule: string
   clearedInDraft2: boolean

@@ -79,7 +79,7 @@ export function QuickSearchDialog({
 
     if ((scope === 'all' && q.length >= 1) || scope === 'errors') {
       for (const err of ERRORS_DATA.items) {
-        const hay = `${err.sourceTitle} ${err.tag} ${err.wrongSentence} ${err.correctSentence} ${err.rule}`.toLowerCase()
+        const hay = `${err.sourceTitle} ${err.tag} ${err.wrongSentence} ${err.hint} ${err.correctSentence} ${err.rule}`.toLowerCase()
         if (!q || hay.includes(q)) {
           results.push({
             id: err.id,

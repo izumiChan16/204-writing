@@ -5,6 +5,8 @@ import {
   CheckCircle2,
   Circle,
   Download,
+  Eye,
+  EyeOff,
   Flame,
   RotateCcw,
   Upload,
@@ -26,6 +28,7 @@ import { Input } from '@/components/ui/input'
 import { Switch } from '@/components/ui/switch'
 import { Progress } from '@/components/ui/progress'
 import { ALL_FLASHCARDS, ERRORS_DATA, PROGRESS_DATA } from '@/data/content'
+import { useCloudSyncStore } from '@/lib/cloud-sync'
 import { isCardDue, isCardLearned } from '@/lib/fsrs'
 import { computeStreak, useStudyStore, type ThemeMode } from '@/store/useStudyStore'
 import { cn, daysUntil, getTodayKey } from '@/lib/utils'
@@ -33,6 +36,105 @@ import type { TabKey } from '@/lib/useHashRoute'
 
 interface DashboardPageProps {
   onNavigate: (tab: TabKey, param?: string, query?: Record<string, string>) => void
+}
+
+function CloudSyncSettings() {
+  const sync = useCloudSyncStore()
+  const [endpoint, setEndpoint] = useState(sync.endpoint)
+  const [token, setToken] = useState(sync.token)
+  const [showToken, setShowToken] = useState(false)
+  const edited = (endpoint.trim() || '/api/sync') !== sync.endpoint || token.trim() !== sync.token
+  const saveMode = !sync.enabled || edited
+  const labels = {
+    disabled: '未启用（仅本地）',
+    idle: '待同步',
+    syncing: '同步中…',
+    synced: `已同步 · 版本 #${sync.lastRevision}`,
+    offline: '离线待同步',
+    error: '同步异常',
+  }
+  const status = sync.status === 'synced' && sync.pendingChanges ? 'idle' : sync.status
+
+  return (
+    <form
+      id="cloud-sync-settings"
+      className="scroll-mt-20 space-y-3 border-t border-[var(--line)] pt-4"
+      onSubmit={(event) => {
+        event.preventDefault()
+        if (saveMode) void sync.configureAndSync({ endpoint, token })
+        else void sync.syncNow()
+      }}
+    >
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <h4 className="text-sm font-semibold text-[var(--ink)]">
+          云端跨设备同步 <span className="font-normal text-[var(--ink3)]">（1Panel /api/sync）</span>
+        </h4>
+        <div className="flex flex-wrap items-center gap-2" role="status">
+          <Badge variant={status === 'synced' ? 'ok' : status === 'offline' || status === 'error' ? 'warn' : 'default'}>
+            {labels[status]}
+          </Badge>
+          {sync.lastSyncedAt && (
+            <span className="text-xs text-[var(--ink3)]">
+              上次同步 {new Date(sync.lastSyncedAt).toLocaleString('zh-CN')}
+            </span>
+          )}
+        </div>
+      </div>
+      <div className="grid gap-3 sm:grid-cols-2">
+        <div className="space-y-1.5">
+          <label htmlFor="sync-endpoint" className="text-xs font-medium text-[var(--ink2)]">同步地址</label>
+          <Input
+            id="sync-endpoint"
+            value={endpoint}
+            onChange={(event) => setEndpoint(event.target.value)}
+            placeholder="/api/sync"
+            autoCapitalize="none"
+            spellCheck={false}
+          />
+        </div>
+        <div className="space-y-1.5">
+          <label htmlFor="sync-token" className="text-xs font-medium text-[var(--ink2)]">同步口令</label>
+          <div className="flex gap-1.5">
+            <Input
+              id="sync-token"
+              type={showToken ? 'text' : 'password'}
+              value={token}
+              onChange={(event) => setToken(event.target.value)}
+              placeholder="SYNC_TOKEN"
+              autoComplete="off"
+              autoCapitalize="none"
+              spellCheck={false}
+            />
+            <Button
+              type="button"
+              variant="outline"
+              size="icon"
+              onClick={() => setShowToken(!showToken)}
+              aria-label={showToken ? '隐藏同步口令' : '显示同步口令'}
+            >
+              {showToken ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+            </Button>
+          </div>
+        </div>
+      </div>
+      <div className="flex flex-wrap gap-2">
+        <Button type="submit" size="sm" disabled={sync.status === 'syncing' || (saveMode && !token.trim())}>
+          {saveMode ? '保存并立即同步' : '立即同步'}
+        </Button>
+        {sync.enabled && (
+          <Button type="button" size="sm" variant="outline" onClick={() => {
+            sync.disableCloudSync()
+            setEndpoint(useCloudSyncStore.getState().endpoint)
+            setToken('')
+            setShowToken(false)
+          }}>
+            停用云端同步
+          </Button>
+        )}
+      </div>
+      {sync.errorMessage && <p role="alert" className="text-xs text-[var(--danger)]">{sync.errorMessage}</p>}
+    </form>
+  )
 }
 
 export function DashboardPage({ onNavigate }: DashboardPageProps) {
@@ -53,6 +155,7 @@ export function DashboardPage({ onNavigate }: DashboardPageProps) {
   const exportBackupJson = useStudyStore((s) => s.exportBackupJson)
   const importBackupJson = useStudyStore((s) => s.importBackupJson)
   const resetAllProgress = useStudyStore((s) => s.resetAllProgress)
+  const cloudSyncEnabled = useCloudSyncStore((s) => s.enabled)
 
   const fileInputRef = useRef<HTMLInputElement>(null)
   const [backupMsg, setBackupMsg] = useState<{ ok: boolean; text: string } | null>(null)
@@ -263,7 +366,7 @@ export function DashboardPage({ onNavigate }: DashboardPageProps) {
       <Card>
         <CardHeader className="border-b border-[var(--line)]">
           <h3 className="font-editorial text-base font-bold text-[var(--ink)]">
-            偏好设置 & 纯本地数据备份
+            偏好设置 & 数据同步备份
           </h3>
         </CardHeader>
         <CardContent className="space-y-4">
@@ -351,6 +454,8 @@ export function DashboardPage({ onNavigate }: DashboardPageProps) {
             <Switch checked={autoAdvance} onCheckedChange={setAutoAdvance} />
           </label>
 
+          <CloudSyncSettings />
+
           <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-[var(--line)]">
             <div className="flex flex-wrap gap-2">
               <Button size="sm" variant="outline" onClick={handleExport}>
@@ -370,17 +475,18 @@ export function DashboardPage({ onNavigate }: DashboardPageProps) {
 
             {!confirmReset ? (
               <Button size="sm" variant="ghost" onClick={() => setConfirmReset(true)}>
-                <RotateCcw className="h-3.5 w-3.5" /> 清空本地进度
+                <RotateCcw className="h-3.5 w-3.5" /> {cloudSyncEnabled ? '清空进度' : '清空本地进度'}
               </Button>
             ) : (
-              <div className="flex items-center gap-1.5">
+              <div className="flex flex-wrap items-center gap-1.5">
+                {cloudSyncEnabled && <span className="text-xs text-[var(--ink2)]">清空后会同步到云端</span>}
                 <Button
                   size="sm"
                   variant="danger"
                   onClick={() => {
                     resetAllProgress()
                     setConfirmReset(false)
-                    setBackupMsg({ ok: true, text: '本地闪卡与统计进度已重置。' })
+                    setBackupMsg({ ok: true, text: cloudSyncEnabled ? '进度已清空，等待同步到云端。' : '本地进度已清空。' })
                   }}
                 >
                   确认清空

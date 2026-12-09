@@ -1,6 +1,6 @@
 # 腾讯云 1Panel 自动构建与发版指南（对齐 408 生产流程）
 
-本站采用 **纯前端静态构建（React + Vite）+ Hash 路由（`#/study`）**，无后端、无数据库。  
+本站前端采用 **静态构建（React + Vite）+ Hash 路由（`#/study`）**，支持纯本地持久化，并可选配 **极简单人云端同步服务（`/api/sync`）** 实现手机/电脑跨设备自动同步学习进度。  
 每次构建前 `prebuild` 会自动解析仓库最新的 Markdown 笔记（`logs/grammar-errors.md`、`logs/progress.md`、`docs/past-exams-index.md`、`sources/models/past-exam-models-2010-2026.md`），因此在服务器构建成功后，你的练习进度与踩坑记录也会同步上线。
 
 ---
@@ -123,3 +123,55 @@ chmod +x /home/ubuntu/kaoyan_projects/deploy-204-writing.sh
 ## 方案二（离线兜底）：本地打包 zip 手动上传
 
 若服务器临时网络受限无法连 GitHub，可在本地运行 `pnpm package:zip` 生成 `web/dist-release.zip`，在 1Panel 网站根目录上传解压即可。
+
+---
+
+## 附：开启单人跨设备云端同步（1Panel 自建 `/api/sync`）
+
+> 零外部依赖（仅用 `node:22-alpine` 内置模块），只监听服务器本机 `127.0.0.1:8787`，通过 1Panel OpenResty 反向代理 `/api/sync` 暴露给同域前端；使用共享口令 `SYNC_TOKEN` 校验，每次写入前自动在 `data/backups/` 保留最多 20 份历史快照，防误删或覆盖。
+
+### 1. 在服务器启动同步容器（首次 1 分钟配置）
+
+SSH 登录服务器，在仓库的 `web/server` 目录下写入你自定义的口令并启动容器：
+
+```bash
+cd /home/ubuntu/kaoyan_projects/204-writing/web/server
+
+# 复制环境变量模板并设置自己的强口令（建议 16 位以上随机字符）
+cp .env.example .env
+# 编辑 .env，将 SYNC_TOKEN 改成你自己的口令（如用 openssl rand -hex 24 生成）
+sed -i "s/^SYNC_TOKEN=.*/SYNC_TOKEN=$(openssl rand -hex 24)/" .env
+cat .env   # 记下这串 SYNC_TOKEN，待会填进手机/电脑网页里
+
+# 启动后台服务（自动绑定 127.0.0.1:8787，重启服务器后自动拉起）
+docker compose up -d
+
+# 本机健康检查（返回 {"ok":true,...} 即成功）
+curl -s http://127.0.0.1:8787/api/sync/health
+```
+
+> 说明：`web/server/.env` 和 `web/server/data/` 均已加入 `.gitignore`，1Panel 定时任务 `git reset --hard` 更新前端时**不会**触碰你的口令和同步数据。如需把数据目录放在仓库外，可在 `.env` 中设置 `SYNC_DATA_DIR=/home/ubuntu/kaoyan_projects/204-writing-sync-data`。
+
+### 2. 在 1Panel 静态网站配置 `/api/sync` 反向代理
+
+打开 1Panel → **「网站」→ 找到本项目站点 →「配置」→「配置文件」**（或「反向代理」），在 `server { ... }` 中加入以下规则并保存重载：
+
+```nginx
+location ^~ /api/sync {
+    proxy_pass http://127.0.0.1:8787;
+    proxy_http_version 1.1;
+    proxy_set_header Host $host;
+    proxy_set_header X-Real-IP $remote_addr;
+    proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+    proxy_set_header X-Forwarded-Proto $scheme;
+    add_header Cache-Control "no-store";
+}
+```
+
+配置完成后在浏览器或终端验证 `https://你的域名/api/sync/health`，返回 `{"ok":true,...}` 即联通。
+
+### 3. 在电脑 / 手机网页启用自动同步
+
+1. 打开网站进入 **「冲刺看板」→「偏好设置 & 云端同步」**；
+2. 同步地址保持默认 `/api/sync`，粘贴第 1 步记下的 `SYNC_TOKEN`，点击 **「保存并立即同步」**；
+3. 之后每台设备在页面打开、切回前台或进度变动 1.5 秒后都会自动静默同步，无需手动操作；离线或服务端暂不可用时自动退回本地 `localStorage`，恢复联网后自动续传。

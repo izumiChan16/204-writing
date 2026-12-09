@@ -2,5 +2,7 @@ node_modules
 dist
 dist-release.zip
 src/data/generated
+server/data
+server/.env
 .DS_Store
 *.local

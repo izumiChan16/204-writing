@@ -9,6 +9,9 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url))
 export default defineConfig({
   base: './',
   plugins: [react(), tailwindcss()],
+  server: {
+    proxy: { '/api/sync': 'http://127.0.0.1:8787' },
+  },
   resolve: {
     alias: {
       '@': path.resolve(__dirname, './src'),

@@ -148,7 +148,7 @@ export const JUDGE_DRILLS: JudgeDrillItem[] = [
   {
     id: 'jd-17',
     category: '搭配/词性',
-    statement: 'Whereas price and other factors made up 8.4% and 4.7% of the total respectively.',
+    statement: 'Meanwhile, environment represented 15.2%, whereas price and other factors made up 8.4% and 4.7% of the total respectively.',
     isCorrect: true,
     highlightPhrase: 'other factors made up',
     explanation: '非常规范！other 是限定词不能裸奔作主语，单选饼图「其他」固定用 other + 复数主题名词。',

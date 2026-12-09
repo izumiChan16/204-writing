@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react'
 import {
   BookOpen,
+  Cloud,
   Layers,
   ShieldAlert,
   FileBarChart2,
@@ -14,6 +15,7 @@ import {
 } from 'lucide-react'
 import { motion } from 'motion/react'
 import { cn, daysUntil } from '@/lib/utils'
+import { useCloudSyncStore } from '@/lib/cloud-sync'
 import { useStudyStore, type ThemeMode } from '@/store/useStudyStore'
 import type { TabKey } from '@/lib/useHashRoute'
 
@@ -32,6 +34,31 @@ interface AppShellProps {
   dueCount: number
   unclearedCount: number
   children: ReactNode
+}
+
+function CloudSyncIndicator({ onClick }: { onClick: () => void }) {
+  const enabled = useCloudSyncStore((s) => s.enabled)
+  const status = useCloudSyncStore((s) => s.status)
+  const pending = useCloudSyncStore((s) => s.pendingChanges)
+  if (!enabled) return null
+
+  const labels = { disabled: '待同步', idle: '待同步', syncing: '同步中', synced: '已同步', offline: '待同步', error: '同步异常' }
+  const state = status === 'synced' && pending ? 'idle' : status
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      title={`云端同步 · ${labels[state]}`}
+      aria-label={`云端同步设置，当前${labels[state]}`}
+      className={cn(
+        'flex h-8 shrink-0 cursor-pointer items-center gap-1 rounded-lg border border-[var(--line)] bg-[var(--surface)] px-2 text-[11px] hover:bg-[var(--surface2)]',
+        state === 'error' ? 'text-[var(--danger)]' : state === 'synced' ? 'text-[var(--ok)]' : 'text-[var(--ink2)]',
+      )}
+    >
+      <Cloud className="h-4 w-4" />
+      <span>{labels[state]}</span>
+    </button>
+  )
 }
 
 export function AppShell({
@@ -73,6 +100,10 @@ export function AppShell({
   const ThemeIcon = theme === 'dark' ? Moon : theme === 'light' ? Sun : Monitor
   const themeLabel = theme === 'dark' ? '深色' : theme === 'light' ? '浅色' : '跟随系统'
   const activeMeta = navItems.find((n) => n.key === activeTab) || navItems[0]
+  const openSyncSettings = () => {
+    if (activeTab === 'dashboard') document.getElementById('cloud-sync-settings')?.scrollIntoView()
+    else onNavigate('dashboard')
+  }
 
   return (
     <div className="min-h-dvh flex flex-col lg:flex-row">
@@ -137,6 +168,7 @@ export function AppShell({
         </nav>
 
         <div className="p-3 border-t border-[var(--line)] space-y-2">
+          <CloudSyncIndicator onClick={openSyncSettings} />
           <button
             type="button"
             onClick={onOpenSearch}
@@ -203,6 +235,7 @@ export function AppShell({
         </div>
 
         <div className="flex items-center gap-1.5">
+          <CloudSyncIndicator onClick={openSyncSettings} />
           <div className="flex items-center rounded-lg border border-[var(--line)] bg-[var(--surface)] px-0.5 py-0.5">
             <button
               type="button"

@@ -21,7 +21,7 @@ import { ERRORS_DATA } from '@/data/content'
 import { JUDGE_DRILLS } from '@/data/judge-drills'
 import { useStudyStore } from '@/store/useStudyStore'
 import { cn } from '@/lib/utils'
-import type { ErrorCategoryTag, GrammarErrorItem, JudgeDrillItem } from '@/types/content'
+import type { GrammarErrorItem, JudgeDrillItem } from '@/types/content'
 
 interface DrillPageProps {
   routeQuery: Record<string, string>
@@ -78,7 +78,7 @@ export function DrillPage({ routeQuery, onOpenQuickCard }: DrillPageProps) {
     const q = searchText.trim().toLowerCase()
     if (q) {
       list = list.filter((it) =>
-        `${it.sourceTitle} ${it.wrongSentence} ${it.correctSentence} ${it.rule}`
+        `${it.sourceTitle} ${it.wrongSentence} ${it.hint} ${it.correctSentence} ${it.rule}`
           .toLowerCase()
           .includes(q)
       )
@@ -495,6 +495,17 @@ export function DrillPage({ routeQuery, onOpenQuickCard }: DrillPageProps) {
   )
 }
 
+function InlineCodeText({ text }: { text: string }) {
+  return text.split(/`([^`]+)`/g).map((part, index) => {
+    if (index % 2 === 0) return part
+    return (
+      <code key={index} className="mx-0.5 rounded bg-[var(--surface2)] px-1 py-0.5 font-mono text-[0.9em]">
+        {part}
+      </code>
+    )
+  })
+}
+
 interface ErrorDiagnosisCardProps {
   item: GrammarErrorItem
   hintOpen: boolean
@@ -518,7 +529,7 @@ function ErrorDiagnosisCard({
   onSetMastered,
   onToggleStar,
 }: ErrorDiagnosisCardProps) {
-  const catMeta = ERRORS_DATA.categories.find((c) => c.tag === (item.tag as ErrorCategoryTag))
+  const hint = item.hint?.trim() || ERRORS_DATA.categories.find((category) => category.tag === item.tag)?.mnemonic
 
   return (
     <Card className={cn(isMastered && 'opacity-80')}>
@@ -556,10 +567,10 @@ function ErrorDiagnosisCard({
           </p>
         </div>
 
-        {hintOpen && !diagOpen && catMeta && (
+        {hintOpen && !diagOpen && hint && (
           <div className="rounded-xl border border-[var(--warn)]/30 bg-[var(--warn-soft)]/50 px-3 py-2 text-xs text-[var(--ink2)]">
             <span className="font-semibold text-[var(--warn)]">排查方向（{item.tag}）：</span>
-            {catMeta.mnemonic}
+            <InlineCodeText text={hint} />
           </div>
         )}
 
@@ -573,7 +584,7 @@ function ErrorDiagnosisCard({
             </div>
             <div className="rounded-xl border border-[var(--line)] bg-[var(--bg)]/60 px-3 py-2 text-xs sm:text-sm text-[var(--ink2)]">
               <span className="font-semibold text-[var(--ink)]">避坑规律：</span>
-              {item.rule}
+              <InlineCodeText text={item.rule} />
             </div>
           </div>
         )}
@@ -583,7 +594,7 @@ function ErrorDiagnosisCard({
         <div className="flex items-center gap-1.5">
           {!diagOpen && (
             <Button size="sm" variant="ghost" onClick={onToggleHint}>
-              <Lightbulb className="h-3.5 w-3.5" /> {hintOpen ? '隐藏口诀' : '提示错因'}
+              <Lightbulb className="h-3.5 w-3.5" /> {hintOpen ? '隐藏提示' : '提示错因'}
             </Button>
           )}
           <Button size="sm" variant={diagOpen ? 'outline' : 'default'} onClick={onToggleDiag}>
