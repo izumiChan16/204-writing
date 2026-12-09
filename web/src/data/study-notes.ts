@@ -1,0 +1,310 @@
+export type StudyNoteCategory =
+  | '核心动词与句式'
+  | '词性与名词压缩'
+  | '词义边界与积累'
+  | '考场操作与自检'
+
+export interface StudyNoteItem {
+  id: string
+  category: StudyNoteCategory
+  title: string
+  dayTag: string
+  summary: string
+  points: Array<{ label?: string; content: string }>
+  examples?: string[]
+}
+
+export const STUDY_NOTE_CATEGORIES: StudyNoteCategory[] = [
+  '核心动词与句式',
+  '词性与名词压缩',
+  '词义边界与积累',
+  '考场操作与自检',
+]
+
+export const STUDY_NOTES: StudyNoteItem[] = [
+  {
+    id: 'note-remain',
+    category: '核心动词与句式',
+    title: 'remain 大作文全套用法（永不用被动）',
+    dayTag: 'Day 10',
+    summary: '比 is still / keep 更书面自然，大作文首段、中段、表格和尾段都高频复用。',
+    points: [
+      {
+        label: '结构 1｜remain + 形容词（保持某种状态）',
+        content:
+          '中段插件 A：`remain relatively scarce`；趋势持平：`remained relatively stable at around 20%`；表格态度：`remain uncertain`；问题未解：`remains challenging / concerning`。',
+      },
+      {
+        label: '结构 2｜remain + 名词短语（仍然是……）',
+        content:
+          '动态/静态主流：`remained the main path`、`remains the top choice`、`remains a key factor`。',
+      },
+      {
+        label: '两条避坑铁律',
+        content:
+          '① 绝对没有被动语态（没有 is remained / was remained，直接主动写 `remained`）；② 先看年份定过去式，无过去年份看主语单复数（`such awareness remains` vs `such facilities remain`）。',
+      },
+    ],
+    examples: [
+      'Getting a job remained the main path, though its share declined from 68.1% in 2013 to 60.7% in 2018.',
+      'Yet such community facilities and organized programs remain relatively scarce in many neighborhoods.',
+    ],
+  },
+  {
+    id: 'note-share-of',
+    category: '核心动词与句式',
+    title: '为什么 the share pursuing ... 不加 of？',
+    dayTag: 'Day 10',
+    summary: '关键看后面接的是“人/纯名词”还是“直接挂动作 -ing”，绝不写 the share of pursuing。',
+    points: [
+      {
+        label: '写法 1｜加 of + 人 + doing（最直观不晕）',
+        content: '`the share of graduates pursuing further education`（of graduates 表归属，pursuing 作后置定语修饰人）。',
+      },
+      {
+        label: '写法 2｜加 of + 纯名词',
+        content: '`the share of further education`、`the share of New Year gifts`、`the proportion of entrepreneurship`。',
+      },
+      {
+        label: '写法 3｜省掉人直接挂 doing（不加 of）',
+        content:
+          '前文刚提过人群时可省掉 of graduates，直接用 `the share pursuing further education`、`the proportion starting their own businesses`。',
+      },
+    ],
+    examples: [
+      'Meanwhile, the share pursuing further education rose steadily from 26.3% to 34.0%, while the proportion starting their own businesses doubled from 1.3% to 2.6%.',
+    ],
+  },
+  {
+    id: 'note-treat-as',
+    category: '核心动词与句式',
+    title: 'treat A as B rather than C 与常见动词铁搭',
+    dayTag: 'Day 7–10',
+    summary: '中段插件 B 的两个核心动词句型，盯紧宾语词性与前后单复数对称。',
+    points: [
+      {
+        label: 'treat A as B rather than C',
+        content:
+          '① `A` 必须是名词或动名词 `-ing`，绝不能放动词原形（写 `treat pursuing ... and starting ...`，不能写 treat pursue）；② `A / B / C` 单复数与成分必须平行（两件事配复数 `as practical career paths rather than risky choices`）。',
+      },
+      {
+        label: 'prompt vs foster / consider',
+        content:
+          '“促使某人做某事”用 `prompt sb. to do` / `motivate sb. to do`（`foster` 只接抽象名词，不接 sb. to do）；`consider` 后面只接 `doing` 不接 to do，中段直接省掉 consider 写 `prompt ambitious students to start their own businesses` 更稳。',
+      },
+      {
+        label: 'wish vs hope（小作文祝福）',
+        content:
+          '`wish + 人 + 名词`（`I wish you a wonderful college life`）；后面要带动词从句必须用 `hope`（`I hope you have a great time`）。',
+      },
+    ],
+  },
+  {
+    id: 'note-stand-out-value',
+    category: '核心动词与句式',
+    title: 'stand out for 主语归位 & value 三用法',
+    dayTag: 'Day 9',
+    summary: '遇上“收获/好处”类图表时防止主语逻辑错位，同时用熟词 value 撑起学术感。',
+    points: [
+      {
+        label: 'stand out for 主语归位',
+        content:
+          '`A stands out for B` 要求 `A` 是拥有特质 `B` 的事物/活动本身（如 `practical labor courses`、`outdoor activities`），不能拿结果收获作主语；句 2 优先套 `stand(s) out for its/their [形容词] nature`，把“收获”留给句 3 `This enables ... to ...` 展开。',
+      },
+      {
+        label: 'value 三种高复用写法',
+        content:
+          '① 尾段名词：`reflects the practical / educational / cultural value of ...`；② 中段动词：`increasingly value quality and personal experience`；③ 形容词：`valuable benefits / experience`。',
+      },
+    ],
+  },
+  {
+    id: 'note-noun-vs-al',
+    category: '词性与名词压缩',
+    title: '什么时候用「名词作定语」vs「-al 形容词」？',
+    dayTag: 'Day 9–10',
+    summary: '分清“归属来源（名词压缩）”与“性质属性（-al 形容词）”，彻底不再靠猜。',
+    points: [
+      {
+        label: '用名词直接作定语（2 词名词压缩法）',
+        content:
+          '能拆成 `B of / in / from A`（表示哪里来的、谁的、关于哪个具体事物）时，名词直接放前面，既省 `of / in` 又省 `\'s`：`product choices`、`community elderly care services`、`university start-up policies`、`classroom knowledge`、`job market demands`、`campus activities`、`student participation`。',
+      },
+      {
+        label: '用 -al 形容词（表性质/属性）',
+        content:
+          '中文带“……性的 / ……方面的”且英文天生有 `-al` 形容词时，必须用形容词：`educational significance`、`vocational courses`、`cultural value`、`practical skills`、`professional guidance`、`financial support`。',
+      },
+    ],
+    examples: [
+      'University start-up policies stand out for their strong financial support and professional guidance.',
+      'Online vocational courses stand out for their flexible schedules and practical skill training.',
+    ],
+  },
+  {
+    id: 'note-uncountable',
+    category: '词性与名词压缩',
+    title: '大作文高频「绝对不可数名词」清单',
+    dayTag: 'Day 6–10',
+    summary: '这些词在考研作文里高频出现，牢记永远不加 -s，也不能随便在前面裸加 a。',
+    points: [
+      {
+        label: '必记清单（12 个）',
+        content:
+          '`support`（支持）、`guidance`（指导）、`training`（培训）、`care`（照料）、`access`（触达/渠道）、`convenience`（便利）、`awareness`（意识）、`advice`（建议）、`information`（信息）、`knowledge`（知识）、`work`（工作）、`company`（陪伴）、`transportation`（交通）。',
+      },
+      {
+        label: '配套语法提示',
+        content:
+          '作主语时动词用三单（`such awareness remains`）；想说“繁忙的工作之后”不能说 a busy daily work，应写 `after a busy day at work`；`service` 泛指不可数（`quality service`），指具体服务项目可用复数（`community elderly care services`）。',
+      },
+    ],
+  },
+  {
+    id: 'note-ed-ing-articles',
+    category: '词性与名词压缩',
+    title: '-ed/-ing 区分、own 所有格与高频冠词红线',
+    dayTag: 'Day 8–10',
+    summary: '专治闭卷一稿里最容易悄悄扣分的冠词、所有格与分词形容词错位。',
+    points: [
+      {
+        label: '-ed 修饰人 vs -ing 修饰物',
+        content:
+          '人感到放松/精神焕发：`feel relaxed / refreshed`；活动/事物本身令人放松/烦人：`relaxing nature`、`annoying issues`。',
+      },
+      {
+        label: 'own 前必带所有格',
+        content:
+          '英文绝不能裸写 own business，必须写 `their own businesses` / `their own companies` / `one\'s own ...`。',
+      },
+      {
+        label: '抽象词加形容词表“一种……”必加 a/an',
+        content:
+          '`a comfortable environment`、`a better innovation environment`、`an enjoyable experience`、`a healthy lifestyle`、`a competitive job market`；注意按发音判 `a/an`：`a unique feature`、`a university`。',
+      },
+      {
+        label: "China's vs Chinese & 禁加 's",
+        content:
+          "人/文化/复数用 `Chinese`（`Chinese residents / enterprises`）；单数行业/经济优先用 `China's`（自带限定词不裸奔，如 `China's express industry`）；`the old / the elderly` 等「the + 形容词」绝不可加 's，改用 `older adults'`。",
+      },
+    ],
+  },
+  {
+    id: 'note-rich-words',
+    category: '词义边界与积累',
+    title: '“丰富的”按对象分 3 词（别再乱用 various）',
+    dayTag: 'Day 10',
+    summary: 'various 只能接复数名词表“各种各样的”；中文“丰富的”按后面名词分为三类。',
+    points: [
+      {
+        label: '抽象价值 / 内涵 / 经验 → rich',
+        content: '`rich cultural value`、`rich hands-on experience`。',
+      },
+      {
+        label: '具体选择 / 产品种类（复数）→ diverse / wide range of',
+        content: '`diverse product choices`、`a wide range of product choices`（前面有 its 时直接 `its ... and wide range of ...`）。',
+      },
+      {
+        label: '资金 / 政策 / 资源支持 → strong / ample',
+        content: '`strong financial support`、`ample financial support`、`strong policy support`。',
+      },
+    ],
+  },
+  {
+    id: 'note-group-shorthand',
+    category: '词义边界与积累',
+    title: '人群地点怎么省介词？+ 高频意译块积累',
+    dayTag: 'Day 10',
+    summary: '解决“某高校学生 / 某市居民 / 某社区老人 / 贴近居民的便利”的地道对应。',
+    points: [
+      {
+        label: '人群地点简写对照',
+        content:
+          '某高校学生：`among university students`；某市居民：`among urban residents`（省 in a city，与 `rural residents` 成对；写 `among residents in a city` 也 100% 正确）；某社区老人：`among older adults in a community`（无单字前置，老实加地点）。',
+      },
+      {
+        label: '贴近居民的便利（意译块）',
+        content:
+          '主语已出现 `Community elderly care services` 时，后面用 `convenient local access`（local = 家门口/本地的，access = 触达渠道）避免重复 residents；想显性提居民，留到句 3 写 `This enables local residents to ...`。',
+      },
+      {
+        label: '亲近自然的体验',
+        content:
+          '介词 `of` 后绝不能直接接形容词 close；首选名词短块 `close contact with nature`（或 `close connection with nature`），也可补动名词 `experience of getting close to nature`。',
+      },
+    ],
+  },
+  {
+    id: 'note-word-boundaries',
+    category: '词义边界与积累',
+    title: '10 组真实踩过的词义边界对照',
+    dayTag: 'Day 1–10',
+    summary: '平时没写过作文导致的提取偏差，按“你脑中的词 → 精准地道词”成对记最有效。',
+    points: [
+      {
+        label: 'economic / economical vs cost-effectiveness',
+        content: '`economic` 指国民经济；`economical` 指省钱；“高性价比”直接用 `high cost-effectiveness`，“环保特质”用 `eco-friendly nature`。',
+      },
+      {
+        label: 'commute vs transportation & costs vs expenses',
+        content: '`commute` 仅指日常上下班通勤，节日/通用交通用 `transportation`；`costs` 偏成本，个人/家庭节日花销用 `holiday spending / expenses`；聚会吃饭用 `dining gatherings`（非 dining party）；节日期间用 `during the Spring Festival`（实词大写）。',
+      },
+      {
+        label: 'careful vs attentive / thoughtful',
+        content: '`careful` 是小心谨慎怕出错；“贴心周到的照料”用 `attentive daily care` 或 `thoughtful daily care`。',
+      },
+      {
+        label: 'major vs professional & intern vs internship',
+        content: '`major` 作形容词指“主要的”，专业技能用 `professional skills`；`intern` 是实习生（人），实习经历是 `internships`（不重复加 experience）；兼职是 `part-time jobs`（别手滑拼成 past-time）。',
+      },
+      {
+        label: '“养”的 4 个边界 & 散步',
+        content: '喂养动物 `feed`、抚养 `raise`、养花 `gardening / tending flowers`、培养习惯 `cultivate habits`；散步用 `walking / taking a stroll`（`hang out` 是和朋友闲逛）。',
+      },
+    ],
+  },
+  {
+    id: 'note-symmetry-and-retreat',
+    category: '考场操作与自检',
+    title: '句 2 左右对称压缩法 & 动态图零生词退档法',
+    dayTag: 'Day 9–10',
+    summary: '考场遇到卡壳结构不要硬憋长介词短语或生僻词，立刻降维保正确率。',
+    points: [
+      {
+        label: '解决句 2 介词套娃与 and 不对称',
+        content:
+          '句 2 `stand(s) out for` 后尽量把 `and` 两边都压成 2–3 词「形容词 + 名词」块（如 `convenient local access and attentive daily care`、`flexible schedules and practical skill training`）；遇到带动作的中文（如激发好奇心、提升竞争力），优先留到句 3 `This enables ... to ...` 用动词展开，或用 `in + doing`（`value in sparking curiosity`）。',
+      },
+      {
+        label: '动态图无拐点/下降退档法',
+        content:
+          '只有起止两年、无明显缓升拐点时，砍掉 edging up ... doubling，严禁臆造中间年份，直接用熟词 `rising sharply / jumping / climbing from X to Y`；遇下降直接把 rose 换 `declined / dropped`。',
+      },
+    ],
+  },
+  {
+    id: 'note-self-check',
+    category: '考场操作与自检',
+    title: '交卷前 2 分钟 4 步自检（把一稿硬伤压到 ≤3 处）',
+    dayTag: 'Day 10',
+    summary: '顺着句意通读时大脑会自动把拼错的词脑补成对的，必须用机械步骤逐项排查。',
+    points: [
+      {
+        label: '第 1 步｜主谓单复数、冠词与 own',
+        content: '扫每句主语与动词是否一致（不可数/动名词配三单）；扫单数可数名词是否裸奔；扫 `own` 前是否带 `their / one\'s`。',
+      },
+      {
+        label: '第 2 步｜时态与百分比 %',
+        content: '有过去年份的数据句是否全切一般过去时（防 `remain` 漏 `-ed`）；无过去年份是否统一现在时；每个百分比是否都带 `%`。',
+      },
+      {
+        label: '第 3 步｜高频动词铁搭',
+        content: '`tracks changes in`、`stand out for`、`cater to`、`prompt sb. to do`、`treat + 动名词 + as + 复数一致`、`reply to`、`apply for`、`feel + adj.`。',
+      },
+      {
+        label: '第 4 步｜从最后一词倒着逐词扫拼写',
+        content: '从全文最后一个单词往前倒着看字母（断开语境防大脑脑补），专抓 `business / activities / sharper / improve / ambitious / governments / purposes / guidance`。',
+      },
+    ],
+  },
+]

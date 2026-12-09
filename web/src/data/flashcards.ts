@@ -395,6 +395,13 @@ const HIGH_RISK_SPELLING_WORDS: Array<{
   { word: 'billion', promptZh: '十亿（动态图高频单位）', hint: 'bi-lli-on，双 l 莫敲成 biliion' },
   { word: 'practical', promptZh: '实用的/实践的（高频形容词）', hint: 'prac-ti-cal，莫手滑倒置为 parctical' },
   { word: 'reflects', promptZh: '反映（尾段高频三单动词）', hint: 're-flects，莫漏中间的 f' },
+  { word: 'business', promptZh: '商业/企业（创业高频词）', hint: 'busy 变 y 为 i + ness（单 s + 尾 ss，别拼成 bussiness）' },
+  { word: 'sharper', promptZh: '更急剧的（动态图高频比较级）', hint: 'sharp + er（别倒置成 shraper）' },
+  { word: 'improve', promptZh: '提升/改善（中段句 3 高频动词）', hint: 'im-prove，莫漏 r（别敲成 impove）' },
+  { word: 'ambitious', promptZh: '有抱负的（创业/升学高频形容词）', hint: 'am-bi-tious，莫漏 it（别敲成 ambious）' },
+  { word: 'vocational', promptZh: '职业的（在线职业课程 ~ courses）', hint: 'vocation + al（形容词修饰课程）' },
+  { word: 'guidance', promptZh: '指导（不可数名词）', hint: 'guide 去 e + ance（g-u-i-d-a-n-c-e）' },
+  { word: 'part-time', promptZh: '兼职的（~ jobs）', hint: 'part（部分）+ time，别手滑拼成 past-time' },
 ]
 
 export function buildAllFlashcards(errorItems: GrammarErrorItem[]): FlashcardItem[] {

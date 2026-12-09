@@ -4,11 +4,12 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogCloseButton } f
 import { Input } from '@/components/ui/input'
 import { Badge } from '@/components/ui/badge'
 import { HANDBOOK_CARDS } from '@/data/handbook-cards'
+import { STUDY_NOTES } from '@/data/study-notes'
 import { ERRORS_DATA, EXAMS_DATA } from '@/data/content'
 import { cn } from '@/lib/utils'
 import type { TabKey } from '@/lib/useHashRoute'
 
-type SearchScope = 'all' | 'handbook' | 'errors' | 'exams' | 'whitelist'
+type SearchScope = 'all' | 'handbook' | 'notes' | 'errors' | 'exams' | 'whitelist'
 
 interface QuickSearchDialogProps {
   open: boolean
@@ -52,6 +53,27 @@ export function QuickSearchDialog({
             onSelect: () => {
               onOpenChange(false)
               onOpenQuickCard(card.id)
+            },
+          })
+        }
+      }
+    }
+
+    if (scope === 'all' || scope === 'notes') {
+      for (const note of STUDY_NOTES) {
+        const hay = `${note.title} ${note.category} ${note.summary} ${note.points
+          .map((p) => `${p.label || ''} ${p.content}`)
+          .join(' ')} ${(note.examples || []).join(' ')}`.toLowerCase()
+        if (!q || hay.includes(q)) {
+          results.push({
+            id: `nt-${note.id}`,
+            scope: 'notes',
+            badge: `心得 · ${note.category}`,
+            title: note.title,
+            snippet: note.summary,
+            onSelect: () => {
+              onOpenChange(false)
+              onNavigate('study', undefined, { sub: 'notes', note: note.id })
             },
           })
         }
@@ -124,7 +146,8 @@ export function QuickSearchDialog({
 
   const scopes: Array<{ key: SearchScope; label: string }> = [
     { key: 'all', label: '全部' },
-    { key: 'handbook', label: '模具手册' },
+    { key: 'handbook', label: '模具与抽屉' },
+    { key: 'notes', label: '心得手记' },
     { key: 'exams', label: '17年真题' },
     { key: 'errors', label: '个人踩坑' },
     { key: 'whitelist', label: '白名单' },
@@ -183,7 +206,7 @@ export function QuickSearchDialog({
                   <div className="flex items-center gap-2">
                     <Badge
                       variant={
-                        hit.scope === 'handbook'
+                        hit.scope === 'handbook' || hit.scope === 'notes'
                           ? 'method'
                           : hit.scope === 'errors'
                             ? 'danger'
@@ -192,7 +215,9 @@ export function QuickSearchDialog({
                               : 'accent'
                       }
                     >
-                      {hit.scope === 'handbook' && <BookOpen className="h-3 w-3" />}
+                      {(hit.scope === 'handbook' || hit.scope === 'notes') && (
+                        <BookOpen className="h-3 w-3" />
+                      )}
                       {hit.scope === 'errors' && <AlertTriangle className="h-3 w-3" />}
                       {hit.scope === 'exams' && <FileText className="h-3 w-3" />}
                       {hit.scope === 'whitelist' && <ShieldCheck className="h-3 w-3" />}

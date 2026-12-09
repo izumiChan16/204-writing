@@ -211,6 +211,6 @@
 1. 当日二稿清零产出的高质量个人定稿，优先回填替换 [sources/models/past-exam-models-2010-2026.md](sources/models/past-exam-models-2010-2026.md) 中对应年份的范文（经 `sync-content.mjs` 自动同步至 `exams.json`）；
 2. 若当日收束或调整了某条通用模板/积木，**必须一并检查并同步修订 [sources/models/past-exam-models-2010-2026.md](sources/models/past-exam-models-2010-2026.md) 中所有采用该模板的对应年份范文**，保证网站真题库任意一篇都严格贴合当前最新锁定模板。
 
-### 8.4 本地预构建验证与推送规则
+### 8.4 本地预构建验证与自动推送发布规则（Day 10 用户授权升级）
 1. 上述更新完成后，在 `web/` 目录执行 `pnpm build`（自动运行 `sync-content.mjs` + `tsc -b` + `vite build`），确认零 TypeScript / 构建报错；
-2. 构建通过后，向用户简明汇报当日网站新增的新坑、模板微调与范文更新清单，并询问是否运行 [web/scripts/git-sync.ps1](web/scripts/git-sync.ps1) 推送至 GitHub `origin main`（触发 1Panel 定时自动发布）；**除非用户明确要求直接推送，否则不擅自执行 `git push`**。
+2. 构建通过后，**直接自动运行 [web/scripts/git-sync.ps1](web/scripts/git-sync.ps1)** 提交并推送至 GitHub `origin main`（触发 1Panel 定时自动发布），无需每次再询问确认；随后向用户简明汇报当日同步清单与推送结果即可。

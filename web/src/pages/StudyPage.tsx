@@ -7,6 +7,7 @@ import { Button } from '@/components/ui/button'
 import { Switch } from '@/components/ui/switch'
 import { ColorifiedSegments, InlineBacktickText } from '@/components/ColorifiedText'
 import { FIVE_SAFE_PATTERNS, HANDBOOK_CARDS, TIME_SLICES_50MIN } from '@/data/handbook-cards'
+import { STUDY_NOTES, STUDY_NOTE_CATEGORIES } from '@/data/study-notes'
 import { ERRORS_DATA, EXAMS_DATA } from '@/data/content'
 import { useStudyStore } from '@/store/useStudyStore'
 import { cn } from '@/lib/utils'
@@ -20,15 +21,18 @@ interface StudyPageProps {
 
 export function StudyPage({ routeQuery, onNavigate }: StudyPageProps) {
   const [subTab, setSubTab] = useState<string>(
-    routeQuery.sub === 'whitelist'
-      ? 'whitelist'
-      : routeQuery.sub === 'emergency'
-        ? 'emergency'
-        : routeQuery.part === 'partA'
-          ? 'partA'
-          : 'partB'
+    routeQuery.sub === 'notes'
+      ? 'notes'
+      : routeQuery.sub === 'whitelist'
+        ? 'whitelist'
+        : routeQuery.sub === 'emergency'
+          ? 'emergency'
+          : routeQuery.part === 'partA'
+            ? 'partA'
+            : 'partB'
   )
   const [sectionFilter, setSectionFilter] = useState<string>('全部')
+  const [noteCategoryFilter, setNoteCategoryFilter] = useState<string>('全部')
   const [selfTest, setSelfTest] = useState(false)
   const [revealedMap, setRevealedMap] = useState<Record<string, Record<number, boolean>>>({})
   const [copiedId, setCopiedId] = useState<string | null>(null)
@@ -39,12 +43,26 @@ export function StudyPage({ routeQuery, onNavigate }: StudyPageProps) {
   const markHandbookViewed = useStudyStore((s) => s.markHandbookViewed)
 
   useEffect(() => {
-    if (routeQuery.sub === 'whitelist' || routeQuery.sub === 'emergency') {
+    if (
+      routeQuery.sub === 'notes' ||
+      routeQuery.sub === 'whitelist' ||
+      routeQuery.sub === 'emergency'
+    ) {
       setSubTab(routeQuery.sub)
     } else if (routeQuery.part === 'partA' || routeQuery.part === 'partB') {
       setSubTab(routeQuery.part)
     }
   }, [routeQuery.sub, routeQuery.part])
+
+  useEffect(() => {
+    if (routeQuery.note) {
+      setNoteCategoryFilter('全部')
+      setTimeout(() => {
+        const el = document.getElementById(`note-${routeQuery.note}`)
+        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' })
+      }, 60)
+    }
+  }, [routeQuery.note])
 
   useEffect(() => {
     if (routeQuery.card) {
@@ -68,6 +86,11 @@ export function StudyPage({ routeQuery, onNavigate }: StudyPageProps) {
     const set = new Set(HANDBOOK_CARDS.filter((c) => c.part === subTab).map((c) => c.section))
     return ['全部', ...Array.from(set)]
   }, [subTab])
+
+  const filteredNotes = useMemo(() => {
+    if (noteCategoryFilter === '全部') return STUDY_NOTES
+    return STUDY_NOTES.filter((n) => n.category === noteCategoryFilter)
+  }, [noteCategoryFilter])
 
   const handleCopyCard = (card: HandbookCard) => {
     const plain = card.segments.map((s) => s.text).join('')
@@ -142,6 +165,7 @@ export function StudyPage({ routeQuery, onNavigate }: StudyPageProps) {
           <TabsTrigger value="partA">
             Part A 小作文 ({HANDBOOK_CARDS.filter((c) => c.part === 'partA').length})
           </TabsTrigger>
+          <TabsTrigger value="notes">心得手记 ({STUDY_NOTES.length})</TabsTrigger>
           <TabsTrigger value="whitelist">个人白名单 ({ERRORS_DATA.whitelistDays.length}天)</TabsTrigger>
           <TabsTrigger value="emergency">考前急救卡</TabsTrigger>
         </TabsList>
@@ -232,6 +256,84 @@ export function StudyPage({ routeQuery, onNavigate }: StudyPageProps) {
               onOpenExam={(year) => onNavigate('exams', String(year))}
             />
           ))}
+        </TabsContent>
+
+        <TabsContent value="notes" className="space-y-4">
+          <div className="rounded-xl border border-[var(--method)]/25 bg-[var(--method-soft)]/35 px-4 py-3 text-xs sm:text-sm text-[var(--ink2)]">
+            汇总对话中沉淀的高频动词用法、名词作定语与形容词分界、词义边界和自检方法。开启右上角「自测遮罩」即可捂住英文词块默拼自测。
+          </div>
+
+          <div className="flex flex-wrap gap-1.5">
+            {['全部', ...STUDY_NOTE_CATEGORIES].map((cat) => (
+              <button
+                key={cat}
+                type="button"
+                onClick={() => setNoteCategoryFilter(cat)}
+                className={cn(
+                  'rounded-full px-3 py-1 text-xs font-medium transition-colors cursor-pointer',
+                  noteCategoryFilter === cat
+                    ? 'bg-[var(--method)] text-[#fffdf9]'
+                    : 'border border-[var(--line)] bg-[var(--surface)] text-[var(--ink2)] hover:text-[var(--ink)]'
+                )}
+              >
+                {cat}
+              </button>
+            ))}
+          </div>
+
+          <div className="space-y-4">
+            {filteredNotes.map((note) => (
+              <Card
+                key={note.id}
+                id={`note-${note.id}`}
+                className={cn(
+                  routeQuery.note === note.id && 'ring-2 ring-[var(--accent)] ring-offset-2'
+                )}
+              >
+                <CardHeader className="border-b border-[var(--line)] bg-[var(--surface2)]/40">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <div className="flex flex-wrap items-center gap-2">
+                      <Badge variant="method">{note.category}</Badge>
+                      <h3 className="font-editorial text-base font-bold text-[var(--ink)]">
+                        {note.title}
+                      </h3>
+                    </div>
+                    <Badge variant="default">{note.dayTag}</Badge>
+                  </div>
+                  <p className="mt-1 text-xs sm:text-sm text-[var(--ink2)]">{note.summary}</p>
+                </CardHeader>
+                <CardContent className="space-y-3">
+                  <ul className="space-y-2 reading-prose text-sm">
+                    {note.points.map((pt, idx) => (
+                      <li
+                        key={idx}
+                        className="rounded-xl border border-[var(--line)] bg-[var(--bg)]/50 px-3 py-2"
+                      >
+                        {pt.label && (
+                          <span className="mr-1.5 font-semibold text-[var(--method-ink)]">
+                            {pt.label}：
+                          </span>
+                        )}
+                        <InlineBacktickText text={pt.content} selfTest={selfTest} />
+                      </li>
+                    ))}
+                  </ul>
+                  {note.examples && note.examples.length > 0 && (
+                    <div className="space-y-1.5 rounded-xl border border-[var(--ok)]/25 bg-[var(--ok-soft)]/35 px-3 py-2.5">
+                      <div className="text-[11px] font-bold uppercase tracking-wide text-[var(--ok)]">
+                        已验证例句
+                      </div>
+                      {note.examples.map((ex, i) => (
+                        <p key={i} className="font-mono text-xs sm:text-sm text-[var(--ink)]">
+                          {ex}
+                        </p>
+                      ))}
+                    </div>
+                  )}
+                </CardContent>
+              </Card>
+            ))}
+          </div>
         </TabsContent>
 
         <TabsContent value="whitelist" className="space-y-4">
