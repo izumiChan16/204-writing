@@ -119,26 +119,82 @@ export const STUDY_NOTES: StudyNoteItem[] = [
     ],
   },
   {
-    id: 'note-noun-vs-al',
-    category: '词性与名词压缩',
-    title: '什么时候用「名词作定语」vs「-al 形容词」？',
-    dayTag: 'Day 9–10',
-    summary: '分清“归属来源（名词压缩）”与“性质属性（-al 形容词）”，彻底不再靠猜。',
+    id: 'note-time-place-preps',
+    category: '核心动词与句式',
+    title: '小作文时间与地点介词 4 铁律（永久不混）',
+    dayTag: 'Day 11',
+    summary: '全考研小作文活动时间/地点只考这 4 个介词规则，外加 along with 不加动词和句尾 a.m. 不打双句号。',
     points: [
       {
-        label: '用名词直接作定语（2 词名词压缩法）',
+        label: '时间介词 4 铁律',
         content:
-          '能拆成 `B of / in / from A`（表示哪里来的、谁的、关于哪个具体事物）时，名词直接放前面，既省 `of / in` 又省 `\'s`：`product choices`、`community elderly care services`、`university start-up policies`、`classroom knowledge`、`job market demands`、`campus activities`、`student participation`。',
+          '① 具体几点钟用 `at`（`at 9:00 a.m.`、`at 7:00 a.m.`）；② 凡带 `to` 的区间必配 `from ... to ...`（`from 2:00 p.m. to 4:00 p.m.`、`from July 10 to 12`，绝不用 `on ... to`）；③ 具体某一天用 `on`（`on June 25`，前面有 `this / next / last` 时不加 `on`）；④ 截止时间 `before` + 先钟点后日期（`before 7:00 p.m. on June 25`）。',
       },
       {
-        label: '用 -al 形容词（表性质/属性）',
+        label: '地点介词 3 选 1',
         content:
-          '中文带“……性的 / ……方面的”且英文天生有 `-al` 形容词时，必须用形容词：`educational significance`、`vocational courses`、`cultural value`、`practical skills`、`professional guidance`、`financial support`。',
+          '室内大空间用 `in`（`in the school lecture hall`，无编号小写）；露天操场平地用 `on`（`on the school playground`）；线上直接 `online via Zoom`（不加 `in / at`）。',
+      },
+      {
+        label: 'along with 不加动词 & a.m. 标点',
+        content:
+          '`It will feature [A], along with [B].` 中 `along with` 是介词短语，直接挂名词短语绝不加动词（`feature` 后也不加介词）；句尾已有 `a.m.` / `p.m.` 的点时不再多打第二个句号。',
       },
     ],
     examples: [
+      'The meeting will be held online via Zoom from 2:00 p.m. to 4:00 p.m. this Sunday. It will feature group discussions on campus life, along with a brief question-and-answer session.',
+      'The charity sale will be held on the school playground at 9:00 a.m. this Saturday. It will feature second-hand books and handicrafts, along with homemade snacks.',
+    ],
+  },
+  {
+    id: 'note-verb-preps-day11',
+    category: '核心动词与句式',
+    title: 'prevent / visit / assist / arrange 等高频动词介词边界',
+    dayTag: 'Day 11',
+    summary: '大小作文高频动词的及物/不及物边界与逗号防双谓语规律，考场绝不靠语感硬猜。',
+    points: [
+      {
+        label: 'prevent + 名词 vs prevent sb. from doing',
+        content:
+          '直接“预防/阻止某事物”（如疾病、事故）是及物动词，绝不加 `from`：`prevent common diseases`；只有“阻止某人做某事”才加 `from`（`prevents me from traveling`）。',
+      },
+      {
+        label: 'visit / show around / arrange / assist / apply',
+        content:
+          '`visit China`（及物动词直接接地点无 `to`）；带你参观铁搭 `show you around famous landmarks`；`arrange an interesting role for you`（介词用 `for`）；`assist with relevant activities`（协助活动必加 `with`）；运用知识用 `apply classroom knowledge`（`exert` 只搭压力/影响）。',
+      },
+      {
+        label: '统一锁死 strengthen [对象] bonds & 逗号防双谓语',
+        content:
+          '“增进亲情/亲子/社交联系”一套通杀：`strengthen family bonds` / `strengthen parent-child bonds`（不用 `keep in touch`）；4B 习惯句逗号绝不连两个谓语，写 `I keep a regular schedule, usually going to bed around 11:00 p.m. and getting up at 7:00 a.m.`。',
+      },
+    ],
+    examples: [
+      'This enables ordinary residents to access scientific health knowledge and prevent common diseases more effectively in daily life.',
+      'Knowing your strong interest in Chinese history and food, I would love for you to visit China whenever it is convenient for you. I would be delighted to show you around famous landmarks and share authentic local dishes with you.',
+    ],
+  },
+  {
+    id: 'note-noun-vs-al',
+    category: '词性与名词压缩',
+    title: '3 秒秒分「实体名词直接叠」vs「8 大抽象领域用 -al」',
+    dayTag: 'Day 9–11',
+    summary: '抛掉不好区分的中文“……性的”，直接按「具体实体 vs 抽象大领域」一秒判定。',
+    points: [
+      {
+        label: '具体实体/机构/物品 → 直接用名词作定语（省 of 和 \'s）',
+        content:
+          '能摸到、有明确边界的具体实体直接放前面修饰：`university policies`、`community elderly care services`、`classroom knowledge`、`product choices`、`job market demands`、`campus activities`、`student participation`。',
+      },
+      {
+        label: '8 大抽象领域 + 泛称名词 → 一律用 -al 形容词',
+        content:
+          '后面接 `resources / services / value / support / skills / problems` 时认准这 8 组通杀全考研：`educational resources`、`medical resources`、`cultural value`、`financial support`、`vocational courses`、`professional skills`、`practical experience`、`social support`。',
+      },
+    ],
+    examples: [
+      'This enables new urban residents to access quality educational and medical resources more effectively in cities.',
       'University start-up policies stand out for their strong financial support and professional guidance.',
-      'Online vocational courses stand out for their flexible schedules and practical skill training.',
     ],
   },
   {
@@ -260,6 +316,60 @@ export const STUDY_NOTES: StudyNoteItem[] = [
       {
         label: '“养”的 4 个边界 & 散步',
         content: '喂养动物 `feed`、抚养 `raise`、养花 `gardening / tending flowers`、培养习惯 `cultivate habits`；散步用 `walking / taking a stroll`（`hang out` 是和朋友闲逛）。',
+      },
+    ],
+  },
+  {
+    id: 'note-word-boundaries-2',
+    category: '词义边界与积累',
+    title: '高危词义边界第二弹 + 形容词顺序铁律',
+    dayTag: 'Day 11',
+    summary: '大作文第 2 组与小作文第 1 组一次性挖出的高危中式直译对照，全部锁死唯一主力表达。',
+    points: [
+      {
+        label: 'ordinary / common vs normal',
+        content:
+          '`normal` 意为“正常的（反义词是异常）”；“普通居民”用 `ordinary residents`，“常见疾病/问题”用 `common diseases / problems`。',
+      },
+      {
+        label: 'buy necessities vs meet needs & 价格/节假日介词',
+        content:
+          '`necessities` 是实物只能 `buy daily necessities`，“满足需求”用 `meet their daily needs`；价格介词永远用 `at`（`at reasonable prices`）；节假日期间用 `during holidays`；泛指城市用复数 `in cities`。',
+      },
+      {
+        label: 'outdoor vs outdoors & situations vs scene',
+        content:
+          '`outdoor` 是形容词放名词前（`outdoor activities`），放句尾作副词“在户外”必加 `-s` 写 `outdoors`；`scene` 指眼睛看到的画面一幕，“真实生活场景”锁死 `in real-life situations`。',
+      },
+      {
+        label: 'efficiently vs effectively & 词块/语序精准对照',
+        content:
+          '省时高效用 `efficiently`，达成效果用 `effectively`；自制食品用 `homemade snacks`（`self-made` 指白手起家）；将近 500 年用 `nearly 500 years of royal history`（`near` 表空间附近）；形容词顺序固定 `[特征/朝代] + Chinese + 名词`（`traditional Chinese / classic Chinese / ancient Chinese`）；竞争力直接用 `competitiveness`；排练用 `practice with you`。',
+      },
+    ],
+  },
+  {
+    id: 'note-spelling-anchors',
+    category: '考场操作与自检',
+    title: '高危拼写防手滑记忆锚（闭卷不再丢冤枉分）',
+    dayTag: 'Day 11',
+    summary: '把易错长词绑定到最熟悉的单词或口诀上，彻底消除关掉拼写提示后的焦虑。',
+    points: [
+      {
+        label: 'consumers（消费者）',
+        content: '前缀是 `con-`（同 `connect / convenient / continue`），不是 `com-`：`con-sum-ers`。',
+      },
+      {
+        label: 'necessities / necessary（必需品 / 必要的）',
+        content: '口诀「1 件衬衫 1 个领子 (`c`) + 2 个袖子 (`ss`)」：`ne-ce-ssi-ties`。',
+      },
+      {
+        label: 'relieve（缓解压力）',
+        content: '和 `believe` 长得一模一样，把 `b` 换成 `r`：`believe → relieve`（永远先 `i` 后 `e`）。',
+      },
+      {
+        label: 'donate / assist / handicrafts',
+        content: '`donate`（`do-nate`，`a` 非 `o`）；`assist`（双 `s`）；`handicrafts` 合写无空格；活动亮点遇到不会拼的生词（如 `calligraphy`），考场直接换 100% 会拼的熟词（如 `paper-cutting`、`traditional painting`）。',
       },
     ],
   },

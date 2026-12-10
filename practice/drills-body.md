@@ -56,3 +56,59 @@
   8. `Online vocational courses stand out for their flexible schedules and practical skill training.`（职业的 `vocational`，灵活时间安排 `flexible schedules`，避免 `courses` 重复改 `skill training`）
   9. `Community elderly care services stand out for their convenient access and attentive daily care.`（名词直接作定语省 `'s`；养老固定 `elderly care`；贴心用 `attentive / thoughtful`，不用 `careful`；左右都压成「形容词+名词」彻底解决 `and` 不对称）
   10. `University start-up policies stand out for their strong financial support and professional guidance.`（`support`、`guidance` 均不可数不加 `s`；资金支持“丰富的/有力的”用 `strong / ample`）
+
+---
+
+## 第 2 组：中段句 3 核心骨架 `This enables [人群] to [动作] [副词] [简洁状语].`（补齐剩余全部真题年份 + 国货/远程办公预测 · 5 大抽屉）
+
+**固定句型**：`This enables [人群] to [核心动作 1 (and 动作 2)] [effortlessly / more effectively] [简洁状语].`
+- **副词选择**：强调轻松、省心、随手可用 → **`effortlessly`**；强调更高效地提升能力、降本增效、获取资源 → **`more effectively`**。
+- **句 3 常用 6 组核心动词**：`gain / acquire`（获得）、`build / develop / improve`（培养提升）、`apply / boost`（运用/增强）、`enjoy / relieve / strengthen`（享受/缓解/增进）、`save / prevent`（节省/预防）、`access / meet / support`（获取/满足/支持）。
+
+### 10 道中文提示（2 题/抽屉，换新场景：写完后与第 1 组联手实现 2010–2026 全 17 年真题 100% 覆盖）
+
+**抽屉 1｜便利性与数字基础设施（补 2010 手机普及 / 2020 移动阅读 / 远程办公预测）**
+1. *(2020 手机阅读 / 数字学习)* 这使得**大学生**能够在空闲时间**更高效地获取知识并查阅可靠信息**。
+   > This enables university students to access knowledge and search for information more effectively in leisure time.
+2. *(2010 移动通信 / 远程办公预测)* 这使得**上班族**能够随时随地**轻松保持联系并节省通勤时间**。
+   > This enables people to keep in touch with each other and save commute time effortlessly anytime and anywhere.
+
+**抽屉 2｜消费升级、国货、餐饮与节日消费（补 2011 国产车 / 2015 春节花销 / 2018 品质餐饮 / 国潮预测）**
+3. *(2015 春节花销 / 2018 品质餐饮)* 这使得**消费者**能够在节假日**轻松享受美食并增进亲情联系**。
+   > This enables comsumers to enjoy dishes and keep in touch with family effortlessly in holiday.
+4. *(2011 国产车 / 国潮消费预测)* 这使得**年轻消费者**能够用合理的价格**更有效地满足日常需求并支持本土品牌**。
+   > Thsi enables younger comsumers to satisfy daily neccesities and support domestic economic(brand) in more reasonable price.
+
+**抽屉 3｜健康、减压、旅游与亲子户外（补 2016 大学生旅游 / 2021 体育锻炼 / 2026 亲子体能）**
+5. *(2016 大学生旅游 / 2021 体育锻炼)* 这使得**年轻人**能够在学业或工作之余**轻松欣赏美景并缓解日常压力**。
+   > This enables the young to enjoy scenery and releive daily stress effortlessly after heavy study or work.
+6. *(2026 儿童户外 · 体能与亲子)* 这使得**家长和孩子**能够在户外**轻松增强体质并增进亲子互动**。
+   > This enables parents and children to enhance their physical body and keep in touch with each other effortlessly outdoor.
+
+**抽屉 4｜实践技能、升学与职场竞争力（补 2024 劳动实践课 / 2019 升学就业 / 2012 职场）**
+7. *(2024 劳动实践课)* 这使得**学生**能够在真实场景中**更有效地运用课堂知识并培养团队合作能力**。
+   > This enables students to exert(apply) classroom knowledge and cultivate teamwork abilities more effectively in a reality scene.
+8. *(2019 升学就业 / 职场提升)* 这使得**年轻毕业生**能够在就业市场中**更有效地提升专业技能并增强竞争力**。
+   > This enables younger graduates to improve professional skills and enhance competitive power more effectively in career market.
+
+**抽屉 5｜城镇化、公共健康科普与社会支持（补 2014 城镇化 / 2023 居民健康素养）**
+9. *(2014 城镇化 · 城乡人口)* 这使得**城市新居民**能够在城市里**更有效地获得优质的教育和医疗资源**。
+   > This enables new urban residents to access quality educational and medical resources more effectively in city.
+10. *(2023 居民健康素养 / 科普预测)* 这使得**普通居民**能够在日常生活中**更有效地获取科学健康知识并预防常见疾病**。
+    > This enables normal residents to access scientific health knowledge and prevent from normal disease in their daily life.
+
+---
+
+### AI 第 2 组统一批改区（12/10）
+- **整体点评**：**句 3 骨架 `This enables [人群] to [动作 1] and [动作 2] ...` 10 题全对、0 骨架硬伤！** 没有出现 1 次 `to doing` 或并列漏原形，而且第 9 题你自己把 `quality educational and medical resources` 写得非常地道！这组 10 题最大的收获是一次性挖出了 5 个高危暗坑（`prevent + 名词` 不加 `from`、`ordinary/common` vs `normal`、`outdoor` vs `outdoors`、`at reasonable prices / during holidays`、以及 `consumers / necessities / relieve` 拼写），今天一次性排掉极值钱。
+- **10 句精准定稿（准备沉淀进网站五大抽屉）**：
+  1. `This enables university students to access knowledge and search for reliable information more efficiently in their spare time.`（`efficiently` 侧重省时高效，完全正确；补 `reliable` 与 `their spare time`）
+  2. `This enables office workers to stay connected and save commuting time effortlessly anytime and anywhere.`（人群贴题写 `office workers`；通勤时间用 `commuting time`；`keep in touch with each other` 也正确，`stay connected` 更精炼）
+  3. `This enables consumers to enjoy quality food and strengthen family bonds effortlessly during holidays.`（`consumers` 是 `con-` 非 `com-`；节假日用 `during holidays` 防单数裸奔；增进亲情联系用 `strengthen family bonds`）
+  4. `This enables young consumers to meet their daily needs and support domestic brands more effectively at reasonable prices.`（`This` 手滑、`consumers`、`necessities` 1c2s；满足需求是 `meet daily needs` 而 `buy daily necessities`；本土品牌复数 `domestic brands`；价格铁搭 `at reasonable prices`）
+  5. `This enables young people to enjoy beautiful scenery and relieve daily stress effortlessly after busy study or work.`（`relieve` 联想 `believe` 先 `i` 后 `e`；`study/work` 不可数不加冠词，用 `busy` 替代 `heavy`；推荐 `young people` 避开 `the young` 所有格陷阱）
+  6. `This enables parents and children to improve their physical health and strengthen parent-child bonds effortlessly outdoors.`（增强体质用 `improve their physical health` 避开 `physical body` 重复；统一复用 `strengthen ... bonds` 零额外负担；副词“在户外”必加 `-s` 写 `outdoors`）
+  7. `This enables students to apply classroom knowledge and develop teamwork skills more effectively in real-life situations.`（运用知识用 `apply`，`exert` 表施加压力/影响；锁死更贴合直觉的 `in real-life situations`）
+  8. `This enables young graduates to improve their professional skills and boost their competitiveness more effectively in the job market.`（**旧坑复发**：就业市场必用 `the job market` 且不裸奔；竞争力用单个词 `competitiveness`）
+  9. `This enables new urban residents to access quality educational and medical resources more effectively in cities.`（`quality educational and medical resources` 满分！仅修句尾单数裸奔 `in city` → `in cities`）
+  10. `This enables ordinary residents to access scientific health knowledge and prevent common diseases more effectively in daily life.`（普通人 `ordinary`、常见病 `common diseases`、`normal` 意为“正常的”；预防某事物直接 `prevent + 名词` 绝不加 `from`）

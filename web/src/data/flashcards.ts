@@ -237,6 +237,27 @@ export const CORE_FLASHCARDS: FlashcardItem[] = [
     sourceCardId: 'B-A-05',
   },
 
+  {
+    id: 'fc-ba-06',
+    deck: 'partB-angles',
+    title: '句 3 高频避坑 · 消费国货与增进联系（Day 11）',
+    promptZh: '这使得消费者在节假日轻松享受美食并增进亲情联系；年轻消费者也能以合理价格更有效地满足日常需求并支持本土品牌。',
+    template:
+      'This enables {{consumers}} to enjoy quality food and {{strengthen family bonds}} effortlessly {{during holidays}}. Young consumers can {{meet their daily needs}} and support {{domestic brands}} more effectively {{at reasonable prices}}.',
+    hint: 'consumers (con-)；during holidays 不裸奔；meet daily needs vs buy daily necessities；价格介词用 at',
+    sourceCardId: 'B-A-02',
+  },
+  {
+    id: 'fc-ba-07',
+    deck: 'partB-angles',
+    title: '句 3 高频避坑 · 真实场景 / 就业市场 / 预防疾病（Day 11）',
+    promptZh: '学生能在真实场景中运用课堂知识，毕业生能在就业市场增强竞争力，普通居民也能在城市获取教育医疗资源并预防常见疾病。',
+    template:
+      'Students {{apply}} classroom knowledge {{in real-life situations}}, graduates {{boost their competitiveness}} {{in the job market}}, and {{ordinary residents}} access quality {{educational and medical resources}} {{in cities}} and {{prevent common diseases}}.',
+    hint: 'in real-life situations；in the job market 不裸奔；ordinary/common 不用 normal；prevent + 名词绝不加 from',
+    sourceCardId: 'B-A-05',
+  },
+
   // ===== Part A 小作文高迁移万能句 =====
   {
     id: 'fc-pa-01',
@@ -358,6 +379,26 @@ export const CORE_FLASHCARDS: FlashcardItem[] = [
     hint: '2017 正式接受+汇报大纲直接复用积木 5A + 教授正式尾；单数 outline 配 needs',
     sourceCardId: 'A-F-03',
   },
+  {
+    id: 'fc-pa-13',
+    deck: 'partA-core',
+    title: '小作文 · 时间地点介词 4 铁律与义卖亮点（2021 / 2013）',
+    promptZh: '会议将于本周日下午 2 点到 4 点通过 Zoom 在线举行；义卖将于周六上午 9 点在学校操场举行，提供二手书、手工艺品和自制小点心。',
+    template:
+      'The meeting will be held {{online via Zoom}} {{from 2:00 p.m. to 4:00 p.m.}} this Sunday. The charity sale will be held {{on the school playground}} {{at 9:00 a.m.}} this Saturday. It will {{feature}} second-hand books and {{handicrafts}}, {{along with}} {{homemade snacks}}.',
+    hint: '凡带 to 必配 from...to；钟点用 at；操场用 on the school playground；feature 与 along with 均不多加介词或动词',
+    sourceCardId: 'A-F-01',
+  },
+  {
+    id: 'fc-pa-14',
+    deck: 'partA-core',
+    title: '小作文 · 邀访华、协助活动与生活作息防双谓语（2010 / 2014 / 2015）',
+    promptZh: '我希望你方便时访问中国，我会很乐意带你参观地标；我们招募志愿者协助相关活动；我保持规律作息，通常晚 11 点睡早 7 点起。',
+    template:
+      'I would love for you to {{visit China}} whenever it is convenient for you. I would be delighted to {{show you around}} famous landmarks. Volunteers will {{assist with}} relevant activities. I keep a regular schedule, usually {{going to bed}} around 11:00 p.m. and {{getting up at 7:00 a.m.}}',
+    hint: 'visit 无 to；show you around；assist with（双 s）；逗号不连双谓语改为 going...getting；句尾 a.m. 不打第二个句号',
+    sourceCardId: 'A-F-06',
+  },
 ]
 
 const HIGH_RISK_SPELLING_WORDS: Array<{
@@ -402,6 +443,12 @@ const HIGH_RISK_SPELLING_WORDS: Array<{
   { word: 'vocational', promptZh: '职业的（在线职业课程 ~ courses）', hint: 'vocation + al（形容词修饰课程）' },
   { word: 'guidance', promptZh: '指导（不可数名词）', hint: 'guide 去 e + ance（g-u-i-d-a-n-c-e）' },
   { word: 'part-time', promptZh: '兼职的（~ jobs）', hint: 'part（部分）+ time，别手滑拼成 past-time' },
+  { word: 'consumers', promptZh: '消费者（复数高频词）', hint: '前缀 con- 不是 com-（con-sum-ers）' },
+  { word: 'relieve', promptZh: '缓解（~ daily stress）', hint: '联想 believe 把 b 换 r → relieve（先 i 后 e）' },
+  { word: 'outdoors', promptZh: '在户外（句尾副词）', hint: '作句尾副词必加 -s（outdoor 只能放名词前作形容词）' },
+  { word: 'competitiveness', promptZh: '竞争力（名词）', hint: 'competitive + ness（不直译 competitive power）' },
+  { word: 'donate', promptZh: '捐赠（义卖高频动词）', hint: 'do-nate（中间是 a 不是 o）' },
+  { word: 'assist', promptZh: '协助（~ with relevant activities）', hint: 'as-sist（双 s，接活动必配 with）' },
 ]
 
 export function buildAllFlashcards(errorItems: GrammarErrorItem[]): FlashcardItem[] {
