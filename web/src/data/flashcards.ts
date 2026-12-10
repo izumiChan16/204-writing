@@ -258,6 +258,17 @@ export const CORE_FLASHCARDS: FlashcardItem[] = [
     sourceCardId: 'B-A-05',
   },
 
+  {
+    id: 'fc-ba-08',
+    deck: 'partB-angles',
+    title: '插件 B 晚间避坑 · increasingly / affordable / confidence / green travel',
+    promptZh: '价格亲民的手机、更强的文化自信和日益增强的健康意识促使人们看重国货并参加文化活动；人们也愈发将规律锻炼和绿色出行视为不可或缺的日常与负责任的生活方式。',
+    template:
+      '{{affordable smartphones}}, stronger cultural {{confidence}}, and {{growing health awareness}} prompt people to {{value}} domestic brands more and {{take part in}} cultural activities. People {{increasingly treat}} {{regular exercise}} as {{an indispensable part of daily life}} and {{green travel}} as a responsible lifestyle rather than an {{inconvenient}} choice.',
+    hint: '愈发用 increasingly（非 more treat）；参加活动 take part in；绿色出行 green travel；inconvenient (in-)；treat 后不放动词原形',
+    sourceCardId: 'B-A-05',
+  },
+
   // ===== Part A 小作文高迁移万能句 =====
   {
     id: 'fc-pa-01',
@@ -399,6 +410,16 @@ export const CORE_FLASHCARDS: FlashcardItem[] = [
     hint: 'visit 无 to；show you around；assist with（双 s）；逗号不连双谓语改为 going...getting；句尾 a.m. 不打第二个句号',
     sourceCardId: 'A-F-06',
   },
+  {
+    id: 'fc-pa-15',
+    deck: 'partA-core',
+    title: '小作文 · 积木 3 防缺谓语锁死版 & 了解/划分（2016 / 2020 / 2024）',
+    promptZh: '首先，你可以广泛阅读中英文并了解中国历史；其次，我建议延长周末开放时间并把调研分成三个清晰步骤，以高效执行计划。',
+    template:
+      'First, {{you can read widely}} in both Chinese and English, {{which helps you}} {{learn about}} Chinese history {{in simple language}}. Second, {{I suggest extending}} {{opening hours}} on weekends and {{dividing}} our survey into three clear steps, which helps us {{carry out our plan}} efficiently.',
+    hint: ', which 前必须有完整主谓（you can / I suggest）；suggest 后用 -ing；了解用 learn about；划分 dividing 别拼成潜水 diving',
+    sourceCardId: 'A-F-02',
+  },
 ]
 
 const HIGH_RISK_SPELLING_WORDS: Array<{
@@ -449,6 +470,13 @@ const HIGH_RISK_SPELLING_WORDS: Array<{
   { word: 'competitiveness', promptZh: '竞争力（名词）', hint: 'competitive + ness（不直译 competitive power）' },
   { word: 'donate', promptZh: '捐赠（义卖高频动词）', hint: 'do-nate（中间是 a 不是 o）' },
   { word: 'assist', promptZh: '协助（~ with relevant activities）', hint: 'as-sist（双 s，接活动必配 with）' },
+  { word: 'exercise', promptZh: '锻炼（regular ~）', hint: 'ex-er-cise（前面 er，结尾 se，不是 excerice）' },
+  { word: 'inconvenient', promptZh: '不便的（an ~ choice）', hint: 'in- + convenient（否定前缀 in-，同 inconvenience）' },
+  { word: 'broaden', promptZh: '拓宽（~ your horizons）', hint: 'broad（宽广）+ en → broaden（莫漏 a）' },
+  { word: 'library', promptZh: '图书馆', hint: 'li-bra-ry（第一音节是 i 不是 a）' },
+  { word: 'dividing', promptZh: '划分（~ our survey into）', hint: 'divide 去 e 加 -ing → dividing（莫敲成 diving 潜水）' },
+  { word: 'confidence', promptZh: '自信/信心（cultural ~）', hint: '名词 confidence（convince 是动词“说服”）' },
+  { word: 'affordable', promptZh: '价格亲民的（~ smartphones）', hint: 'afford + able → affordable（形容词修饰名词）' },
 ]
 
 export function buildAllFlashcards(errorItems: GrammarErrorItem[]): FlashcardItem[] {

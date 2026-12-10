@@ -63,3 +63,59 @@
   8. `In my daily life, I keep a regular schedule, usually going to bed around 11:00 p.m. and getting up at 7:00 a.m. I prefer a quiet and neat living environment and am happy to share housework.`（逗号不连双谓语改为 `going ... and getting`；补 `at 7:00 a.m.`；`a.m.` 在句尾不多打第二个句号；泛指家务去 `the`）
   9. `We are now looking for enthusiastic student volunteers with sound communication skills to assist with relevant activities and answer participants' questions.`（保留你的好词 `sound`！仅修 `asist` → `assist` + 协助活动加 `with`）
   10. `Anyone interested can sign up by sending a brief introduction to volunteer@abc.com before 7:00 p.m. on June 25.`（删掉重复的 `to this email`；时间顺序与 `by sending` 全满分）
+
+---
+
+## 第 2 组：建议 + 二选一推荐 + 计划步骤 / 演讲大纲 / 提辩题（积木 3 / 5A / 5B + 双结尾壳）
+
+> **本组覆盖真题**：2011（大学建议）、2016（翻译建议）、2017（接受邀请+讲座大纲）、2019（城市交通辩题）、2020（古迹参观建议）、2023（二选一推荐）、2024（古镇调研计划）+ 向图书馆提建议 / 推荐好书 / AI 校园辩题预测。
+
+**本组锁死骨架速览（写前看 30 秒，闭卷开写）**：
+- **积木 3（推荐与建议）**：`To be honest, it is hard to choose between [A] and [B], but I would strongly recommend [A].` / `First, [建议 1], which helps you [好处 1]. Second, [建议 2], which gives you a great chance to broaden your horizons and [好处 2].`
+- **积木 5A（分步计划/大纲）**：`I [suggest / plan] dividing [our survey / the talk] into [three / two] clear [steps / parts]. First, ... Next / Second, ... [Finally, we can compile all our results into a concise report.]`
+- **积木 5B（提具体辩题）**：`I would like to propose the topic: "[用引号直接写简单疑问句?]" This question is closely linked to [领域] and allows both sides to share clear views on [维度 1] and [维度 2].`
+- **双结尾壳**：教授正式尾 `Thank you for your guidance. I would appreciate your feedback on whether this outline needs any adjustment.`｜同伴征询尾 `Please let me know what you think of this plan and whether we should make any changes. Looking forward to your reply.`
+
+### 10 道中文提示（直接写英文，每题 1–2 句）
+
+**板块 A｜积木 3：二选一推荐与实用建议（2023 / 2016 / 2020 / 校方建议预测）**
+1. *(2023 二选一 / 推荐好书预测)* 老实说，在**历史书和科幻小说**之间很难抉择，但我强烈推荐**那本历史书**。首先，它用通俗的语言讲述生动的故事，这能帮你**轻松了解中国历史**。
+   > To be honest, it is hard to choose between the history book and the sci-fi novel, but I would strongly recommend the history book. First, it tells lively stories by understand-friendly expressions, which helps you acknowledge Chinese history.
+2. *(2016 翻译学习建议)* 首先，**广泛阅读中英文材料**，这能帮你**注意地道的表达而非逐字翻译**。其次，**每天练习翻译一小段并与参考译文对比**，这能帮你**纠正反复出现的语法错误**。
+   > First, widely reading Chinese and English materials, which helps you emphsize on natural expressions rather than translating literaly. Second, traning on a breif paragraph and comparing with the standard answer, which helps you resive grammatic problems that appear frequently.
+3. *(2020 古迹参观建议)* 首先，请**带好护照并穿舒适的鞋子**，这能帮你**顺利入园并轻松步行**。其次，**租一台英文语音导览**会给你提供绝佳的机会来**开阔眼界并了解每座殿堂背后的历史**。
+   > First, please do not forget to bring your passport and wear comfortable shoes, which helps you get in the site without any troubles and walking easily. Second, renting an English guidance device, which gives you a great chance to broden your horizons and acknowledge histories of every palaces.
+4. *(预测：向图书馆提建议 · 正式档)* 首先，我建议**延长周末的开放时间**，这能帮助**备考学生更高效地学习**。其次，图书馆可以**在阅览室增设更多电源插座和安静座位**，以满足不同学生的需求。
+   > First, I strongly recommend extend open time on weekends, which helps students study more efficiently. Second, the labrary can set more battery plug and quiet seat to meet different students' needs.
+
+**板块 B｜积木 5A：分步计划与演讲大纲（2024 / 2017）**
+5. *(2024 古镇调研前两步)* 我建议把我们的**调研分成三个清晰的步骤**。首先，我们在**出发前先在网上搜集一些有用信息**，这能帮助我们**高效执行计划**。
+   > I suggest diving our survey into three clear steps. First, we should gather some useful information, which helps us conduct our plan more effectively.
+
+### AI 第 2 组前 5 题批改（12/10 23:00）
+- **重大骨架升级**：彻底修补积木 3 歧义！`, which` 前面必须是**完整句子**，以后给建议统一锁死 **`First, you can / I suggest / please ..., which helps you ...`** + **`Second, you can ..., which gives you a great chance to broaden your horizons and ...`**（写推荐理由用 `it + 动词`），彻底杜绝“动名词开头接 `, which` 导致缺主句谓语”。
+- **1–5 唯一锁死定稿**：
+  1. `To be honest, it is hard to choose between the history book and the sci-fi novel, but I would strongly recommend the history book. First, it tells lively stories in simple language, which helps you learn about Chinese history easily.`（第 1 句 0 错满分！用语言介词用 `in simple language`；“了解”锁死 `learn about`，`acknowledge` 是承认/致谢）
+  2. `First, you can read widely in both Chinese and English, which helps you notice natural expressions rather than translating word for word. Second, you can translate a short paragraph every day and compare it with the standard answer, which helps you fix frequent grammar mistakes.`（补完整主谓 `you can + 原形`；`compare it with` 不漏宾语；`frequent grammar mistakes` 不用 `grammatic`）
+  3. `First, please bring your passport and wear comfortable shoes, which helps you enter smoothly and walk easily. Second, you can rent an English audio guide, which gives you a great chance to broaden your horizons and learn about the history of each hall.`（`helps you` 后 `and` 并列原形 `enter ... and walk`；补 `you can rent` 完整主谓；`broaden` 含 `a`；`history` 不可数、`each hall` 单数）
+  4. `First, I suggest extending opening hours on weekends, which helps students study more efficiently. Second, the library could provide more power outlets and quiet seats to meet different students' needs.`（`suggest/recommend` 后必接 `-ing`；开放时间 `opening hours`；`library` 拼写；`provide` 替代裸 `set` + `more` 后复数 `seats`）
+  5. `I suggest dividing our survey into three clear steps. First, we can gather some useful information online before our field trip, which helps us carry out our plan efficiently.`（`dividing` 划分 vs `diving` 潜水；`information` 不可数满分；执行计划铁搭 `carry out our plan`，`conduct` 搭调研）
+6. *(2024 古镇调研后两步)* 接着，我们可以**分头行动去调研不同类型的古建筑**。最后，我们可以把**全部结果整理成一份简明报告并提出实用的保护措施**。
+   > 
+7. *(2017 接受教授邀请 + 两段大纲)* 我荣幸接受您的邀请，并写信**概述我的演讲大纲供您审阅**。我计划把**讲座分成两个清晰的部分**：首先，我将介绍**汉字的演变**；其次，我将重点讲**春节和中秋节等传统节日**。
+   > 
+
+**板块 C｜积木 5B + 双结尾壳（2019 / AI 辩题预测 / 正式与同伴尾）**
+8. *(2019 教授辩题)* 我想提议这个辩题：**“城市应该限制私家车以缓解交通拥堵吗？”** 这个问题与**学生的日常生活密切相关**，并且能让双方就**出行便利与环境保护**分享清晰观点。
+   > 
+9. *(预测：校园 AI 辩题 · 积木 5B 迁移)* 我想提议这个辩题：**“大学生应该在日常学习中使用 AI 工具吗？”** 这个问题与**高校教育密切相关**，并且能让双方就**学习效率与独立思考**分享清晰观点。
+   > 
+10. *(结尾壳切换：教授正式尾 vs 同伴征询尾)*
+    - **A（给教授）**：感谢您的指导。如您能就**这份大纲是否需要调整**给予反馈，我将不胜感激。
+    - **B（给搭档）**：请告诉我你对**这个计划的看法**以及**我们是否应该做任何修改**。期待你的回复。
+    > 
+
+---
+
+### AI 第 2 组统一批改区
+- *(写完后统一批改)*

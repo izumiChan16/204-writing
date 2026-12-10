@@ -112,3 +112,58 @@
   8. `This enables young graduates to improve their professional skills and boost their competitiveness more effectively in the job market.`（**旧坑复发**：就业市场必用 `the job market` 且不裸奔；竞争力用单个词 `competitiveness`）
   9. `This enables new urban residents to access quality educational and medical resources more effectively in cities.`（`quality educational and medical resources` 满分！仅修句尾单数裸奔 `in city` → `in cities`）
   10. `This enables ordinary residents to access scientific health knowledge and prevent common diseases more effectively in daily life.`（普通人 `ordinary`、常见病 `common diseases`、`normal` 意为“正常的”；预防某事物直接 `prevent + 名词` 绝不加 `from`）
+
+---
+
+## 第 3 组：中段句 4–5 插件 B `prompt(s) ... to ...` + `treat ... as ... rather than ...`（10 题 · 覆盖全真题正向驱动 + 2027 热点预测）
+
+> **本组目标**：把插件 B 拆成前 5 题专攻句 4（外部动力 `prompt(s) sb. to do`）、后 5 题专攻句 5（观念升级 `treat A as B rather than C`），每题 1 句、严格覆盖 5 大抽屉（2 题/抽屉），同时顺手回炉检验上午刚修过的 `consumers / ordinary residents / domestic brands / outdoors / relieve / in the job market`。
+
+**锁死骨架（写前看 30 秒，闭卷开写）**：
+- **前 5 题（句 4）**：`Beyond that, [外部动力/压力] prompt(s) [人群] to [动作].`（盯紧单复数主语配 `prompts / prompt`，必须 `to + 动词原形`！）
+- **后 5 题（句 5）**：`Consequently, [人群] increasingly treat [A] as [新定位] rather than [旧定位].`（盯紧 `A` 必须是名词或动名词 `-ing`，且 **`A / B / C` 单复数严格平行一致**！）
+
+### 前 5 题｜句 4：外部动力 `Beyond that, ... prompt(s) [人群] to [动作].`
+
+1. **抽屉 1** *(2010 手机普及 / 电子阅读预测)*：除此之外，**更快的移动网络和价格亲民的智能手机**促使**普通居民**更频繁地**在网上阅读和获取新闻**。
+   > Beyond that, faster mobile network and high cost-effectiveness smart phones prompt ordinary residents to read online and access news more frequently.
+2. **抽屉 2** *(2011 国产车 / 2018 消费升级 / 国潮预测)*：除此之外，**不断上涨的可支配收入和更强的文化自信**促使**年轻消费者**更加**看重品质和国产品牌**。
+   > Beyond that, rising disposable income and stronger cultural convince prompt young customers to focus on quality and domestic brands.
+3. **抽屉 3** *(2021 体育锻炼 / 2023 健康素养 / 心理减压预测)*：除此之外，**日益增强的健康意识**促使**年轻人**更规律地**在户外锻炼并缓解日常压力**。
+   > Beyond that, gradually enhancing health awareness prompts young people to excerice outdoors and relieve their daily stress regularly.
+4. **抽屉 4** *(2013 兼职 / 2019 升学 / 终身学习预测)*：除此之外，**竞争激烈的就业市场和快速的科技变化**促使**年轻职场人**持续**学习新技能**。
+   > Beyond that, the competitive job market and rapid technology changes prompt young workers to learn new skills continuously.
+5. **抽屉 5** *(2017 博物馆 / 公共文化服务)*：除此之外，**有力的政策支持和完善的公共设施**促使**更多市民**积极**参加文化活动**。
+   > Beyond that, strong policy support and well-maintained public facilities prompt more residents to join cultural activities more frequently.
+
+### AI 第 3 组前 5 题批改（12/10 21:25）
+- **1–5 定稿**：
+  1. `Beyond that, faster mobile networks and affordable smartphones prompt ordinary residents to read and access news online more frequently.`（复数 `networks` 不裸奔；`cost-effectiveness` 是名词不能直接修饰名词，“价格亲民的”锁死 `affordable`；`smartphones` 合写）
+  2. `Beyond that, rising disposable income and stronger cultural confidence prompt young consumers to value quality and domestic brands more.`（`convince` 是动词“说服”，名词自信是 `confidence`；消费者 `consumers`；“看重”用熟词动词 `value ... more`）
+  3. `Beyond that, growing health awareness prompts young people to exercise outdoors and relieve daily stress more regularly.`（`prompts / outdoors / relieve` 上午 3 大硬坑全部一次写对！仅修拼写 `exercise`、`enhance` 是及物动词改用 `growing health awareness`、补比较级 `more regularly`）
+  4. `Beyond that, a competitive job market and rapid technological changes prompt young workers to learn new skills continuously.`（泛指用 `a competitive job market`；科技属于抽象大领域用 `-al` 形容词 `technological changes`）
+  5. `Beyond that, strong policy support and well-maintained public facilities prompt more citizens to take part in cultural activities more frequently.`（名词作定语 `policy` 必用单数；参加活动用 `take part in`，`join` 只加组织/团队；保留你避开 `actively/activities` 重复的 `more frequently`）
+
+### 后 5 题｜句 5：观念升级 `Consequently, ... increasingly treat [A] as [新定位] rather than [旧定位].`
+
+6. **抽屉 1** *(AI 学习工具预测 / 2020 手机阅读)*：因此，**学生**愈发将**AI 工具**视为**高效的学习助手**，而非**纯粹的娱乐工具**。
+   > Consequently, students more treat AI agents as efficient study assistances rather than merely entertainment tools.
+7. **抽屉 2** *(2015 春节 / 2016 旅游 / 2018 消费升级)*：因此，**消费者**愈发将**假期旅游**视为**享受生活的方式**，而非**昂贵的奢侈品**。
+   > Consequently, consumers more treat holiday travel as a way to enjoy their life rather than some expensive luxuries.
+8. **抽屉 3** *(2021 体育锻炼 / 2023 健康素养 / 2026 户外)*：因此，**人们**愈发将**规律锻炼**视为**日常生活不可或缺的一部分**，而非**一项负担**。
+   > Consequently, people more treat exercise regularly as an indispensable part of daily life rather than a burden.
+9. **抽屉 4** *(2013 兼职 / 2024 劳动实践 / 终身学习预测)*：因此，**大学生**愈发将**兼职工作和实践课程**视为**宝贵的成长机会**，而非**额外的负担**。
+   > Consequently, university students more treat part-time jobs and practical labor courses as treasure growing chances rather than an extra burden.
+10. **抽屉 5** *(新能源汽车 / 绿色低碳预测)*：因此，**城市居民**愈发将**绿色出行**视为**一种负责任的生活方式**，而非**一种不便的选择**。
+    > Consequently, urban residents more treat green traffic as a responsible lifestyle rather than an unconvenient choice.
+
+---
+
+### AI 第 3 组后 5 题统一批改区（12/10 22:25）
+- **整体亮点**：`consumers`、`indispensable`、`part-time` 全部一次拼对；第 8 题独立写出满分的 `an indispensable part of daily life`；第 9 题**在写的同时自己抓到了前后单复数不一致并准确推出改 `extra burdens`**，自检雷达已经开始主动报警！
+- **6–10 唯一锁死定稿（准备沉淀入网站 5 大抽屉）**：
+  6. `Consequently, students increasingly treat AI tools as efficient learning assistants rather than pure entertainment tools.`（“愈发”锁死 `increasingly`，不用 `more + 动词`；`-ant` 是可数“助手” `assistants`，`-ance` 是不可数“帮助”；修饰名词用形容词 `pure`，不用副词 `merely`）
+  7. `Consequently, consumers increasingly treat holiday travel as a way to enjoy life rather than an expensive luxury.`（前 `A/B` 均为单数，后 `C` 必配单数 `an expensive luxury` 保持平行；保留你的 `a way to enjoy life`）
+  8. `Consequently, people increasingly treat regular exercise as an indispensable part of daily life rather than a burden.`（`treat A as B` 中 `A` 必为名词/动名词，禁放动词原形 `exercise regularly`，改为名词短语 `regular exercise`；`part of` 必加 `of`）
+  9. `Consequently, university students increasingly treat part-time jobs and practical labor courses as valuable growth opportunities rather than extra burdens.`（“宝贵的”用形容词 `valuable` 不用名词 `treasure`；“成长机会”用 `growth opportunities` 不用有歧义的 `growing chances`；前后复数对齐 `extra burdens`）
+  10. `Consequently, urban residents increasingly treat green travel as a responsible lifestyle rather than an inconvenient choice.`（`traffic` 指马路车流，个人绿色出行锁死 `green travel`；否定前缀用 `inconvenient`，联想道歉信 `inconvenience`）

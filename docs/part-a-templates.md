@@ -53,9 +53,10 @@
   > `Knowing your strong interest in [特长/中国文化], I would love for you to [join our group / visit China whenever it is convenient for you]. I would be delighted to [具体分工或招待，如 show you around famous landmarks and share authentic local dishes with you].`
 
 ### 积木 3：提建议 / 给理由（含二选一推荐）（2011 / 2016 / 2020 / 2023）
-- **脊椎骨口诀**：`strongly recommend` → `First, ..., which helps you` → `Second, ..., which gives you a great chance to broaden your horizons`
+- **脊椎骨口诀**：`strongly recommend` → `First, you can / I suggest ..., which helps you` → `Second, you can ..., which gives you a great chance to broaden your horizons`
+- **防缺谓语铁律**：`, which` 前面必须是**完整句子**（写建议统一用 **`you can + 原形`** / **`I suggest + doing`** / **`please + 原形`**；写推荐理由用 **`it + 动词`**），绝不用单独动名词直接接 `, which`！
 - *(二选一推荐必加表态句：`To be honest, it is hard to choose between [A] and [B], but I would strongly recommend [A].`)*
-> `First, [建议/理由 1], which helps you [具体好处 1，如 enter smoothly / build practical skills / notice natural expressions]. Second, [建议/理由 2], which gives you a great chance to broaden your horizons and [具体好处 2，如 meet people with similar hobbies / learn the stories behind each hall].`
+> `First, [you can + 动作 / I suggest + doing / it + 亮点], which helps you [具体好处 1，如 enter smoothly / notice natural expressions / learn about Chinese history easily]. Second, [you can + 动作 / many famous ... will be there], which gives you a great chance to broaden your horizons and [具体好处 2，如 meet people with similar hobbies / learn about the history of each hall].`
 
 ### 积木 4：介绍地点 / 事物 / 个人生活习惯（2014 / 2020 / 2025 + 任意新介绍题）
 - **脊椎骨口诀**：`is well known for ...` → `During the tour / In my daily life, ...` → `In addition, ...`

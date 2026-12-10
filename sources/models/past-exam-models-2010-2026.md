@@ -163,7 +163,7 @@
 >
 > The Forbidden City is well known for its grand wooden halls and nearly five hundred years of royal history. During the tour, you will see traditional roofs and valuable treasures. In addition, it offers a vivid window into ancient Chinese culture.
 >
-> First, please bring your passport and wear comfortable shoes, which helps you enter smoothly and walk easily. Second, renting an English audio guide gives you a great chance to broaden your horizons and learn the history behind each hall.
+> First, please bring your passport and wear comfortable shoes, which helps you enter smoothly and walk easily. Second, you can rent an English audio guide, which gives you a great chance to broaden your horizons and learn about the history of each hall.
 >
 > I hope my suggestions help you enjoy a wonderful trip. Feel free to write back if you have any questions.
 >
@@ -265,7 +265,7 @@
 >
 > Thank you so much for your warm congratulations on my award in the translation competition! Based on my experience, I am writing to share two practical suggestions on improving translation skills.
 >
-> First, read widely in both Chinese and English, which helps you notice natural expressions rather than translating word for word. Second, try translating a short paragraph every day and comparing it with a good reference, which gives you a great chance to broaden your horizons and fix recurring grammar habits.
+> First, you can read widely in both Chinese and English, which helps you notice natural expressions rather than translating word for word. Second, you can translate a short paragraph every day and compare it with a good reference, which gives you a great chance to broaden your horizons and fix frequent grammar mistakes.
 >
 > I hope my advice helps you make steady progress. Feel free to write back if you have any questions.
 >

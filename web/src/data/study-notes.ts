@@ -175,6 +175,34 @@ export const STUDY_NOTES: StudyNoteItem[] = [
     ],
   },
   {
+    id: 'note-block3-no-fragment',
+    category: '核心动词与句式',
+    title: '小作文积木 3 防缺谓语铁律 + “编大白话细节”策略',
+    dayTag: 'Day 11',
+    summary: '彻底杜绝动名词直接接 , which 导致残句，同时用最熟的大白话细节化解小作文话题千变万化的焦虑。',
+    points: [
+      {
+        label: ', which 前必须是完整句子',
+        content:
+          '绝不能写 `reading ..., which helps` 或 `renting ..., which gives`（缺主句谓语！）。给个人建议统一锁死 **`First, you can [原形], which helps you ...`** + **`Second, you can [原形], which gives you a great chance to ...`**；给机构提建议用 **`First, I suggest [doing], which helps ...`**；写推荐理由用 **`First, it [动词], which helps you ...`**。',
+      },
+      {
+        label: '高频搭配 4 个硬锚点',
+        content:
+          '① `suggest / recommend` 后接动词必用 `-ing`；② “了解”全考研唯一锁死 **`learn about`**（`acknowledge` 是承认/致谢）；③ 用某种语言用 **`in simple language`**（不用 `by`）；④ 执行计划铁搭 **`carry out our plan`**（`conduct` 只搭调研 `survey`），`dividing`（划分）莫拼成 `diving`（潜水）。',
+      },
+      {
+        label: '破解“内容千变万化”：只编自己 100% 会拼的细节',
+        content:
+          '小作文第 2 段的亮点/建议内容是你自己编的，阅卷看的是**要点齐、格式语气对、零语法硬伤**，绝不因为生词加分。不会写 `audio guide / calligraphy / power outlets` 完全没关系，考场直接换成 100% 会拼的大白话（`search online in advance / wear comfortable shoes / paper-cutting / more quiet seats`）就能稳拿 8–8.5 分！',
+      },
+    ],
+    examples: [
+      'First, you can read widely in both Chinese and English, which helps you notice natural expressions rather than translating word for word.',
+      'First, I suggest extending opening hours on weekends, which helps students study more efficiently.',
+    ],
+  },
+  {
     id: 'note-noun-vs-al',
     category: '词性与名词压缩',
     title: '3 秒秒分「实体名词直接叠」vs「8 大抽象领域用 -al」',
@@ -349,6 +377,34 @@ export const STUDY_NOTES: StudyNoteItem[] = [
     ],
   },
   {
+    id: 'note-plugin-b-boundaries',
+    category: '词义边界与积累',
+    title: '插件 B 高频词性与搭配边界（Day 11 晚间沉淀）',
+    dayTag: 'Day 11',
+    summary: '打通 increasingly、affordable、confidence、growing、assistants、green travel 与名词作定语单数铁律。',
+    points: [
+      {
+        label: '“愈发”锁死 increasingly & “看重”用熟词 value',
+        content:
+          '普通动词前绝不能直接加 `more`（不能写 `more treat`），必须用 **`increasingly`**（`increase` 去 `e` 加 `-ingly`）；动词“看重”直接用 **`value ... more`**。',
+      },
+      {
+        label: '易混词性 5 组秒分',
+        content:
+          '① `affordable`（形容词“价格亲民的”）vs `cost-effectiveness`（名词）；② `confidence`（名词“自信”）vs `convince`（动词“说服”）；③ `assistants`（`-ant` 可数“助手”）vs `assistance`（`-ance` 不可数“援助”）；④ `pure`（形容词修饰名词）vs `merely`（副词）；⑤ `valuable growth opportunities`（形容词 `valuable`，不用名词 `treasure` 或 `growing chances`）。',
+      },
+      {
+        label: '名词作定语单数 & 动词/出行边界',
+        content:
+          '名词放前面修饰另一名词一律用单数（`strong policy support`、`grammar mistakes`）；“日益增强的意识”锁死 **`growing health awareness`**（`enhance` 是及物动词）；参加具体活动用 **`take part in`**（`join` 只加组织/团队）；个人“绿色出行”锁死 **`green travel`**（`traffic` 指马路车流）；“……的一部分”必加 `of`（`an indispensable part of daily life`）。',
+      },
+    ],
+    examples: [
+      'Beyond that, faster mobile networks and affordable smartphones prompt ordinary residents to read and access news online more frequently.',
+      'Consequently, urban residents increasingly treat green travel as a responsible lifestyle rather than an inconvenient choice.',
+    ],
+  },
+  {
     id: 'note-spelling-anchors',
     category: '考场操作与自检',
     title: '高危拼写防手滑记忆锚（闭卷不再丢冤枉分）',
@@ -370,6 +426,10 @@ export const STUDY_NOTES: StudyNoteItem[] = [
       {
         label: 'donate / assist / handicrafts',
         content: '`donate`（`do-nate`，`a` 非 `o`）；`assist`（双 `s`）；`handicrafts` 合写无空格；活动亮点遇到不会拼的生词（如 `calligraphy`），考场直接换 100% 会拼的熟词（如 `paper-cutting`、`traditional painting`）。',
+      },
+      {
+        label: 'inconvenient / exercise / broaden / library / dividing',
+        content: '`in-` + `convenient` = `inconvenient`（否定前缀 `in-`，非 `un-`）；`exercise`（`ex-er-cise`）；`broaden`（`broad + en`）；`library`（`li-bra-ry`）；`dividing`（划分）莫拼成 `diving`（潜水）。',
       },
     ],
   },
