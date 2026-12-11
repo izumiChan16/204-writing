@@ -170,7 +170,7 @@ function AdaptationHighlights({ paragraph, adaptations, selected }: {
 
 const HIGHLIGHT_MODES = [
   { id: 'phrases', label: '抽屉词条高亮' },
-  { id: 'spine', label: '6 句骨架高亮' },
+  { id: 'spine', label: '纯骨架高亮' },
   { id: 'plain', label: '纯文本' },
 ] as const
 
@@ -209,9 +209,9 @@ function MatchModel({ question, selected }: Pick<MatchFeedbackProps, 'question' 
         {mode === 'spine' && (
           <div className="flex flex-wrap items-center gap-1.5 text-[11px] text-[var(--ink2)]">
             <span className="colorify-verb">蓝=骨架动词</span>
-            <span className="colorify-chunk">绿=通用词块</span>
             <span className="colorify-connector">红=逻辑衔接</span>
-            <span className="colorify-data">橙=数据/格式</span>
+            <span className="colorify-chunk">绿=固定收尾/状语</span>
+            <span className="text-[var(--ink3)]">（未标色处 = 题干词 + 你选的抽屉词条）</span>
           </div>
         )}
       </div>

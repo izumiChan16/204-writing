@@ -536,7 +536,7 @@ function ModelEssayCard({
         {highlightMold && (
           <div className="flex flex-wrap items-center gap-1.5 text-[11px] text-[var(--ink2)]">
             <span className="colorify-verb">蓝=骨架动词</span>
-            <span className="colorify-chunk">绿=通用词块</span>
+            <span className="colorify-chunk">{part === 'partB' ? '绿=固定收尾/状语' : '绿=固定词块'}</span>
             <span className="colorify-connector">红=逻辑衔接</span>
             <span className="colorify-data">橙=数据/格式</span>
             {selfTestMold && (

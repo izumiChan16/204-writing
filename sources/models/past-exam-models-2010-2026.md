@@ -21,9 +21,9 @@
 ### Part B（48 · 轻量级简明学术风 · 多选柱状图 · 底座插件 A + 尾段①）
 > The bar chart illustrates the results of a survey on the main views of children's outdoor activities among the public. Satisfying curiosity ranks first, cited by 54.6% of respondents, followed closely by improving observation skills at 54.5%. By contrast, strengthening physical health and enhancing parent-child interaction receive noticeably lower shares, at 37.2% and 33.2% respectively.
 >
-> This notable pattern primarily stems from two key factors. First and foremost, outdoor activities stand out for their interactive and open nature. This enables children to explore real-world details and build observation skills effortlessly outside the classroom. Beyond that, other benefits such as enhancing parent-child interaction rely heavily on parents' free time and active involvement. Yet such quality family time remains relatively scarce in busy urban lives. Taken together, these factors largely shape public views on children's outdoor activities.
+> This notable pattern primarily stems from two key factors. First and foremost, outdoor activities stand out for their close contact with nature and value in sparking curiosity. This enables children to access knowledge and build observation skills effortlessly outdoors. Beyond that, other benefits such as strengthening parent-child bonds rely heavily on suitable venues and enough free time. Yet such venues and free time remain relatively scarce in busy urban lives. Taken together, these factors largely shape public views on children's outdoor activities.
 >
-> Overall, this positive pattern is encouraging and reflects the educational value of outdoor activities. With continued support from families and schools, outdoor activities are likely to bring lasting benefits in the years ahead.
+> Overall, this positive pattern is encouraging and reflects the educational significance of outdoor activities. With continued support from families and schools, outdoor activities are likely to bring lasting benefits in the years ahead.
 
 - **复用标签**：`多选柱图（ranks first / cited by）`｜`6 句底座 + 插件 A（[形容词] nature）`｜`尾段①正向展望`
 
@@ -46,9 +46,9 @@
 ### Part B（48 · 轻量级简明学术风 · 多选柱状图 · 底座插件 A + 尾段②）
 > The bar chart illustrates the results of a survey on the main daily leisure activities among older adults in a community. Watching TV ranks first, chosen by 90.8% of respondents, followed by walking at 68.3%. By contrast, gardening, reading, and playing chess receive noticeably lower shares, at 34.7%, 31.8%, and 18.4% respectively.
 >
-> This notable preference primarily stems from two key factors. First and foremost, watching TV and walking stand out for their high accessibility and low entry barrier. This enables older adults to relax and stay energetic effortlessly in their daily routines. Beyond that, more active choices such as gardening, reading, and playing chess rely heavily on suitable venues and company. Yet such community facilities and organized programs remain relatively scarce in many neighborhoods. Taken together, these factors largely shape older adults' choices of leisure activities.
+> This notable preference primarily stems from two key factors. First and foremost, watching TV and walking stand out for their low entry barrier and relaxing nature. This enables older adults to relieve daily stress and improve their physical health effortlessly in their daily routines. Beyond that, more active choices such as gardening, reading, and playing chess rely heavily on suitable venues and organized activities. Yet such public facilities remain relatively scarce in many neighborhoods. Taken together, these factors largely shape older adults' choices of leisure activities.
 >
-> Overall, this pattern is understandable in modern life, yet it is essential to strike a balance between passive rest and active social engagement. To support older adults' physical and mental well-being, communities and local governments could provide more accessible options that cater to different needs.
+> Overall, this pattern is understandable in modern life, yet it is essential to strike a balance between passive rest and active social activities. To support older adults' physical and mental well-being, communities and local governments could provide more accessible public facilities and organized activities that cater to different needs.
 
 - **复用标签**：`多选柱图（个人标杆）`｜`6 句底座 + 插件 A（视角 1 + 视角 5）`｜`尾段②机构改善`
 
@@ -71,9 +71,9 @@
 ### Part B（48 · 轻量级简明学术风 · 乱序多选横柱图 · 底座插件 A + 尾段①）
 > The bar chart illustrates the results of a survey on the main gains from practical labor courses among university students. Learning relevant knowledge ranks first, cited by 91.3% of respondents, followed closely by improving hands-on skills at 84.8%. By contrast, feeling relaxed and enhancing teamwork skills receive noticeably lower shares, at 54.4% and 32.6% respectively.
 >
-> This notable pattern primarily stems from two key factors. First and foremost, practical labor courses stand out for their hands-on nature and high student participation. This enables students to apply classroom knowledge and build hands-on skills effortlessly in an immersive learning environment. Beyond that, other gains such as enhancing teamwork skills rely heavily on students' willingness to collaborate with others. Yet such proactive awareness remains relatively scarce among many students. Taken together, these factors largely shape students' main gains from practical labor courses.
+> This notable pattern primarily stems from two key factors. First and foremost, practical labor courses stand out for their high practical value and practical skill training. This enables students to apply classroom knowledge and improve their practical skills more effectively in real-life situations. Beyond that, other gains such as enhancing teamwork skills rely heavily on effective communication and professional guidance. Yet such support remains relatively scarce in many classrooms. Taken together, these factors largely shape students' main gains from practical labor courses.
 >
-> Overall, this positive pattern is encouraging and reflects the practical value of labor courses. With continued support from universities and education departments, practical labor courses are likely to bring lasting benefits in the years ahead.
+> Overall, this positive pattern is encouraging and reflects the high practical value and educational significance of labor courses. With continued support from universities and education departments, practical labor courses are likely to bring lasting benefits in the years ahead.
 
 - **复用标签**：`乱序多选柱图（个人 184 词标杆）`｜`6 句底座 + 插件 A（hands-on nature）`｜`尾段①正向展望`
 
@@ -96,9 +96,9 @@
 ### Part B（48 · 轻量级简明学术风 · 单折线动态图 · 底座插件 B + 尾段①）
 > The line chart tracks changes in the health literacy level of Chinese residents aged 15 to 69 between 2012 and 2021. The level rose gradually from 8.80% in 2012 to 11.58% in 2016, while it climbed much faster in the following five years, nearly tripling overall to reach 25.40% by 2021.
 >
-> This notable trend primarily stems from two key factors. First and foremost, public health campaigns and digital media stand out for their high accessibility and wide reach. This enables ordinary residents to acquire reliable health knowledge effortlessly in their daily routines. Beyond that, rising living standards and growing health awareness prompt citizens to take an active role in disease prevention. Consequently, Chinese residents increasingly treat health management as an essential daily habit rather than a last resort. Taken together, these factors largely shape the steady rise in residents' health literacy.
+> This notable trend primarily stems from two key factors. First and foremost, public health campaigns and digital media stand out for their high accessibility and high efficiency. This enables ordinary residents to access scientific health knowledge and prevent common diseases more effectively in daily life. Beyond that, growing health awareness and strong policy support prompt citizens to pay more attention to daily health. Consequently, Chinese residents increasingly treat health management as an indispensable part of daily life rather than a burden. Taken together, these factors largely shape the steady rise in residents' health literacy.
 >
-> Overall, this upward trend is encouraging and reflects positive social progress and stronger public health services. With continued support from local governments and medical institutions, public health education is likely to bring lasting benefits in the years ahead.
+> Overall, this upward trend is encouraging and reflects growing health awareness and strong policy support. With continued support from local governments and medical institutions, public health education is likely to bring lasting benefits in the years ahead.
 
 - **复用标签**：`十年折线图（个人首段标杆）`｜`6 句底座 + 插件 B（视角 3 + 视角 5）`｜`尾段①正向展望`
 
@@ -121,9 +121,9 @@
 ### Part B（48 · 轻量级简明学术风 · 动态对比双柱图 · 底座插件 B + 尾段①）
 > The bar chart tracks changes in China's express delivery volume between 2018 and 2020. The total volume rose steadily from 51 billion in 2018 to 64 billion in 2019, and reached 83 billion in 2020. Meanwhile, the volume in rural areas experienced an even sharper rise, edging up from 12 billion to 15 billion in 2019 and then doubling to 30 billion in 2020.
 >
-> This notable trend primarily stems from two key factors. First and foremost, online shopping stands out for its high accessibility and digital convenience. This enables most consumers to buy daily necessities effortlessly anytime and anywhere. Beyond that, rising disposable income and upgraded rural express services prompt rural residents to shop online more frequently. Consequently, both urban and rural residents increasingly treat express delivery as an indispensable daily service rather than a rare choice. Taken together, these factors largely shape Chinese residents' lifestyle.
+> This notable trend primarily stems from two key factors. First and foremost, online shopping stands out for its high accessibility and diverse product choices. This enables both urban and rural consumers to meet their daily needs effortlessly anytime and anywhere. Beyond that, rising disposable income and faster mobile networks prompt rural residents to shop online more frequently. Consequently, both urban and rural residents increasingly treat express delivery as an indispensable part of daily life rather than an expensive luxury. Taken together, these factors largely shape Chinese residents' lifestyle.
 >
-> Overall, this upward trend is encouraging and reflects digital convenience and stronger domestic consumption. With continued support from local governments and express enterprises, China's express industry is likely to bring lasting benefits in the years ahead.
+> Overall, this upward trend is encouraging and reflects high accessibility and rising disposable income. With continued support from local governments and express enterprises, China's express industry is likely to bring lasting benefits in the years ahead.
 
 - **复用标签**：`动态双柱图（个人全篇标杆）`｜`6 句底座 + 插件 B（视角 1 + 视角 2）`｜`尾段①正向展望`
 
@@ -146,9 +146,9 @@
 ### Part B（48 · 轻量级简明学术风 · 多选柱状图 · 底座插件 A + 尾段②）
 > The bar chart illustrates the results of a survey on the main ways of doing physical exercise among residents in a city. Exercising alone ranks first, chosen by 54.3% of respondents, followed closely by working out with friends at 47.7%. By contrast, exercising with family members and joining group activities receive noticeably lower shares, at 23.9% and 15.8% respectively.
 >
-> This notable preference primarily stems from two key factors. First and foremost, exercising alone and working out with friends stand out for their high accessibility and flexible nature. This enables busy residents to relieve daily stress and stay energetic effortlessly in their daily routines. Beyond that, other options such as family workouts and group activities rely heavily on shared schedules and organized community programs. Yet such accessible fitness facilities and group programs remain relatively scarce in many neighborhoods. Taken together, these factors largely shape urban residents' exercise habits.
+> This notable preference primarily stems from two key factors. First and foremost, exercising alone and working out with friends stand out for their low entry barrier and flexible schedules. This enables busy residents to improve their physical health and relieve daily stress effortlessly in their daily routines. Beyond that, other options such as family workouts and group activities rely heavily on suitable venues and enough free time. Yet such public facilities remain relatively scarce in many communities. Taken together, these factors largely shape urban residents' exercise habits.
 >
-> Overall, this pattern is understandable in modern life, yet it is essential to strike a balance between individual workouts and group exercise. To support residents' physical and mental well-being, communities and local governments could provide more accessible options that cater to different needs.
+> Overall, this pattern is understandable in modern life, yet it is essential to strike a balance between individual workouts and group exercise. To support residents' physical and mental well-being, communities and local governments could provide more accessible sports facilities and organized activities that cater to different needs.
 
 - **复用标签**：`多选柱图（chosen by）`｜`6 句底座 + 插件 A（flexible nature）`｜`尾段②机构改善`
 
@@ -173,9 +173,9 @@
 ### Part B（48 · 轻量级简明学术风 · 单选饼图 · 底座插件 B + 尾段①）
 > The pie chart breaks down the purposes of smartphone reading among university students. Acquiring knowledge constitutes the majority at 59.5%, while passing the time ranks second at 21.3%. Meanwhile, accessing information represents 17.0%, whereas other purposes make up merely 2.2% of the total.
 >
-> This notable preference primarily stems from two key factors. First and foremost, smartphone reading stands out for its high accessibility and low entry barrier. This enables students to access knowledge and information effortlessly in their daily study routines. Beyond that, demanding coursework and a competitive job market prompt students to focus on practical learning. Consequently, they increasingly treat smartphones as efficient learning tools rather than pure entertainment devices. Taken together, these factors largely shape students' purposes of smartphone reading.
+> This notable preference primarily stems from two key factors. First and foremost, smartphone reading stands out for its high accessibility and low entry barrier. This enables university students to access knowledge and search for reliable information effortlessly in their spare time. Beyond that, a competitive job market and faster mobile networks prompt students to focus on practical learning. Consequently, they increasingly treat smartphones as efficient learning assistants rather than pure entertainment tools. Taken together, these factors largely shape students' purposes of smartphone reading.
 >
-> Overall, this positive pattern is encouraging and reflects the educational value of digital reading. With continued support from universities and digital platforms, smartphone reading is likely to bring lasting benefits in the years ahead.
+> Overall, this positive pattern is encouraging and reflects the educational significance of digital reading. With continued support from universities and digital platforms, smartphone reading is likely to bring lasting benefits in the years ahead.
 
 - **复用标签**：`单选饼图（个人首中段标杆）`｜`6 句底座 + 插件 B（视角 1 + 视角 4）`｜`尾段①正向展望`
 
@@ -200,7 +200,7 @@
 ### Part B（48 · 轻量级简明学术风 · 动态对比双柱图 · 底座插件 B + 尾段③）
 > The bar chart tracks changes in the post-graduation choices of undergraduate students at a university between 2013 and 2018. Seeking employment remained the main path, though its share declined from 68.1% in 2013 to 60.7% in 2018. Meanwhile, the share pursuing further education rose steadily from 26.3% to 34.0%, while the proportion starting their own businesses experienced an even sharper rise, doubling from 1.3% to 2.6%.
 >
-> This notable trend primarily stems from two key factors. First and foremost, pursuing further education stands out for its clear academic and career advantages. This enables graduates to build stronger qualifications more effectively in a competitive job market. Beyond that, supportive university policies and a better innovation environment prompt ambitious graduates to start their own businesses. Consequently, they increasingly treat further study and entrepreneurship as practical career paths rather than risky choices. Taken together, these factors largely shape university graduates' post-graduation choices.
+> This notable trend primarily stems from two key factors. First and foremost, pursuing further education stands out for its high practical value and career advantages. This enables young graduates to improve their professional skills and boost their competitiveness more effectively in the job market. Beyond that, strong financial support and professional guidance prompt ambitious graduates to start their own businesses. Consequently, they increasingly treat further study and entrepreneurship as valuable growth opportunities rather than extra burdens. Taken together, these factors largely shape university graduates' post-graduation choices.
 >
 > Overall, this trend is understandable in modern life, yet it is essential for graduates to strike a balance between academic knowledge and practical skills. With continued support from universities and society, graduates are likely to gain lasting benefits and achieve better development in the years ahead.
 
@@ -225,9 +225,9 @@
 ### Part B（48 · 轻量级简明学术风 · 单选饼图（过去年份 2017） · 底座插件 B + 尾段②）
 > The pie chart breaks down the main factors consumers considered when choosing a restaurant in a city in 2017. Unique features accounted for the largest share at 36.3%, while service ranked second at 26.8%. Meanwhile, environment represented 23.8%, whereas price and other factors made up 8.4% and 4.7% of the total respectively.
 >
-> This notable preference primarily stems from two key factors. First and foremost, unique features, quality service, and a comfortable environment stand out for the enjoyable dining experience they create. This enables most consumers to relax and spend time with family effortlessly in their busy daily lives. Beyond that, rising disposable income prompts consumers to prioritize quality and personal experience. Consequently, they increasingly treat dining out as a pleasant social experience rather than a basic need. Taken together, these factors largely shape consumers' restaurant choices.
+> This notable preference primarily stems from two key factors. First and foremost, unique restaurants stand out for their relaxing nature and professional service. This enables consumers to enjoy quality food and strengthen family bonds effortlessly in their busy daily lives. Beyond that, rising disposable income prompts consumers to value quality and personal experience more. Consequently, they increasingly treat dining out as a way to enjoy life rather than an expensive luxury. Taken together, these factors largely shape consumers' restaurant choices.
 >
-> Overall, this pattern is understandable in modern life, yet it is essential to strike a balance between unique dining experiences and reasonable prices. To support consumers' growing expectations, restaurants and local regulators could provide better services that cater to different needs.
+> Overall, this pattern is understandable in modern life, yet it is essential to strike a balance between enjoying quality food and spending wisely. To support consumers' growing expectations, restaurants and local regulators could provide professional service and strict supervision that cater to different needs.
 
 - **复用标签**：`单选饼图（2017 过去时）`｜`6 句底座 + 插件 B（个人中段标杆）`｜`尾段②机构改善`
 
@@ -250,9 +250,9 @@
 ### Part B（48 · 轻量级简明学术风 · 双折线动态图（2013–2015） · 底座插件 B + 尾段①）
 > The line chart tracks changes in the number of museums and museum visits in China between 2013 and 2015. The number of museums rose steadily from 4,165 in 2013 to 4,510 in 2014, and reached 4,692 in 2015. Meanwhile, annual visits experienced an even sharper rise, jumping from 637.8 million in 2013 to 781.1 million in 2015.
 >
-> This notable trend primarily stems from two key factors. First and foremost, modern museums stand out for their free admission and interactive nature. This enables citizens of all ages to acquire cultural knowledge and enjoy history effortlessly in their spare time. Beyond that, rising disposable income and expanded public services prompt more families to seek cultural enrichment. Consequently, Chinese residents increasingly treat museum visits as a popular weekend activity rather than a rare outing. Taken together, these factors largely shape the steady growth in museum visits.
+> This notable trend primarily stems from two key factors. First and foremost, visiting museums stands out for its rich cultural value and educational significance. This enables citizens of all ages to access knowledge and strengthen family bonds effortlessly in their spare time. Beyond that, rising disposable income and stronger cultural confidence prompt more families to take part in cultural activities. Consequently, Chinese residents increasingly treat museum visits as a way to enjoy life rather than an expensive luxury. Taken together, these factors largely shape the steady growth in museum visits.
 >
-> Overall, this upward trend is encouraging and reflects the cultural value of public museums. With continued support from local governments and cultural institutions, museums are likely to bring lasting benefits in the years ahead.
+> Overall, this upward trend is encouraging and reflects the rich cultural value and educational significance of public museums. With continued support from local governments and cultural institutions, museums are likely to bring lasting benefits in the years ahead.
 
 - **复用标签**：`双折线动态图（million visits + 过去时）`｜`6 句底座 + 插件 B（视角 2 + 视角 5）`｜`尾段①正向展望`
 
@@ -275,9 +275,9 @@
 ### Part B（48 · 轻量级简明学术风 · 单选饼图 · 底座插件 A + 尾段③）
 > The pie chart breaks down the travel purposes of students at a university. Enjoying scenery accounts for the largest share at 37%, while relieving pressure ranks second at 33%. Meanwhile, making friends and developing independence represent 9% and 6% respectively, whereas other purposes make up 15% of the total.
 >
-> This notable preference primarily stems from two key factors. First and foremost, enjoying scenery and relieving pressure stand out for their relaxing nature and low entry barrier. This enables busy students to ease academic stress and stay energetic effortlessly during short holidays. Beyond that, other purposes such as making friends and developing independence rely heavily on careful route planning and active social engagement. Yet such experience and opportunities remain relatively scarce during brief student trips. Taken together, these factors largely shape university students' travel purposes.
+> This notable preference primarily stems from two key factors. First and foremost, enjoying scenery and relieving pressure stand out for their low entry barrier and relaxing nature. This enables university students to enjoy beautiful scenery and relieve daily stress effortlessly after busy study. Beyond that, other purposes such as making friends and developing independence rely heavily on enough free time and effective communication. Yet such opportunities remain relatively scarce during short student trips. Taken together, these factors largely shape university students' travel purposes.
 >
-> Overall, this pattern is understandable in modern life, yet it is essential for students to strike a balance between relaxation and personal growth. With proper planning, students are likely to gain lasting benefits and enjoy a more meaningful life in the years ahead.
+> Overall, this pattern is understandable in modern life, yet it is essential for students to strike a balance between enjoying holidays and personal growth. With proper planning, students are likely to gain lasting benefits and enjoy a more meaningful life in the years ahead.
 
 - **复用标签**：`单选饼图（accounts for the largest share）`｜`6 句底座 + 插件 A（relaxing nature）`｜`尾段③个人平衡`
 
@@ -300,9 +300,9 @@
 ### Part B（48 · 轻量级简明学术风 · 单选饼图 · 底座插件 B + 尾段③）
 > The pie chart breaks down residents' holiday spending during the Spring Festival in a Chinese city. New Year gifts account for the largest share at 40% of the total. Meanwhile, dining gatherings, transportation, and other expenses represent equal shares, making up 20% each.
 >
-> This notable preference primarily stems from two key factors. First and foremost, exchanging New Year gifts stands out for its cultural and emotional value. This enables urban residents to express care and strengthen family bonds effortlessly during the holiday season. Beyond that, rising disposable income and stronger purchasing power prompt families to spend more freely on gifts, meals, and travel. Consequently, people increasingly treat holiday spending as a warm way to celebrate reunions rather than a heavy financial burden. Taken together, these factors largely shape residents' Spring Festival spending habits.
+> This notable preference primarily stems from two key factors. First and foremost, exchanging New Year gifts stands out for its rich cultural value. This enables urban residents to enjoy quality food and strengthen family bonds effortlessly during holidays. Beyond that, rising disposable income and stronger cultural confidence prompt families to spend more freely on gifts, meals, and travel. Consequently, people increasingly treat holiday spending as a way to enjoy life rather than an expensive luxury. Taken together, these factors largely shape residents' Spring Festival spending habits.
 >
-> Overall, this pattern is understandable in modern life, yet it is essential for residents to strike a balance between festive traditions and rational spending. With proper planning, families are likely to gain lasting benefits and enjoy a more meaningful holiday in the years ahead.
+> Overall, this pattern is understandable in modern life, yet it is essential for residents to strike a balance between enjoying holidays and spending wisely. With proper planning, families are likely to gain lasting benefits and enjoy a more meaningful life in the years ahead.
 
 - **复用标签**：`Notice 个人标杆`｜`单选饼图`｜`6 句底座 + 插件 B（视角 2）`｜`尾段③个人平衡`
 
@@ -324,14 +324,14 @@
 > Yours,  
 > Li Ming
 
-### Part B（48 · 轻量级简明学术风 · 动态对比双柱图（1990–2010，单位 million） · 底座插件 B + 尾段②）
+### Part B（48 · 轻量级简明学术风 · 动态对比双柱图（1990–2010，单位 million） · 底座插件 A + 尾段②）
 > The bar chart tracks changes in China's urban and rural populations between 1990 and 2010. The urban population rose steadily from 300 million in 1990 to 458 million in 2000, and climbed sharply to 666 million in 2010. By contrast, the rural population declined gradually from 834 million in 1990 to 674 million in 2010, leaving the two groups almost equal in size.
 >
-> This notable trend primarily stems from two key factors. First and foremost, urban areas stand out for their abundant job opportunities and higher incomes. This enables millions of rural residents to improve their living standards more effectively. Beyond that, expanded public services in healthcare and education prompt younger families to settle in cities. Consequently, people increasingly treat urban living as a practical path to better development rather than a distant dream. Taken together, these factors largely shape China's urban and rural population shift.
+> This notable trend primarily stems from two key factors. First and foremost, urban areas stand out for their clear development opportunities and convenient access. This enables new urban residents to access quality educational and medical resources more effectively in cities. Beyond that, quality educational and medical services in rural areas rely heavily on sufficient financial investment and qualified professionals. Yet such resources remain relatively scarce in many rural areas. Taken together, these factors largely shape China's urban and rural population shift.
 >
-> Overall, this trend is understandable in modern life, yet it is essential to strike a balance between urban expansion and rural development. To support residents' long-term development, local governments could provide better services and infrastructure that cater to different needs.
+> Overall, this trend is understandable in modern life, yet it is essential to strike a balance between urban and rural development. To support both urban and rural residents' shared well-being, local governments could provide more quality public services in rural areas that cater to different needs.
 
-- **复用标签**：`动态双柱图（million + declined）`｜`6 句底座 + 插件 B（more effectively）`｜`尾段②机构改善`
+- **复用标签**：`动态双柱图（million + declined）`｜`6 句底座 + 插件 A（视角 5 原词全套）`｜`尾段②机构改善`
 
 ---
 
@@ -352,9 +352,9 @@
 ### Part B（48 · 轻量级简明学术风 · 独立柱状图 · 底座插件 B + 尾段③）
 > The bar chart illustrates the proportion of students taking part-time jobs across four college years at a university. Seniors rank first at 88.24%, followed by juniors at 71.93%. By contrast, sophomores and freshmen show slightly lower rates, at 71.13% and 67.77% respectively.
 >
-> This notable pattern primarily stems from two key factors. First and foremost, taking part-time jobs stands out for its practical and hands-on nature. This enables students to build workplace skills and gain financial independence more effectively outside the classroom. Beyond that, a competitive job market prompts senior students to prepare for future careers earlier. Consequently, college students increasingly treat part-time work as an essential career preparation rather than a simple way to earn pocket money. Taken together, these factors largely shape college students' participation in part-time jobs.
+> This notable pattern primarily stems from two key factors. First and foremost, part-time jobs stand out for their high practical value and career advantages. This enables college students to improve their professional skills and boost their competitiveness more effectively in the job market. Beyond that, a competitive job market and rapid technological changes prompt senior students to prepare for future careers earlier. Consequently, college students increasingly treat part-time jobs as valuable growth opportunities rather than extra burdens. Taken together, these factors largely shape college students' participation in part-time jobs.
 >
-> Overall, this pattern is understandable in modern life, yet it is essential for students to strike a balance between academic studies and part-time work. With proper planning, students are likely to gain lasting benefits and achieve better development in the years ahead.
+> Overall, this pattern is understandable in modern life, yet it is essential for students to strike a balance between academic studies and part-time jobs. With proper planning, students are likely to gain lasting benefits and achieve better development in the years ahead.
 
 - **复用标签**：`独立柱图（降序排布·禁 account for）`｜`6 句底座 + 插件 B（practical nature）`｜`尾段③个人平衡`
 
@@ -377,9 +377,9 @@
 ### Part B（48 · 轻量级简明学术风 · 二维交叉表格 · 底座插件 A + 尾段②）
 > The table compares employee job satisfaction across three age groups in a company. Employees over 50 stand out with the highest satisfaction rate at 40.0% and the lowest dissatisfaction rate at only 10.0%. In sharp contrast, workers aged 41 to 50 report zero satisfaction and a striking 64.0% dissatisfaction rate, while half of those aged 40 and under remain uncertain at 50.0%.
 >
-> This notable pattern primarily stems from two key factors. First and foremost, employees over 50 stand out for their stable careers and realistic goals. This enables them to feel more satisfied with their daily work. Beyond that, workers aged 41 to 50 rely heavily on clear career growth and adequate workplace support to balance heavy family and job pressure. Yet such support and advancement opportunities remain relatively scarce in many companies. Taken together, these factors largely shape employee job satisfaction across age groups.
+> This notable pattern primarily stems from two key factors. First and foremost, senior roles held by employees over 50 stand out for their flexible schedules and relaxing nature. This enables older employees to relieve daily stress and feel satisfied with their daily work effortlessly. Beyond that, job satisfaction among workers aged 41 to 50 relies heavily on clear development opportunities and effective communication. Yet such support remains relatively scarce in many companies. Taken together, these factors largely shape employee job satisfaction across age groups.
 >
-> Overall, this pattern is understandable in modern life, yet it is essential to strike a balance between workplace demands and personal well-being. To support employees' physical and mental well-being, companies could provide better services and support programs that cater to different needs.
+> Overall, this pattern is understandable in modern life, yet it is essential to strike a balance between work stress and personal well-being. To support employees' long-term development, companies could provide more flexible work arrangements and fair promotion opportunities that cater to different needs.
 
 - **复用标签**：`二维交叉表格（个人首段标杆）`｜`6 句底座 + 插件 A（视角 5）`｜`尾段②机构改善`
 
@@ -402,9 +402,9 @@
 ### Part B（48 · 轻量级简明学术风 · 动态对比多柱图（2008–2009） · 底座插件 B + 尾段①）
 > The bar chart tracks changes in the domestic market shares of selected car brands in China between 2008 and 2009. Domestic brands rose steadily from around 26% in 2008 to roughly 32% in 2009, overtaking Japanese brands as the leading group. By contrast, Japanese brands declined from about 35% to roughly 26%, while American brands remained relatively stable at around 12% to 13%.
 >
-> This notable trend primarily stems from two key factors. First and foremost, domestic car brands stand out for their improving quality and cost-effectiveness. This enables ordinary families to access reliable cars effortlessly at affordable prices. Beyond that, rising disposable income and better local after-sales services prompt Chinese drivers to trust domestic automakers. Consequently, consumers increasingly treat domestic cars as a practical first choice rather than a low-end alternative. Taken together, these factors largely shape the changing car market in China.
+> This notable trend primarily stems from two key factors. First and foremost, domestic car brands stand out for their high cost-effectiveness and diverse product choices. This enables ordinary families to meet their daily needs and support domestic brands more effectively at reasonable prices. Beyond that, rising disposable income and stronger cultural confidence prompt Chinese drivers to value quality and domestic brands more. Consequently, consumers increasingly treat owning a domestic car as a way to enjoy life rather than an expensive luxury. Taken together, these factors largely shape the changing car market in China.
 >
-> Overall, this upward trend is encouraging and reflects the rising strength of domestic manufacturing. With continued support from local governments and automakers, China's car industry is likely to bring lasting benefits in the years ahead.
+> Overall, this upward trend is encouraging and reflects high cost-effectiveness and stronger cultural confidence. With continued support from local governments and automakers, China's car industry is likely to bring lasting benefits in the years ahead.
 
 - **复用标签**：`动态对比柱图（selected brands + declined）`｜`6 句底座 + 插件 B（视角 2）`｜`尾段①正向展望`
 
@@ -427,8 +427,8 @@
 ### Part B（48 · 轻量级简明学术风 · 动态对比多柱图（2000–2008，单位 billion） · 底座插件 B + 尾段①）
 > The bar chart tracks changes in mobile-phone subscriptions in developing and developed countries between 2000 and 2008. Subscriptions in developed countries rose steadily from about 0.6 billion in 2000 to 1.0 billion in 2008. Meanwhile, subscriptions in developing countries experienced an even sharper rise, jumping from about 0.4 billion in 2000 to 4.0 billion in 2008.
 >
-> This notable trend primarily stems from two key factors. First and foremost, mobile phones stand out for their high accessibility and affordable prices. This enables ordinary residents to communicate and access information effortlessly anytime and anywhere. Beyond that, rapid economic growth and expanded communication networks prompt residents in developing countries to adopt mobile services faster. Consequently, people increasingly treat mobile phones as an indispensable daily necessity rather than a rare luxury. Taken together, these factors largely shape the global spread of mobile phones.
+> This notable trend primarily stems from two key factors. First and foremost, mobile phones stand out for their high accessibility and diverse product choices. This enables ordinary residents to stay connected and access knowledge effortlessly anytime and anywhere. Beyond that, rising disposable income and faster mobile networks prompt residents in developing countries to adopt mobile services faster. Consequently, people increasingly treat using mobile phones as an indispensable part of daily life rather than an expensive luxury. Taken together, these factors largely shape the global spread of mobile phones.
 >
-> Overall, this upward trend is encouraging and reflects digital convenience and rapid economic growth. With continued support from governments and telecom enterprises, mobile technology is likely to bring lasting benefits in the years ahead.
+> Overall, this upward trend is encouraging and reflects high accessibility and rising disposable income. With continued support from governments and telecom enterprises, mobile technology is likely to bring lasting benefits in the years ahead.
 
 - **复用标签**：`动态对比柱图（billion + 零生词退档 jumping）`｜`6 句底座 + 插件 B（视角 1 + 视角 2）`｜`尾段①正向展望`
