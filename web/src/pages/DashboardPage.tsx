@@ -154,7 +154,7 @@ export function DashboardPage({ onNavigate }: DashboardPageProps) {
   const dueCount = ALL_FLASHCARDS.filter((c) => isCardDue(fsrsCards[c.id])).length
   const specialtyLearned = SPECIALTY_FLASHCARDS.filter((c) => isCardLearned(fsrsCards[c.id])).length
 
-  const resumable = /^#\/(?:study|recite|exams)(?:[/?]|$)/.test(lastRoute)
+  const resumable = /^#\/(?:study|match|recite|exams)(?:[/?]|$)/.test(lastRoute)
 
   const sprintPct = Math.round((PROGRESS_DATA.completedDays / PROGRESS_DATA.totalDays) * 100)
 

@@ -12,6 +12,7 @@ import { buildHashUrl, useHashRoute } from '@/lib/useHashRoute'
 import { useStudyStore } from '@/store/useStudyStore'
 
 const ExamsPage = lazy(() => import('@/pages/ExamsPage').then((module) => ({ default: module.ExamsPage })))
+const MatchPage = lazy(() => import('@/pages/MatchPage').then((module) => ({ default: module.MatchPage })))
 const DashboardPage = lazy(() => import('@/pages/DashboardPage').then((module) => ({ default: module.DashboardPage })))
 
 export default function App() {
@@ -84,6 +85,14 @@ export default function App() {
       >
         <Suspense fallback={<p role="status" className="text-sm text-[var(--ink2)]">载入中…</p>}>
           {route.tab === 'study' && <StudyPage routeQuery={route.query} onNavigate={navigate} />}
+          {route.tab === 'match' && (
+            <MatchPage
+              routeParam={route.param}
+              onNavigate={navigate}
+              onOpenQuickCard={handleOpenQuickCard}
+              shortcutsSuspended={searchOpen || Boolean(quickCardId)}
+            />
+          )}
           {route.tab === 'recite' && (
             <RecitePage
               routeQuery={route.query}

@@ -76,7 +76,7 @@ export const useCloudSyncStore = create<CloudSyncStore>()(
 export function hasAnyProgress(data: PersistedStudyData): boolean {
   return [
     data.fsrsCards, data.masteredErrorIds, data.starredIds, data.judgeResults,
-    data.viewedHandbookIds, data.draftNotes, data.dailyActivity,
+    data.viewedHandbookIds, data.draftNotes, data.dailyActivity, data.matchProgress,
   ].some((field) => Object.keys(field).length > 0)
 }
 
@@ -103,6 +103,12 @@ export function mergeStudyData(
       a.lastReviewAt > b.lastReviewAt || (a.lastReviewAt === b.lastReviewAt && a.reps >= b.reps) ? a : b),
     judgeResults: mergeRecords(local.judgeResults, remote.judgeResults, (a, b) =>
       a.lastAt > b.lastAt || (a.lastAt === b.lastAt && a.attempts >= b.attempts) ? a : b),
+    matchProgress: mergeRecords(local.matchProgress, remote.matchProgress, (a, b) => ({
+      ...(a.lastAt > b.lastAt || (a.lastAt === b.lastAt && a.attempts >= b.attempts) ? a : b),
+      completed: a.completed || b.completed,
+      attempts: Math.max(a.attempts, b.attempts),
+      bestCoreHits: Math.max(a.bestCoreHits, b.bestCoreHits),
+    })),
     dailyActivity: mergeRecords(local.dailyActivity, remote.dailyActivity, (a, b) => ({
       reviews: Math.max(a.reviews, b.reviews),
       drills: Math.max(a.drills, b.drills),

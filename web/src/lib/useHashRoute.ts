@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 
-export type TabKey = 'study' | 'recite' | 'exams' | 'dashboard'
+export type TabKey = 'study' | 'match' | 'recite' | 'exams' | 'dashboard'
 export type Navigate = (tab: TabKey, param?: string, query?: Record<string, string>) => void
 
 export interface ParsedRoute {
@@ -9,7 +9,7 @@ export interface ParsedRoute {
   query: Record<string, string>
 }
 
-const VALID_TABS = new Set<TabKey>(['study', 'recite', 'exams', 'dashboard'])
+const VALID_TABS = new Set<TabKey>(['study', 'match', 'recite', 'exams', 'dashboard'])
 
 export function parseHash(rawHash: string): ParsedRoute {
   const cleaned = rawHash.replace(/^#\/?/, '')

@@ -1,9 +1,10 @@
-import { useMemo, useRef, useState } from 'react'
-import { Search, BookOpen, FileText, Layers, ArrowRight } from 'lucide-react'
+import { useEffect, useMemo, useRef, useState } from 'react'
+import { Search, BookOpen, FileText, Layers, ArrowRight, Puzzle } from 'lucide-react'
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogCloseButton } from '@/components/ui/dialog'
 import { Input } from '@/components/ui/input'
 import { Badge } from '@/components/ui/badge'
 import { HANDBOOK_CARDS } from '@/data/handbook-cards'
+import type { MaterialMatchQuestion } from '@/data/material-match'
 import { EXAM_SELF_CHECK, STUDY_NOTES } from '@/data/study-notes'
 import { EXAMS_DATA } from '@/data/content'
 import { SPECIALTY_FLASHCARDS } from '@/data/flashcards'
@@ -21,7 +22,7 @@ interface QuickSearchDialogProps {
 
 interface SearchHit {
   id: string
-  scope: Exclude<SearchScope, 'all'>
+  scope: Exclude<SearchScope, 'all'> | 'match'
   badge: string
   title: string
   snippet: string
@@ -36,10 +37,21 @@ export function QuickSearchDialog({
 }: QuickSearchDialogProps) {
   const [query, setQuery] = useState('')
   const [scope, setScope] = useState<SearchScope>('all')
+  const [matchQuestions, setMatchQuestions] = useState<MaterialMatchQuestion[]>([])
   const input = useRef<HTMLInputElement>(null)
   const results = useRef<HTMLDivElement>(null)
   const opener = useRef<HTMLElement | null>(null)
   const selected = useRef(false)
+
+  useEffect(() => {
+    if (!open || matchQuestions.length > 0) return
+    let active = true
+    void import('@/data/material-match').then(
+      ({ MATERIAL_MATCH_QUESTIONS }) => { if (active) setMatchQuestions(MATERIAL_MATCH_QUESTIONS) },
+      () => { /* Other search results are still available if the match chunk fails to load. */ },
+    )
+    return () => { active = false }
+  }, [open, matchQuestions.length])
 
   const hits = useMemo<SearchHit[]>(() => {
     const q = query.trim().toLowerCase()
@@ -106,6 +118,24 @@ export function QuickSearchDialog({
       }
     }
 
+    if (scope === 'all' && q) {
+      for (const item of matchQuestions) {
+        if (`${item.code} ${item.title} ${item.promptBrief}`.toLowerCase().includes(q)) {
+          results.push({
+            id: `match-${item.id}`,
+            scope: 'match',
+            badge: '素材搭配',
+            title: `${item.code} · ${item.title}`,
+            snippet: item.promptBrief,
+            onSelect: () => {
+              onOpenChange(false)
+              onNavigate('match', item.id)
+            },
+          })
+        }
+      }
+    }
+
     if (scope === 'drills' || (scope === 'all' && q)) {
       for (const card of SPECIALTY_FLASHCARDS) {
         const answer = card.template.replace(/[{}]/g, '')
@@ -127,7 +157,7 @@ export function QuickSearchDialog({
     }
 
     return scope === 'all' && !q ? results.slice(0, 30) : results
-  }, [query, scope, onNavigate, onOpenChange, onOpenQuickCard])
+  }, [query, scope, matchQuestions, onNavigate, onOpenChange, onOpenQuickCard])
 
   const scopes: Array<{ key: SearchScope; label: string }> = [
     { key: 'all', label: '全部' },
@@ -163,7 +193,7 @@ export function QuickSearchDialog({
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               aria-label="搜索关键词"
-              placeholder="搜模具、语料、手记或真题年份"
+              placeholder="搜模具、搭配、语料、手记或真题"
               onKeyDown={(event) => {
                 if (event.nativeEvent.isComposing || event.keyCode === 229 || event.ctrlKey || event.metaKey || event.altKey) return
                 if (event.key === 'Enter' && hits[0]) {
@@ -235,6 +265,7 @@ export function QuickSearchDialog({
                       )}
                       {hit.scope === 'drills' && <Layers className="h-3 w-3" />}
                       {hit.scope === 'exams' && <FileText className="h-3 w-3" />}
+                      {hit.scope === 'match' && <Puzzle className="h-3 w-3" />}
                       {hit.badge}
                     </Badge>
                     <span className="min-w-0 truncate text-sm font-semibold text-[var(--ink)]">{hit.title}</span>

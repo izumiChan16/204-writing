@@ -3,6 +3,7 @@ import {
   BookOpen,
   Cloud,
   Layers,
+  Puzzle,
   FileBarChart2,
   LayoutDashboard,
   Search,
@@ -76,6 +77,7 @@ export function AppShell({
 
   const navItems: NavItem[] = [
     { key: 'study', label: '模具手册', shortLabel: '手册', icon: BookOpen },
+    { key: 'match', label: '素材搭配', shortLabel: '搭配', icon: Puzzle },
     { key: 'recite', label: '挖空背诵', shortLabel: '背诵', icon: Layers, badge: dueCount > 0 ? dueCount : undefined },
     { key: 'exams', label: '17年真题', shortLabel: '真题', icon: FileBarChart2 },
     { key: 'dashboard', label: '冲刺看板', shortLabel: '看板', icon: LayoutDashboard },
@@ -280,7 +282,7 @@ export function AppShell({
         aria-label="底部主导航"
         className="fixed inset-x-0 bottom-0 z-30 border-t border-[var(--line)] bg-[var(--surface)]/92 backdrop-blur-md lg:hidden pb-[env(safe-area-inset-bottom)]"
       >
-        <div className="grid grid-cols-4 h-[58px]">
+        <div className="grid grid-cols-5 h-[58px]">
           {navItems.map((item) => {
             const Icon = item.icon
             const isActive = item.key === activeTab

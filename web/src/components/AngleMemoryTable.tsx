@@ -1,7 +1,7 @@
 import { InlinePhrase } from '@/components/ColorifiedText'
 import type { AngleMemoryRow, AngleSlotKey } from '@/types/content'
 
-const SLOT_COLORS: Record<AngleSlotKey, string> = {
+export const SLOT_COLORS: Record<AngleSlotKey, string> = {
   '句2 特质': 'bg-[var(--method-soft)]/65 text-[var(--method-ink)]',
   '句3 赋能': 'bg-[var(--ok-soft)]/70 text-[var(--ink)]',
   '插件B 升级': 'bg-[var(--accent-soft)]/65 text-[var(--accent-ink)]',

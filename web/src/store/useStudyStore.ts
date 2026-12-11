@@ -17,6 +17,15 @@ export interface DailyActivityEntry {
   drills: number
 }
 
+export interface MatchProgressEntry {
+  completed: boolean
+  attempts: number
+  bestCoreHits: number
+  lastCoreHits: number
+  totalCore: number
+  lastAt: number
+}
+
 export interface PersistedStudyData {
   theme: ThemeMode
   fontScale: FontScale
@@ -28,6 +37,7 @@ export interface PersistedStudyData {
   starredIds: string[]
   masteredErrorIds: string[]
   judgeResults: Record<string, JudgeResultEntry>
+  matchProgress: Record<string, MatchProgressEntry>
   draftNotes: Record<string, string>
   dailyActivity: Record<string, DailyActivityEntry>
   lastRoute: string
@@ -53,6 +63,7 @@ interface StudyStore extends PersistedStudyData {
   restoreFlashcardState: (cardId: string, prevState: FsrsCardState | undefined, reviewDay?: string) => void
 
   recordJudgeAnswer: (drillId: string, isCorrect: boolean) => void
+  recordMatchAttempt: (questionId: string, coreHits: number, totalCore: number) => void
   saveDraftNote: (key: string, content: string) => void
 
   exportBackupJson: () => string
@@ -73,6 +84,7 @@ const INITIAL_DATA: PersistedStudyData = {
   starredIds: [],
   masteredErrorIds: [],
   judgeResults: {},
+  matchProgress: {},
   draftNotes: {},
   dailyActivity: {},
   lastRoute: '#/study',
@@ -98,6 +110,7 @@ export function normalizeStudyData(
     starredIds: Array.isArray(data.starredIds) ? data.starredIds : fallback.starredIds,
     masteredErrorIds: Array.isArray(data.masteredErrorIds) ? data.masteredErrorIds : fallback.masteredErrorIds,
     judgeResults: isRecord(data.judgeResults) ? data.judgeResults : fallback.judgeResults,
+    matchProgress: isRecord(data.matchProgress) ? data.matchProgress : fallback.matchProgress,
     draftNotes: isRecord(data.draftNotes) ? data.draftNotes : fallback.draftNotes,
     dailyActivity: isRecord(data.dailyActivity) ? data.dailyActivity : fallback.dailyActivity,
     lastRoute: data.lastRoute ?? fallback.lastRoute,
@@ -210,6 +223,30 @@ export const useStudyStore = create<StudyStore>()(
                 [drillId]: {
                   correct: isCorrect,
                   attempts: (prev?.attempts ?? 0) + 1,
+                  lastAt: Date.now(),
+                },
+              },
+              dailyActivity: {
+                ...state.dailyActivity,
+                [today]: { ...prevDay, drills: prevDay.drills + 1 },
+              },
+            }
+          }),
+
+        recordMatchAttempt: (questionId, coreHits, totalCore) =>
+          updateData((state) => {
+            const prev = state.matchProgress[questionId]
+            const today = getTodayKey()
+            const prevDay = state.dailyActivity[today] ?? { reviews: 0, drills: 0 }
+            return {
+              matchProgress: {
+                ...state.matchProgress,
+                [questionId]: {
+                  completed: true,
+                  attempts: (prev?.attempts ?? 0) + 1,
+                  bestCoreHits: Math.max(prev?.bestCoreHits ?? 0, coreHits),
+                  lastCoreHits: coreHits,
+                  totalCore,
                   lastAt: Date.now(),
                 },
               },
