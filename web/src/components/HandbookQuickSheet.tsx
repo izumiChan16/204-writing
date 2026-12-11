@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import { Bookmark, ArrowUpRight } from 'lucide-react'
 import { Sheet, SheetContent, SheetHeader, SheetTitle } from '@/components/ui/sheet'
 import { Button } from '@/components/ui/button'
@@ -20,17 +20,27 @@ export function HandbookQuickSheet({ cardId, onClose, onNavigate }: HandbookQuic
   const starred = useStudyStore((state) => cardId !== null && state.starredIds.includes(cardId))
   const toggleStar = useStudyStore((state) => state.toggleStar)
   const [selfTest, setSelfTest] = useState(false)
+  const opener = useRef<HTMLElement | null>(null)
+  const navigating = useRef(false)
   if (!card) return null
 
   const siblings = HANDBOOK_CARDS.filter((item) => item.section === card.section && item.id !== card.id).slice(0, 4)
   const openInHandbook = (id: string, part: string) => {
+    navigating.current = true
     onClose()
     onNavigate('study', undefined, { part, card: id })
   }
 
   return (
     <Sheet open onOpenChange={(open) => !open && onClose()}>
-      <SheetContent aria-describedby={undefined}>
+      <SheetContent aria-describedby={undefined}
+        onOpenAutoFocus={() => {
+          opener.current = document.activeElement instanceof HTMLElement ? document.activeElement : null
+        }}
+        onCloseAutoFocus={(event) => {
+          event.preventDefault()
+          if (!navigating.current) opener.current?.focus({ preventScroll: true })
+        }}>
         <SheetHeader>
           <div className="flex flex-wrap items-center gap-2 text-xs text-[var(--ink2)]">
             <span className="font-mono font-semibold">{card.id}</span><span>{card.section}</span>
@@ -49,6 +59,7 @@ export function HandbookQuickSheet({ cardId, onClose, onNavigate }: HandbookQuic
           </div>
 
           <HandbookCardContent card={card} selfTest={selfTest} onRecite={() => {
+            navigating.current = true
             onClose()
             onNavigate('recite', undefined, { card: card.id, autostart: '1', from: 'study' })
           }} />

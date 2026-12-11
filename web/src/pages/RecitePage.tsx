@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { ArrowLeft, Bookmark, BookOpen, CheckCircle2, Eye, Keyboard, MousePointerClick, RotateCcw } from 'lucide-react'
 import { InlinePhrase } from '@/components/ColorifiedText'
 import { Card, CardContent, CardFooter, CardHeader } from '@/components/ui/card'
@@ -24,7 +24,15 @@ interface RecitePageProps {
 
 type InputMode = 'tap' | 'type'
 type Session = { title: string; cards: FlashcardItem[]; mode: InputMode }
-type UndoSnapshot = { cardId: string; previous: FsrsCardState | undefined; appended: boolean; reviewDay: string }
+type UndoSnapshot = {
+  cardId: string
+  previous: FsrsCardState | undefined
+  appended: boolean
+  reviewDay: string
+  mode: InputMode
+  revealed: Record<number, boolean>
+  typed: Record<number, string>
+}
 
 const ANGLE_SHORT_LABELS: Record<string, string> = {
   'B-A-01': '视角1·数字AI',
@@ -93,13 +101,18 @@ export function RecitePage({ routeQuery, onNavigate, onOpenQuickCard, shortcutsS
   const dailyNewLimit = useStudyStore((state) => state.dailyNewLimit)
   const [batchSize, setBatchSize] = useState(10)
   const [localSession, setLocalSession] = useState<Session | null>(null)
+  const lobbyHeading = useRef<HTMLHeadingElement>(null)
   const routeKey = JSON.stringify(routeQuery)
   const routedSession = resolveSession(routeQuery, batchSize)
   const session = routedSession ?? localSession
+  const showingLobby = !session
   const sourceCard = routeQuery.from === 'study' && routeQuery.card &&
     HANDBOOK_CARDS.find((card) => card.id === routeQuery.card)
 
   useEffect(() => setLocalSession(null), [routeKey])
+  useLayoutEffect(() => {
+    if (showingLobby) lobbyHeading.current?.focus()
+  }, [showingLobby])
 
   const showLobby = () => {
     setLocalSession(null)
@@ -133,7 +146,7 @@ export function RecitePage({ routeQuery, onNavigate, onOpenQuickCard, shortcutsS
   return (
     <div className="space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h2 className="font-editorial text-xl font-bold sm:text-2xl">挖空背诵</h2>
+        <h2 ref={lobbyHeading} tabIndex={-1} className="scroll-mt-16 rounded-sm font-editorial text-xl font-bold sm:text-2xl">挖空背诵</h2>
         <div role="group" aria-label="今日计划和整组全刷的每轮题量" className="flex gap-1 rounded-xl border bg-[var(--surface)] p-1">
           {[10, 20, 0].map((size) => (
             <button key={size} type="button" aria-pressed={batchSize === size} onClick={() => setBatchSize(size)} className={cn(
@@ -243,18 +256,47 @@ function ReciteSession({ session, shortcutsSuspended, onLobby, onHandbook, onExa
   const [mode, setMode] = useState<InputMode>(session.mode)
   const [revealed, setRevealed] = useState<Record<number, boolean>>({})
   const [typed, setTyped] = useState<Record<number, string>>({})
+  const questionHeading = useRef<HTMLHeadingElement>(null)
+  const answerInputs = useRef<Array<HTMLInputElement | null>>([])
+  const ratingGroup = useRef<HTMLDivElement>(null)
+  const goodRating = useRef<HTMLButtonElement>(null)
+  const nextFocus = useRef<number | 'ratings' | null>(null)
   const index = history.length
   const card = queue[index]
   const parts = card ? parseClozeSegments(card.template) : []
   const blanks = parts.filter((part) => part.type === 'blank')
   const allRevealed = blanks.every((blank) => revealed[blank.index])
+  const allCorrect = mode === 'type' && allRevealed && blanks.length > 0 &&
+    blanks.every((blank) => checkSpelling(typed[blank.index] ?? '', blank.answer).exact)
   const intervals = card ? previewIntervals(fsrsCards[card.id], examDate) : null
+
+  useLayoutEffect(() => {
+    if (nextFocus.current !== null) return
+    const target = mode === 'type' && card ? answerInputs.current[0] : questionHeading.current
+    target?.focus()
+  }, [card, index, mode])
+
+  useLayoutEffect(() => {
+    const target = nextFocus.current
+    if (target === null || shortcutsSuspended) return
+    nextFocus.current = null
+    if (target === 'ratings') (allCorrect ? goodRating.current : ratingGroup.current)?.focus()
+    else answerInputs.current[target]?.focus()
+  })
 
   const clearAnswer = () => {
     setRevealed({})
     setTyped({})
   }
-  const revealAll = () => setRevealed(Object.fromEntries(blanks.map((blank) => [blank.index, true])))
+  const revealAll = () => {
+    nextFocus.current = 'ratings'
+    setRevealed(Object.fromEntries(blanks.map((blank) => [blank.index, true])))
+  }
+  const checkBlank = (blank: number) => {
+    const remaining = blanks.filter((part) => part.index !== blank && !revealed[part.index])
+    nextFocus.current = (remaining.find((part) => part.index > blank) ?? remaining[0])?.index ?? 'ratings'
+    setRevealed((current) => ({ ...current, [blank]: true }))
+  }
   const toggleBlank = (blank: number) => setRevealed((current) => ({ ...current, [blank]: !current[blank] }))
   const rate = (rating: FsrsRating) => {
     if (!card || !allRevealed) return
@@ -262,7 +304,7 @@ function ReciteSession({ session, shortcutsSuspended, onLobby, onHandbook, onExa
     const reviewDay = getTodayKey()
     const previous = rateFlashcard(card.id, rating)
     if (appended) setQueue([...queue, card])
-    setHistory([...history, { cardId: card.id, previous, appended, reviewDay }])
+    setHistory([...history, { cardId: card.id, previous, appended, reviewDay, mode, revealed, typed }])
     clearAnswer()
   }
   const undo = () => {
@@ -271,21 +313,41 @@ function ReciteSession({ session, shortcutsSuspended, onLobby, onHandbook, onExa
     restoreFlashcardState(last.cardId, last.previous, last.reviewDay)
     if (last.appended) setQueue(queue.slice(0, -1))
     setHistory(history.slice(0, -1))
-    clearAnswer()
+    nextFocus.current = 'ratings'
+    setMode(last.mode)
+    setRevealed(last.revealed)
+    setTyped(last.typed)
   }
 
   useEffect(() => {
-    if (shortcutsSuspended || !card) return
+    if (shortcutsSuspended) return
     const onKeyDown = (event: KeyboardEvent) => {
-      if (event.defaultPrevented || event.repeat || event.isComposing || event.ctrlKey || event.altKey || event.metaKey) return
-      if (event.target instanceof HTMLElement && event.target.closest('input, textarea, select, [contenteditable="true"]')) return
-      if (event.code === 'Space' && !allRevealed) {
-        if (event.target instanceof HTMLElement && event.target.closest('button, a, [role="button"]')) return
+      if (event.defaultPrevented || event.repeat || event.isComposing || event.keyCode === 229) return
+      if (mode === 'type' && card && !allRevealed && event.key === 'Enter' &&
+        (event.ctrlKey || event.metaKey) && !event.altKey && !event.shiftKey) {
+        event.preventDefault()
+        revealAll()
+        return
+      }
+      if (event.ctrlKey || event.altKey || event.metaKey || event.shiftKey) return
+      const target = event.target instanceof HTMLElement ? event.target : null
+      if (target?.closest('input, textarea, select, [contenteditable]:not([contenteditable="false"])')) return
+      if (event.key.toLowerCase() === 'u' && history.length > 0) {
+        event.preventDefault()
+        undo()
+        return
+      }
+      if (!card) return
+      if (mode === 'tap' && event.code === 'Space' && !allRevealed) {
+        if (target?.closest('button, a, [role="button"]')) return
         event.preventDefault()
         revealAll()
       }
       const rating = RATINGS.find((_, position) => event.key === String(position + 1))
-      if (allRevealed && rating) rate(rating.key)
+      if (allRevealed && rating) {
+        event.preventDefault()
+        rate(rating.key)
+      }
     }
     window.addEventListener('keydown', onKeyDown)
     return () => window.removeEventListener('keydown', onKeyDown)
@@ -314,7 +376,7 @@ function ReciteSession({ session, shortcutsSuspended, onLobby, onHandbook, onExa
         </div>
         <div className="flex items-center gap-1.5">
           <span className="text-xs tabular-nums text-[var(--ink2)]">{Math.min(index + 1, queue.length)} / {queue.length}</span>
-          <Button size="sm" variant="ghost" disabled={history.length === 0} onClick={undo}><RotateCcw /> 撤销</Button>
+          <Button size="sm" variant="ghost" disabled={history.length === 0} onClick={undo} aria-keyshortcuts="U"><RotateCcw /> 撤销</Button>
         </div>
       </div>
       <Progress value={(index / queue.length) * 100} aria-label="本轮背诵进度" />
@@ -323,7 +385,7 @@ function ReciteSession({ session, shortcutsSuspended, onLobby, onHandbook, onExa
         <Card key={`${index}-${card.id}`}>
           <CardHeader className="space-y-2 border-b border-[var(--line)] bg-[var(--surface2)]/35">
             <div className="flex items-center justify-between gap-2">
-              <h3 className="text-sm font-semibold">{card.title}</h3>
+              <h3 ref={questionHeading} tabIndex={-1} className="scroll-mt-16 rounded-sm text-sm font-semibold">{card.title}</h3>
               <Button size="sm" variant="ghost" aria-label="收藏闪卡" aria-pressed={starred} onClick={() => toggleStar(card.id)}>
                 <Bookmark className={cn(starred && 'fill-[var(--warn)] text-[var(--warn)]')} />
               </Button>
@@ -337,7 +399,10 @@ function ReciteSession({ session, shortcutsSuspended, onLobby, onHandbook, onExa
                 return mode === 'tap' ? (
                   <InlinePhrase key={position} text={part.answer} selfTest revealed={revealed[part.index]} onToggle={() => toggleBlank(part.index)} />
                 ) : (
-                  <span key={position} className="rounded-sm bg-[var(--surface2)] px-1 text-xs font-semibold text-[var(--ink2)]">[{part.index + 1}]</span>
+                  <span key={position} className={cn('rounded-sm px-1', revealed[part.index]
+                    ? 'bg-[var(--ok-soft)] font-semibold' : 'bg-[var(--surface2)] text-xs font-semibold text-[var(--ink2)]')}>
+                    {revealed[part.index] ? part.answer : `[${part.index + 1}]`}
+                  </span>
                 )
               })}
             </div>
@@ -346,25 +411,39 @@ function ReciteSession({ session, shortcutsSuspended, onLobby, onHandbook, onExa
                 <div className="flex items-center gap-2">
                   <label htmlFor={`recite-blank-${blank}`} className="text-xs font-semibold text-[var(--ink2)]">[{blank + 1}]</label>
                   <Input
+                    ref={(element) => { answerInputs.current[blank] = element }}
                     id={`recite-blank-${blank}`}
                     aria-label={`第 ${blank + 1} 空`}
-                    className="font-english"
+                    aria-describedby={revealed[blank] ? `recite-feedback-${blank}` : 'recite-keys'}
+                    aria-keyshortcuts="Enter Control+Enter Meta+Enter Escape"
+                    className="font-english min-w-0"
+                    lang="en"
                     value={typed[blank] ?? ''}
                     spellCheck={false}
                     autoCorrect="off"
                     autoCapitalize="off"
                     autoComplete="off"
                     onChange={(event) => {
-                      setTyped({ ...typed, [blank]: event.target.value })
-                      setRevealed({ ...revealed, [blank]: false })
+                      const value = event.target.value
+                      setTyped((current) => ({ ...current, [blank]: value }))
+                      if (revealed[blank]) setRevealed((current) => ({ ...current, [blank]: false }))
                     }}
                     onKeyDown={(event) => {
-                      if (event.key === 'Enter' && !event.nativeEvent.isComposing) setRevealed({ ...revealed, [blank]: true })
+                      if (event.nativeEvent.isComposing || event.keyCode === 229 || event.ctrlKey || event.metaKey || event.altKey) return
+                      if (event.key === 'Enter') {
+                        event.preventDefault()
+                        if (!event.repeat) checkBlank(blank)
+                      } else if (event.key === 'Escape') {
+                        event.preventDefault()
+                        questionHeading.current?.focus()
+                      }
                     }}
                   />
-                  <Button size="sm" variant="outline" onClick={() => toggleBlank(blank)}>{revealed[blank] ? '重遮' : '核对'}</Button>
+                  <Button size="sm" variant="outline" tabIndex={-1} onClick={() => checkBlank(blank)} aria-label={`核对第 ${blank + 1} 空`}>核对</Button>
                 </div>
-                {revealed[blank] && <SpellingFeedback value={typed[blank] ?? ''} answer={answer} />}
+                <div id={`recite-feedback-${blank}`} role="status" className="empty:sr-only">
+                  {revealed[blank] && <SpellingFeedback value={typed[blank] ?? ''} answer={answer} />}
+                </div>
               </div>
             ))}
             {allRevealed && <p className="border-l-2 border-[var(--line)] pl-3 text-xs leading-relaxed text-[var(--ink2)]">{card.hint}</p>}
@@ -372,29 +451,35 @@ function ReciteSession({ session, shortcutsSuspended, onLobby, onHandbook, onExa
           <CardFooter className="flex-wrap gap-2">
             {sourceId && <Button size="sm" variant="ghost" onClick={() => onOpenQuickCard(sourceId)}><BookOpen /> 回看模具</Button>}
             {allRevealed ? (
-              <div className="ml-auto grid grid-cols-3 gap-1.5">
-                {RATINGS.map(({ key, label, variant }) => (
-                  <Button key={key} variant={variant} className="h-auto flex-col gap-0 px-2 py-1.5" onClick={() => rate(key)}>
+              <div ref={ratingGroup} role="group" aria-label="用 1、2、3 选择记忆评分" tabIndex={-1}
+                className="ml-auto grid grid-cols-3 gap-1.5 rounded-xl focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--method)]"
+                onKeyDown={(event) => {
+                  if (event.repeat && event.key === 'Enter') event.preventDefault()
+                }}>
+                {RATINGS.map(({ key, label, variant }, position) => (
+                  <Button key={key} ref={key === 'good' ? goodRating : undefined} variant={variant}
+                    aria-keyshortcuts={String(position + 1)} className="h-auto flex-col gap-0 px-2 py-1.5" onClick={() => rate(key)}>
                     <span>{label}</span><span className="text-[10px] opacity-80">{intervals?.[key].label}</span>
                   </Button>
                 ))}
               </div>
             ) : (
-              <Button className="ml-auto" onClick={revealAll}><Eye /> 显示全部答案</Button>
+              <Button className="ml-auto" onClick={revealAll} aria-keyshortcuts={mode === 'type' ? 'Control+Enter Meta+Enter' : 'Space'}>
+                <Eye /> 显示全部答案
+              </Button>
             )}
           </CardFooter>
         </Card>
       ) : (
         <Card>
           <CardContent className="space-y-4 py-6">
-            <h3 className="flex items-center gap-2 font-editorial text-lg font-bold"><CheckCircle2 className="h-5 w-5 text-[var(--ok)]" /> 本轮 {session.cards.length} 题已完成</h3>
+            <h3 ref={questionHeading} tabIndex={-1} className="flex items-center gap-2 rounded-sm font-editorial text-lg font-bold"><CheckCircle2 className="h-5 w-5 text-[var(--ok)]" /> 本轮 {session.cards.length} 题已完成</h3>
             <div className="flex flex-wrap gap-2">
               {onHandbook && <Button variant="secondary" onClick={onHandbook}><ArrowLeft /> 返回手册</Button>}
               <Button variant="outline" onClick={onLobby}>返回背诵大厅</Button>
               <Button onClick={() => {
                 setQueue(session.cards)
                 setHistory([])
-                setMode(session.mode)
                 clearAnswer()
               }}>再来一轮</Button>
               <Button variant="outline" onClick={onExams}>去真题库对照</Button>
@@ -402,7 +487,11 @@ function ReciteSession({ session, shortcutsSuspended, onLobby, onHandbook, onExa
           </CardContent>
         </Card>
       )}
-      {card && <p className="text-xs text-[var(--ink2)]"><kbd className="font-mono">Space</kbd> 全显 · <kbd className="font-mono">1 / 2 / 3</kbd> 评分</p>}
+      {card && <p id="recite-keys" className="text-xs leading-relaxed text-[var(--ink2)]">
+        {mode === 'type' ? <><kbd className="font-mono">Enter</kbd> 核对并前进 · <kbd className="font-mono">Ctrl/⌘ + Enter</kbd> 全显 · <kbd className="font-mono">Esc</kbd> 退出输入</>
+          : <><kbd className="font-mono">Space</kbd> 全显</>}
+        {' · '}<kbd className="font-mono">1 / 2 / 3</kbd> 评分 · <kbd className="font-mono">U</kbd> 撤销评分
+      </p>}
     </div>
   )
 }
@@ -410,14 +499,21 @@ function ReciteSession({ session, shortcutsSuspended, onLobby, onHandbook, onExa
 function SpellingFeedback({ value, answer }: { value: string; answer: string }) {
   const diff = checkSpelling(value, answer)
   return (
-    <div role="status" className={cn('ml-6 rounded-lg px-2.5 py-1.5 text-xs', diff.exact ? 'bg-[var(--ok-soft)]' : 'bg-[var(--surface2)]')}>
+    <div className={cn('ml-6 rounded-lg px-2.5 py-1.5 text-xs', diff.exact ? 'bg-[var(--ok-soft)]' : 'bg-[var(--surface2)]')}>
       <span>{diff.exact ? '正确' : '标准答案'} </span><span className="font-english">{answer}</span>
-      {!diff.exact && <div className="whitespace-pre-wrap font-mono">{diff.tokens.map((token, index) => (
-        <span key={index} className={cn(
-          token.status === 'missing' && 'font-bold text-[var(--warn)] underline',
-          token.status === 'extra' && 'font-bold text-[var(--danger)] line-through',
-        )}>{token.char}</span>
-      ))}</div>}
+      {!diff.exact && diff.normalizedInput && (
+        <>
+          <span className="sr-only">你输入的是 {diff.normalizedInput}</span>
+          <div aria-hidden="true" className="whitespace-pre-wrap break-all font-mono">
+            {diff.tokens.map((token, index) => (
+              <span key={index} className={cn(
+                token.status === 'missing' && 'font-bold text-[var(--warn)] underline',
+                token.status === 'extra' && 'font-bold text-[var(--danger)] line-through',
+              )}>{token.char}</span>
+            ))}
+          </div>
+        </>
+      )}
     </div>
   )
 }

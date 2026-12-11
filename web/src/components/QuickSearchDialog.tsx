@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react'
+import { useMemo, useRef, useState } from 'react'
 import { Search, BookOpen, FileText, Layers, ArrowRight } from 'lucide-react'
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogCloseButton } from '@/components/ui/dialog'
 import { Input } from '@/components/ui/input'
@@ -36,6 +36,10 @@ export function QuickSearchDialog({
 }: QuickSearchDialogProps) {
   const [query, setQuery] = useState('')
   const [scope, setScope] = useState<SearchScope>('all')
+  const input = useRef<HTMLInputElement>(null)
+  const results = useRef<HTMLDivElement>(null)
+  const opener = useRef<HTMLElement | null>(null)
+  const selected = useRef(false)
 
   const hits = useMemo<SearchHit[]>(() => {
     const q = query.trim().toLowerCase()
@@ -133,18 +137,46 @@ export function QuickSearchDialog({
     { key: 'exams', label: '17年真题' },
   ]
 
+  const selectHit = (hit: SearchHit) => {
+    selected.current = true
+    hit.onSelect()
+  }
+
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="p-0" aria-describedby={undefined}>
+      <DialogContent className="p-0" aria-describedby="search-keys"
+        onOpenAutoFocus={(event) => {
+          event.preventDefault()
+          opener.current = document.activeElement instanceof HTMLElement ? document.activeElement : null
+          selected.current = false
+          input.current?.focus()
+        }}
+        onCloseAutoFocus={(event) => {
+          event.preventDefault()
+          if (!selected.current) opener.current?.focus({ preventScroll: true })
+        }}>
         <DialogHeader className="py-2.5">
           <div className="flex items-center gap-2 flex-1">
             <Search className="h-4 w-4 text-[var(--ink3)] shrink-0" />
             <Input
-              autoFocus
+              ref={input}
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               aria-label="搜索关键词"
               placeholder="搜模具、语料、手记或真题年份"
+              onKeyDown={(event) => {
+                if (event.nativeEvent.isComposing || event.keyCode === 229 || event.ctrlKey || event.metaKey || event.altKey) return
+                if (event.key === 'Enter' && hits[0]) {
+                  event.preventDefault()
+                  if (!event.repeat) selectHit(hits[0])
+                } else if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+                  const selector = event.key === 'ArrowDown' ? 'button:first-child' : 'button:last-child'
+                  const target = results.current?.querySelector<HTMLButtonElement>(selector)
+                  if (!target) return
+                  event.preventDefault()
+                  target.focus()
+                }
+              }}
               className="border-0 bg-transparent px-0 focus-visible:ring-0 shadow-none"
             />
           </div>
@@ -171,7 +203,16 @@ export function QuickSearchDialog({
           ))}
         </div>
 
-        <div className="max-h-[58dvh] overflow-y-auto divide-y divide-[var(--line)]">
+        <p id="search-keys" className="px-4 pt-2 text-xs text-[var(--ink2)]">↑ ↓ 选择 · Enter 打开</p>
+        <div ref={results} className="max-h-[58dvh] overflow-y-auto divide-y divide-[var(--line)]"
+          onKeyDown={(event) => {
+            if (event.key !== 'ArrowDown' && event.key !== 'ArrowUp') return
+            if (!(event.target instanceof HTMLButtonElement)) return
+            event.preventDefault()
+            const next = event.key === 'ArrowDown' ? event.target.nextElementSibling : event.target.previousElementSibling
+            if (next instanceof HTMLButtonElement) next.focus()
+            else if (event.key === 'ArrowUp') input.current?.focus()
+          }}>
           {hits.length === 0 ? (
             <div className="py-12 text-center text-sm text-[var(--ink3)]">
               没有找到匹配「{query}」的素材，换个关键词试试
@@ -181,8 +222,8 @@ export function QuickSearchDialog({
               <button
                 key={hit.id}
                 type="button"
-                onClick={hit.onSelect}
-                className="flex w-full items-start justify-between gap-3 px-4 py-3 text-left hover:bg-[var(--surface2)]/55 transition-colors cursor-pointer"
+                onClick={() => selectHit(hit)}
+                className="flex w-full items-start justify-between gap-3 px-4 py-3 text-left hover:bg-[var(--surface2)]/55 focus-visible:bg-[var(--method-soft)] focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[var(--method)] transition-colors cursor-pointer"
               >
                 <div className="min-w-0 flex-1 space-y-1">
                   <div className="flex min-w-0 items-center gap-2">

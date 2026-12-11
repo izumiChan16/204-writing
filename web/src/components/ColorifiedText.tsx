@@ -37,7 +37,7 @@ export function InlinePhrase({ text, selfTest, revealed, onToggle }: InlinePhras
   const onKeyDown = (event: KeyboardEvent<HTMLSpanElement>) => {
     if (event.key === 'Enter' || event.key === ' ') {
       event.preventDefault()
-      void activate()
+      if (!event.repeat) void activate()
     }
   }
 

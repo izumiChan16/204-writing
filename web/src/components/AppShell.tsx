@@ -97,6 +97,13 @@ export function AppShell({
 
   return (
     <div className="min-h-dvh flex flex-col lg:flex-row">
+      <button
+        type="button"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-50 focus:rounded-lg focus:bg-[var(--surface)] focus:px-3 focus:py-2 focus:text-sm focus:font-semibold focus:ring-2 focus:ring-[var(--method)]"
+        onClick={() => document.getElementById('main-content')?.focus()}
+      >
+        跳到正文
+      </button>
       {/* Desktop Left Sidebar */}
       <aside className="hidden lg:flex lg:w-64 lg:shrink-0 lg:flex-col lg:border-r lg:border-[var(--line)] lg:bg-[var(--surface)]/85 lg:sticky lg:top-0 lg:h-dvh">
         <div className="p-5 border-b border-[var(--line)]">
@@ -128,6 +135,7 @@ export function AppShell({
               <button
                 key={item.key}
                 type="button"
+                aria-current={isActive ? 'page' : undefined}
                 onClick={() => onNavigate(item.key)}
                 className={cn(
                   'relative flex w-full items-center justify-between rounded-xl px-3.5 py-2.5 text-sm font-medium transition-colors cursor-pointer',
@@ -264,7 +272,7 @@ export function AppShell({
       </header>
 
       {/* Main Content */}
-      <main className="flex-1 min-w-0 pb-24 lg:pb-10">
+      <main id="main-content" tabIndex={-1} className="flex-1 min-w-0 scroll-mt-14 pb-24 lg:scroll-mt-0 lg:pb-10">
         <div className="mx-auto max-w-5xl px-3.5 py-4 sm:px-6 sm:py-6">{children}</div>
       </main>
 
@@ -280,6 +288,7 @@ export function AppShell({
               <button
                 key={item.key}
                 type="button"
+                aria-current={isActive ? 'page' : undefined}
                 onClick={() => onNavigate(item.key)}
                 className={cn(
                   'relative flex flex-col items-center justify-center gap-0.5 text-[11px] font-medium transition-colors cursor-pointer',
