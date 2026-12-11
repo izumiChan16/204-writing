@@ -1,4 +1,4 @@
-import { useMemo, useRef, useState } from 'react'
+import { useRef, useState } from 'react'
 import {
   ArrowRight,
   CalendarDays,
@@ -11,23 +11,13 @@ import {
   RotateCcw,
   Upload,
 } from 'lucide-react'
-import {
-  ResponsiveContainer,
-  BarChart,
-  Bar,
-  XAxis,
-  YAxis,
-  CartesianGrid,
-  Tooltip as RechartsTooltip,
-  Legend,
-} from 'recharts'
 import { Card, CardContent, CardHeader } from '@/components/ui/card'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
-import { Switch } from '@/components/ui/switch'
 import { Progress } from '@/components/ui/progress'
-import { ALL_FLASHCARDS, ERRORS_DATA, PROGRESS_DATA } from '@/data/content'
+import { ALL_FLASHCARDS, PROGRESS_DATA } from '@/data/content'
+import { SPECIALTY_FLASHCARDS } from '@/data/flashcards'
 import { useCloudSyncStore } from '@/lib/cloud-sync'
 import { isCardDue, isCardLearned } from '@/lib/fsrs'
 import { computeStreak, useStudyStore, type ThemeMode } from '@/store/useStudyStore'
@@ -146,10 +136,7 @@ export function DashboardPage({ onNavigate }: DashboardPageProps) {
   const setExamDate = useStudyStore((s) => s.setExamDate)
   const dailyNewLimit = useStudyStore((s) => s.dailyNewLimit)
   const setDailyNewLimit = useStudyStore((s) => s.setDailyNewLimit)
-  const autoAdvance = useStudyStore((s) => s.autoAdvance)
-  const setAutoAdvance = useStudyStore((s) => s.setAutoAdvance)
   const fsrsCards = useStudyStore((s) => s.fsrsCards)
-  const masteredErrorIds = useStudyStore((s) => s.masteredErrorIds)
   const dailyActivity = useStudyStore((s) => s.dailyActivity)
   const lastRoute = useStudyStore((s) => s.lastRoute)
   const exportBackupJson = useStudyStore((s) => s.exportBackupJson)
@@ -163,22 +150,11 @@ export function DashboardPage({ onNavigate }: DashboardPageProps) {
 
   const daysLeft = daysUntil(examDate)
   const streak = computeStreak(dailyActivity)
-  const todayStats = dailyActivity[getTodayKey()] || { reviews: 0, drills: 0 }
+  const todayReviews = dailyActivity[getTodayKey()]?.reviews ?? 0
   const dueCount = ALL_FLASHCARDS.filter((c) => isCardDue(fsrsCards[c.id])).length
-  const learnedCount = ALL_FLASHCARDS.filter((c) => isCardLearned(fsrsCards[c.id])).length
+  const specialtyLearned = SPECIALTY_FLASHCARDS.filter((c) => isCardLearned(fsrsCards[c.id])).length
 
-  const errorChartData = useMemo(() => {
-    return ERRORS_DATA.categoryStats.map((st) => {
-      const catItems = ERRORS_DATA.items.filter((i) => i.tag === st.tag)
-      const mastered = catItems.filter((i) => masteredErrorIds.includes(i.id)).length
-      return {
-        tag: st.tag,
-        name: st.label,
-        未免疫: Math.max(0, st.total - mastered),
-        已免疫: mastered,
-      }
-    })
-  }, [masteredErrorIds])
+  const resumable = /^#\/(?:study|recite|exams)(?:[/?]|$)/.test(lastRoute)
 
   const sprintPct = Math.round((PROGRESS_DATA.completedDays / PROGRESS_DATA.totalDays) * 100)
 
@@ -202,7 +178,7 @@ export function DashboardPage({ onNavigate }: DashboardPageProps) {
       const res = importBackupJson(String(reader.result || ''))
       setBackupMsg(
         res.ok
-          ? { ok: true, text: '恢复成功！所有闪卡、免疫记录与草稿已同步还原。' }
+          ? { ok: true, text: '学习记录与草稿已恢复。' }
           : { ok: false, text: res.error || '导入失败' }
       )
     }
@@ -222,11 +198,11 @@ export function DashboardPage({ onNavigate }: DashboardPageProps) {
                 距目标考试仅剩 <span className="text-[var(--accent)] tabular-nums">{daysLeft}</span> 天
               </h2>
               <p className="mt-1 text-xs sm:text-sm text-[var(--ink2)]">
-                已完成 {PROGRESS_DATA.completedDays} 天二稿清零 · 稳拿 18–20 分清晰自然档
+                已完成 {PROGRESS_DATA.completedDays} 天训练
               </p>
             </div>
 
-            {lastRoute && lastRoute !== '#/dashboard' && (
+            {resumable && (
               <Button
                 size="sm"
                 onClick={() => {
@@ -240,9 +216,9 @@ export function DashboardPage({ onNavigate }: DashboardPageProps) {
 
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
             <div className="rounded-xl border border-[var(--line)] bg-[var(--surface)]/90 p-3">
-              <div className="text-[11px] text-[var(--ink3)]">今日复习 / 排雷</div>
+              <div className="text-[11px] text-[var(--ink3)]">今日已背诵</div>
               <div className="mt-0.5 font-editorial text-xl font-bold text-[var(--ink)] tabular-nums">
-                {todayStats.reviews} / {todayStats.drills}
+                {todayReviews}
               </div>
             </div>
             <div className="rounded-xl border border-[var(--line)] bg-[var(--surface)]/90 p-3">
@@ -254,62 +230,15 @@ export function DashboardPage({ onNavigate }: DashboardPageProps) {
             <div className="rounded-xl border border-[var(--line)] bg-[var(--surface)]/90 p-3">
               <div className="text-[11px] text-[var(--ink3)]">闪卡待复习</div>
               <div className="mt-0.5 font-editorial text-xl font-bold text-[var(--accent)] tabular-nums">
-                {dueCount} <span className="text-xs font-normal text-[var(--ink3)]">（已学 {learnedCount}/{ALL_FLASHCARDS.length}）</span>
+                {dueCount}
               </div>
             </div>
-            <div className="rounded-xl border border-[var(--line)] bg-[var(--surface)]/90 p-3">
-              <div className="text-[11px] text-[var(--ink3)]">踩坑已免疫</div>
-              <div className="mt-0.5 font-editorial text-xl font-bold text-[var(--ok)] tabular-nums">
-                {masteredErrorIds.length}/{ERRORS_DATA.items.length}
+            <button type="button" onClick={() => onNavigate('recite')} className="cursor-pointer rounded-xl border border-[var(--line)] bg-[var(--surface)]/90 p-3 text-left hover:border-[var(--accent)]">
+              <div className="text-[11px] text-[var(--ink2)]">40+30 语料进度</div>
+              <div className="mt-0.5 flex items-center justify-between font-editorial text-xl font-bold text-[var(--ok)] tabular-nums">
+                {specialtyLearned}/{SPECIALTY_FLASHCARDS.length} <ArrowRight className="h-3.5 w-3.5" />
               </div>
-            </div>
-          </div>
-        </CardContent>
-      </Card>
-
-      {/* Recharts 8-Category Error Breakdown */}
-      <Card>
-        <CardHeader className="border-b border-[var(--line)]">
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <div>
-              <h3 className="font-editorial text-base font-bold text-[var(--ink)]">
-                8 类高频错因排雷分布图（点击标签直达专项训练）
-              </h3>
-              <p className="text-xs text-[var(--ink3)]">
-                实时统计来自 logs/grammar-errors.md 的 {ERRORS_DATA.items.length} 条真实一稿错句
-              </p>
-            </div>
-            <Button size="sm" variant="outline" onClick={() => onNavigate('drill')}>
-              去排雷
-            </Button>
-          </div>
-        </CardHeader>
-        <CardContent className="space-y-4">
-          <div className="h-[260px] w-full min-w-0">
-            <ResponsiveContainer width="100%" height="100%">
-              <BarChart data={errorChartData} margin={{ top: 10, right: 12, left: -16, bottom: 5 }}>
-                <CartesianGrid strokeDasharray="3 3" stroke="var(--line)" />
-                <XAxis dataKey="name" tick={{ fontSize: 11, fill: 'var(--ink2)' }} />
-                <YAxis tick={{ fontSize: 11, fill: 'var(--ink2)' }} />
-                <RechartsTooltip />
-                <Legend wrapperStyle={{ fontSize: 12 }} />
-                <Bar dataKey="已免疫" stackId="a" fill="#1a8a4a" radius={[0, 0, 0, 0]} />
-                <Bar dataKey="未免疫" stackId="a" fill="#b83b2d" radius={[6, 6, 0, 0]} />
-              </BarChart>
-            </ResponsiveContainer>
-          </div>
-
-          <div className="flex flex-wrap gap-1.5">
-            {errorChartData.map((d) => (
-              <button
-                key={d.tag}
-                type="button"
-                onClick={() => onNavigate('drill', undefined, { tab: 'errors', tag: d.tag })}
-                className="rounded-lg border border-[var(--line)] bg-[var(--surface2)]/60 px-2.5 py-1 text-xs text-[var(--ink2)] hover:border-[var(--accent)] hover:text-[var(--accent)] cursor-pointer tabular-nums"
-              >
-                {d.name}：待免疫 {d.未免疫}
-              </button>
-            ))}
+            </button>
           </div>
         </CardContent>
       </Card>
@@ -445,14 +374,6 @@ export function DashboardPage({ onNavigate }: DashboardPageProps) {
               />
             </div>
           </div>
-
-          <label className="flex items-center justify-between rounded-xl border border-[var(--line)] bg-[var(--bg)]/50 px-3.5 py-2.5 cursor-pointer">
-            <div>
-              <div className="text-sm font-medium text-[var(--ink)]">判断句答对自动进入下一题</div>
-              <div className="text-xs text-[var(--ink3)]">答对 0.65 秒后自动翻页，答错则停留展示解析</div>
-            </div>
-            <Switch checked={autoAdvance} onCheckedChange={setAutoAdvance} />
-          </label>
 
           <CloudSyncSettings />
 

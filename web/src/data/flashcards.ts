@@ -1,10 +1,13 @@
-import type { FlashcardItem, GrammarErrorItem } from '@/types/content'
+import { PART_A_DRILL_CARDS, PART_B_DRILL_CARDS, RECITE_GROUP_LABELS } from '@/data/drill-flashcards'
+import type { FlashcardDeckId, FlashcardItem } from '@/types/content'
+
+export { RECITE_GROUP_LABELS }
 
 export const CORE_FLASHCARDS: FlashcardItem[] = [
-  // ===== Part B 首段骨架 =====
   {
     id: 'fc-bi-01',
-    deck: 'partB-intro',
+    deck: 'templates',
+    subGroup: 'b-intro',
     title: '多选柱图 · 首段主句与第 1 名',
     promptZh: '柱状图展示了某社区老年人主要日常休闲活动调查结果；看电视排第 1，被 90.8% 的受访者选择。',
     template:
@@ -14,7 +17,8 @@ export const CORE_FLASHCARDS: FlashcardItem[] = [
   },
   {
     id: 'fc-bi-02',
-    deck: 'partB-intro',
+    deck: 'templates',
+    subGroup: 'b-intro',
     title: '多选柱图 · 紧随其后与低占比对比',
     promptZh: '紧随其后的是散步占 68.3%；相比之下，养花、阅读和下棋占比明显更低，分别为 34.7%、31.8% 和 18.4%。',
     template:
@@ -24,7 +28,8 @@ export const CORE_FLASHCARDS: FlashcardItem[] = [
   },
   {
     id: 'fc-bi-03',
-    deck: 'partB-intro',
+    deck: 'templates',
+    subGroup: 'b-intro',
     title: '单选饼图 · 细分占比与超半数表达',
     promptZh: '饼图细分了大学生手机阅读的目的；获取知识占绝大多数（59.5%），而消磨时间排第 2（21.3%）。',
     template:
@@ -34,7 +39,8 @@ export const CORE_FLASHCARDS: FlashcardItem[] = [
   },
   {
     id: 'fc-bi-04',
-    deck: 'partB-intro',
+    deck: 'templates',
+    subGroup: 'b-intro',
     title: '单选饼图 · 不足半数第 1 名与「其他」兜底',
     promptZh: '特色占最大份额（36.3%）；与此同时，获取信息占 17.0%，而其他目的仅占总数的 2.2%。',
     template:
@@ -44,7 +50,8 @@ export const CORE_FLASHCARDS: FlashcardItem[] = [
   },
   {
     id: 'fc-bi-05',
-    deck: 'partB-intro',
+    deck: 'templates',
+    subGroup: 'b-intro',
     title: '动态趋势 · 总起句与区间介词',
     promptZh: '柱状图跟踪了 2018 至 2020 年中国快递业务量的变化，总业务量从 510 亿稳步上升到 640 亿，并在 2020 年达到 830 亿。',
     template:
@@ -54,7 +61,8 @@ export const CORE_FLASHCARDS: FlashcardItem[] = [
   },
   {
     id: 'fc-bi-06',
-    deck: 'partB-intro',
+    deck: 'templates',
+    subGroup: 'b-intro',
     title: '动态趋势 · 更陡峭增速与农村翻倍',
     promptZh: '与此同时，农村地区的业务量经历了更急剧的上升，在 2019 年微升至 150 亿，随后在 2020 年翻倍至 300 亿。',
     template:
@@ -64,7 +72,8 @@ export const CORE_FLASHCARDS: FlashcardItem[] = [
   },
   {
     id: 'fc-bi-07',
-    deck: 'partB-intro',
+    deck: 'templates',
+    subGroup: 'b-intro',
     title: '十年折线 · 加速与近乎三倍',
     promptZh: '该比率从 2012 年的 8.80% 缓慢上升至 2016 年的 11.58%，而在随后五年攀升更快，总体近乎翻三倍，到 2021 年达到 25.40%。',
     template:
@@ -74,7 +83,8 @@ export const CORE_FLASHCARDS: FlashcardItem[] = [
   },
   {
     id: 'fc-bi-08',
-    deck: 'partB-intro',
+    deck: 'templates',
+    subGroup: 'b-intro',
     title: '二维表格 · 最大反差与年龄 5 件套',
     promptZh: '表格对比了一家公司不同年龄段员工的工作满意度；50 岁以上员工以 40.0% 最高满意度脱颖而出，而 40 岁及以下人群中半数仍不确定（50.0%）。',
     template:
@@ -82,11 +92,10 @@ export const CORE_FLASHCARDS: FlashcardItem[] = [
     hint: 'aged 作后置定语不加 who；年龄 5 件套：over 50 / under 40 / aged 40 and under / aged 50 and over / aged 41 to 50；employees 莫漏 y',
     sourceCardId: 'B-I-04',
   },
-
-  // ===== Part B 中段锁定底座与尾段 =====
   {
     id: 'fc-bm-01',
-    deck: 'partB-body',
+    deck: 'templates',
+    subGroup: 'b-body',
     title: '中段底座 · 句 1（固定总起）',
     promptZh: '这一显著的偏好（或趋势）主要源于两个关键因素。',
     template:
@@ -96,7 +105,8 @@ export const CORE_FLASHCARDS: FlashcardItem[] = [
   },
   {
     id: 'fc-bm-02',
-    deck: 'partB-body',
+    deck: 'templates',
+    subGroup: 'b-body',
     title: '中段底座 · 句 2–3（第一因：高便利低门槛 + 赋能动作）',
     promptZh: '首先，[A] 因其高便利性和低入门门槛而脱颖而出。这使得受众能够在日常生活中轻松（或更有效地）完成核心动作。',
     template:
@@ -106,7 +116,8 @@ export const CORE_FLASHCARDS: FlashcardItem[] = [
   },
   {
     id: 'fc-bm-03',
-    deck: 'partB-body',
+    deck: 'templates',
+    subGroup: 'b-body',
     title: '中段底座 · 插件 A 句 4–5（对比受限型）',
     promptZh: '除此之外，诸如养花、阅读和下棋等更积极的选择高度依赖合适场地与陪伴；然而此类社区设施与有组织的活动在许多社区仍相对稀缺。',
     template:
@@ -116,7 +127,8 @@ export const CORE_FLASHCARDS: FlashcardItem[] = [
   },
   {
     id: 'fc-bm-04',
-    deck: 'partB-body',
+    deck: 'templates',
+    subGroup: 'b-body',
     title: '中段底座 · 插件 B 句 4–5（双正向驱动型）',
     promptZh: '除此之外，繁重学业与竞争激烈的就业市场促使学生专注于实用学习；因此他们愈发将手机视为高效学习工具而非纯粹娱乐设备。',
     template:
@@ -126,7 +138,8 @@ export const CORE_FLASHCARDS: FlashcardItem[] = [
   },
   {
     id: 'fc-bm-05',
-    deck: 'partB-body',
+    deck: 'templates',
+    subGroup: 'b-body',
     title: '中段底座 · 句 6（固定收束）',
     promptZh: '综上所述，这些因素在很大程度上塑造了该群体的选择/生活方式。',
     template:
@@ -136,7 +149,8 @@ export const CORE_FLASHCARDS: FlashcardItem[] = [
   },
   {
     id: 'fc-bm-06',
-    deck: 'partB-body',
+    deck: 'templates',
+    subGroup: 'b-body',
     title: '尾段 · ① 正向趋势款（2022 标杆）',
     promptZh: '总体而言，这一上升趋势令人鼓舞并反映了数字便利性与更强劲的国内消费；在地方政府和快递企业的持续支持下，中国快递业有望在未来数年带来持久益处。',
     template:
@@ -146,7 +160,8 @@ export const CORE_FLASHCARDS: FlashcardItem[] = [
   },
   {
     id: 'fc-bm-07',
-    deck: 'partB-body',
+    deck: 'templates',
+    subGroup: 'b-body',
     title: '尾段 · ② 机构改善款（解绑 3 选 1 目标槽 · 2025/2018/2014/2012）',
     promptZh: '总体而言，这种模式在现代生活中可以理解，但必须在 A 与 B 之间取得平衡；为支持群体的身心健康/长远发展/日益增长的期待，责任方可提供满足不同需求的便利选择或更好服务。',
     template:
@@ -156,7 +171,8 @@ export const CORE_FLASHCARDS: FlashcardItem[] = [
   },
   {
     id: 'fc-bm-10',
-    deck: 'partB-body',
+    deck: 'templates',
+    subGroup: 'b-body',
     title: '尾段 · ③ 个人平衡款（专治 2019 毕业去向 / 2013 兼职 / 2016 旅游 / 2015 春节）',
     promptZh: '总体而言，这一趋势在现代生活中可以理解，但毕业生必须在学术知识与实用技能之间取得平衡；在高校与社会的持续支持下，毕业生有望在未来数年获得持久益处并实现更好发展。',
     template:
@@ -166,7 +182,8 @@ export const CORE_FLASHCARDS: FlashcardItem[] = [
   },
   {
     id: 'fc-bm-08',
-    deck: 'partB-body',
+    deck: 'templates',
+    subGroup: 'b-body',
     title: '中段句 2 · 并列因果理顺与冠词分辨（2018 标杆）',
     promptZh: '首先，独特特色、优质服务和舒适环境因它们所营造的愉快就餐体验而脱颖而出。',
     template:
@@ -176,7 +193,8 @@ export const CORE_FLASHCARDS: FlashcardItem[] = [
   },
   {
     id: 'fc-bm-09',
-    deck: 'partB-body',
+    deck: 'templates',
+    subGroup: 'b-body',
     title: '中段万能光环 · [形容词] nature 与尾段 value（2024 标杆）',
     promptZh: '首先，劳动实践课因其实操本质脱颖而出，使学生轻松应用课堂知识、培养动手技能；总体而言，这反映了劳动课的实用价值。',
     template:
@@ -184,261 +202,74 @@ export const CORE_FLASHCARDS: FlashcardItem[] = [
     hint: '收获类题 stand out for 主语必为事物本身；[形容词]+nature 通杀（practical/convenient/relaxing/interactive/flexible nature）；2 词名词压缩省去定语从句',
     sourceCardId: 'B-M-00',
   },
-
-  // ===== Part B 5 套母题高质感词块 =====
-  {
-    id: 'fc-ba-01',
-    deck: 'partB-angles',
-    title: '视角 2 · 消费升级与日常必需品（2022 标杆）',
-    promptZh: '不断上涨的可支配收入和升级的农村快递服务促使农村居民更频繁网购；人们将快递视为不可或缺的日常服务而非稀罕选择。',
-    template:
-      '{{rising disposable income}} and {{upgraded rural express services}} prompt rural residents to shop online {{more frequently}}. They treat express delivery as {{an indispensable daily service}} rather than {{a rare luxury}}.',
-    hint: '频度状语放句尾；necessities (1c 2s)；luxury 可数表示「稀罕物」',
-    sourceCardId: 'B-A-02',
-  },
-  {
-    id: 'fc-ba-02',
-    deck: 'partB-angles',
-    title: '视角 2 · 消费重体验（2018 餐厅因素）',
-    promptZh: '不断提升的购买力带来了向品质与个人体验的明显转变，而非仅仅看重低价或性价比；餐饮竞争促使其吸引并留住顾客。',
-    template:
-      'Growing {{purchasing power}} leads to {{a shift toward quality and personal experience}} rather than focusing mainly on low cost, while businesses try hard to {{attract and retain customers}} and consumers {{value cost-effectiveness}}.',
-    hint: '注意 customer 拼写（u 在前 o 在后）',
-    sourceCardId: 'B-A-02',
-  },
-  {
-    id: 'fc-ba-03',
-    deck: 'partB-angles',
-    title: '视角 3 · 健康减压与精力充沛',
-    promptZh: '日益增强的健康意识促使人们缓解日常压力、保持精力充沛，促进身心健康。',
-    template:
-      '{{growing health awareness}} prompts people to {{relieve daily stress}} and {{stay energetic}}, supporting their {{physical and mental well-being}}.',
-    hint: 'energetic 词根 energy；stress 别拼成 stree；well-being 带连字符',
-    sourceCardId: 'B-A-03',
-  },
-  {
-    id: 'fc-ba-04',
-    deck: 'partB-angles',
-    title: '视角 4 · 实践技能与全面发展',
-    promptZh: '动手实践经历帮助学生在书本之外培养实用技能、激发好奇心与独立思考，促进全面发展。',
-    template:
-      '{{hands-on experience}} helps students build {{practical skills}} beyond textbooks, sparking their {{curiosity and independent thinking}} for {{all-round development}}.',
-    hint: '适合 2013 兼职 / 2019 升学 / 2024 劳动 / 2026 儿童户外',
-    sourceCardId: 'B-A-04',
-  },
-  {
-    id: 'fc-ba-05',
-    deck: 'partB-angles',
-    title: '视角 5 · 公共服务与弥合差距',
-    promptZh: '不断拓展的公共服务、更充分的社会支持与基础设施建设弥合了城乡差距，满足不同群体需求。',
-    template:
-      '{{expanded public services}} and {{greater social support}} {{bridge the gap}} between urban and rural areas and {{cater to different needs}}.',
-    hint: '适合 2012 职场支持 / 2014 城镇化 / 2017 博物馆 / 2023 健康科普',
-    sourceCardId: 'B-A-05',
-  },
-
-  {
-    id: 'fc-ba-06',
-    deck: 'partB-angles',
-    title: '句 3 高频避坑 · 消费国货与增进联系（Day 11）',
-    promptZh: '这使得消费者在节假日轻松享受美食并增进亲情联系；年轻消费者也能以合理价格更有效地满足日常需求并支持本土品牌。',
-    template:
-      'This enables {{consumers}} to enjoy quality food and {{strengthen family bonds}} effortlessly {{during holidays}}. Young consumers can {{meet their daily needs}} and support {{domestic brands}} more effectively {{at reasonable prices}}.',
-    hint: 'consumers (con-)；during holidays 不裸奔；meet daily needs vs buy daily necessities；价格介词用 at',
-    sourceCardId: 'B-A-02',
-  },
-  {
-    id: 'fc-ba-07',
-    deck: 'partB-angles',
-    title: '句 3 高频避坑 · 真实场景 / 就业市场 / 预防疾病（Day 11）',
-    promptZh: '学生能在真实场景中运用课堂知识，毕业生能在就业市场增强竞争力，普通居民也能在城市获取教育医疗资源并预防常见疾病。',
-    template:
-      'Students {{apply}} classroom knowledge {{in real-life situations}}, graduates {{boost their competitiveness}} {{in the job market}}, and {{ordinary residents}} access quality {{educational and medical resources}} {{in cities}} and {{prevent common diseases}}.',
-    hint: 'in real-life situations；in the job market 不裸奔；ordinary/common 不用 normal；prevent + 名词绝不加 from',
-    sourceCardId: 'B-A-05',
-  },
-
-  {
-    id: 'fc-ba-08',
-    deck: 'partB-angles',
-    title: '插件 B 晚间避坑 · increasingly / affordable / confidence / green travel',
-    promptZh: '价格亲民的手机、更强的文化自信和日益增强的健康意识促使人们看重国货并参加文化活动；人们也愈发将规律锻炼和绿色出行视为不可或缺的日常与负责任的生活方式。',
-    template:
-      '{{affordable smartphones}}, stronger cultural {{confidence}}, and {{growing health awareness}} prompt people to {{value}} domestic brands more and {{take part in}} cultural activities. People {{increasingly treat}} {{regular exercise}} as {{an indispensable part of daily life}} and {{green travel}} as a responsible lifestyle rather than an {{inconvenient}} choice.',
-    hint: '愈发用 increasingly（非 more treat）；参加活动 take part in；绿色出行 green travel；inconvenient (in-)；treat 后不放动词原形',
-    sourceCardId: 'B-A-05',
-  },
-  {
-    id: 'fc-ba-09',
-    deck: 'partB-angles',
-    title: '插件 A & 尾段收官避坑 · rely on / venues / people are / long-term（Day 12）',
-    promptZh: '智能医疗等数字服务高度依赖简洁设计与耐心指导；团队运动依赖合适场地与充足空闲时间；为支持员工长期发展与学生身心健康，各方提供满足需求的公服与体育设施，人们有望过上更有意义的生活。',
-    template:
-      'Digital services such as {{smart healthcare}} {{rely heavily on}} {{simple design}} and patient guidance. {{Team sports}} rely heavily on {{suitable venues}} and {{enough free time}}. To support employees\' {{long-term development}}, enterprises provide flexible {{work arrangements}} and {{sports facilities}} {{that cater to different needs}}. {{People are likely to}} {{enjoy a more meaningful life}}.',
-    hint: 'rely heavily on 莫漏 on；venues 场地（非 revenue）；people 必配 are；先行词复数配 cater；long-term（非 longer）；sports facilities 带 s',
-    sourceCardId: 'B-A-05',
-  },
-
-  // ===== Part A 小作文高迁移万能句 =====
   {
     id: 'fc-pa-01',
-    deck: 'partA-core',
-    title: '小作文 · 活动改编邀请与回复（2025）',
-    promptZh: '我们正在筹备一部改编自中国古典名著的短剧；如果你感兴趣或有任何问题，只需回复这封邮件即可。',
+    deck: 'templates',
+    subGroup: 'a-shell',
+    title: '小作文 · 通用开头与邀约结尾（2025）',
+    promptZh: '希望你一切都好。我们正在准备一部改编自中国古典名著的短剧，我写信介绍短剧并诚邀你参与。如果你愿意加入或有疑问，请在周五前回复邮件。',
     template:
-      'We are preparing a short play {{adapted from}} a classic Chinese novel, and I {{would love for you to join}} our group. Just {{reply to this email}} if you are interested or have any questions.',
-    hint: 'join 不加 in；reply 必须带 to；adapted from 改编自',
+      '{{I hope this email finds you well}}. We are preparing a short play {{adapted from}} a classic Chinese novel, and I {{am writing to introduce it and warmly invite you}} to take part. Please {{reply to this email}} before Friday if you would like to join us or have any questions.',
+    hint: '写信目的用 am writing to；回复邮件用 reply to。',
     sourceCardId: 'A-F-01',
+    sourceCardIds: ['A-F-01', 'A-T-01'],
   },
   {
     id: 'fc-pa-02',
-    deck: 'partA-core',
+    deck: 'templates',
+    subGroup: 'a-shell',
     title: '小作文 · Notice 招募与规范时间（2015）',
-    promptZh: '为了帮助学生提前适应大学生活，夏令营将包含相关活动；有意者请在 6 月 25 日晚 7 点前发送简历，落款学生会。',
+    promptZh: '为了帮助学生提前适应大学生活，夏令营将包含简短讲座、校园参观和晚间篝火。任何有意向的人都可以在 6 月 25 日晚 7 点前发送简短自我介绍报名。落款为学生会。',
     template:
-      'To help students {{adapt to}} university life in advance, the camp will include {{related activities}}. Anyone interested can sign up by sending a brief introduction to volunteer@abc.com {{before 7:00 p.m. on June 25}}. Signature: {{The Student Union}}.',
-    hint: 'adapt to 不漏 to；related（非 relative）；时间先钟点后日期；Notice 禁写个人名',
+      'To help students {{adapt to}} university life in advance, the camp will include some small public lectures, campus tours, and an evening bonfire party. Anyone interested can {{sign up by sending}} a brief introduction to volunteer@abc.com {{before 7:00 p.m. on June 25}}.\n\n{{The Student Union}}',
+    hint: '报名方式用 by doing，截止时间先钟点后日期，公告用学生会落款。',
     sourceCardId: 'A-F-01',
   },
   {
     id: 'fc-pa-03',
-    deck: 'partA-core',
+    deck: 'templates',
+    subGroup: 'a-shell',
     title: '小作文 · 二选一推荐开篇与万能结尾（2023）',
-    promptZh: '老实说在 A 和 B 之间很难抉择，但我强烈推荐 A；第二点还能开阔眼界；希望我的建议能帮你做出好选择。',
+    promptZh: '老实说，在艺术展和机器人展之间很难选择，但我强烈推荐机器人展。希望我的建议能帮你做出好选择。有问题可以随时回信。',
     template:
-      '{{To be honest}}, it is hard to {{choose}} between A and B, but I would {{strongly recommend}} A. It also gives you a great chance to {{broaden your horizons}}. I hope my {{advice}} helps you make a good choice.',
-    hint: 'be 后接形容词 honest；to 后用原形 choose；recommend 不接 sb. to do；advice 不可数',
+      'To be honest, it is hard to {{choose between}} the art exhibition and the robot show, but I would {{strongly recommend}} the robot show. I hope my {{advice helps you}} make a good choice. Feel free to {{write back}} if you have any questions.',
+    hint: 'advice 不可数，配单数谓语；recommend 可直接接推荐对象。',
     sourceCardId: 'A-F-02',
-  },
-  {
-    id: 'fc-pa-04',
-    deck: 'partA-core',
-    title: '小作文 · 祝贺与大学社团金句（2011）',
-    promptZh: '培养兴趣爱好并加入社团会帮你交到更多朋友，这既丰富内心世界又提升幸福感；祝你拥有充实的大学生活。',
-    template:
-      'Cultivating some hobbies and {{joining some clubs}} will {{help you make more friends}}, which {{enriches your inner world}} and enhances your {{sense of well-being}}. {{I wish you a}} wonderful and fulfilling college life.',
-    hint: '社团是 clubs；动名词并列平行；-ch 结尾三单加 -es (enriches)；wish + 人 + 名词',
-    sourceCardId: 'A-F-02',
+    sourceCardIds: ['A-F-02', 'A-T-01'],
   },
   {
     id: 'fc-pa-05',
-    deck: 'partA-core',
-    title: '小作文 · 计划分步与征询（2024）',
-    promptZh: '这能帮助我们高效执行计划；接着我们可以分头调研，最后将全部结果整理成简明报告；请告知我们是否需要调整。',
+    deck: 'templates',
+    subGroup: 'a-shell',
+    title: '小作文 · 调研计划与同伴征询（2024）',
+    promptZh: '我建议把我们的调研分为三个清晰的步骤。最后可以把全部结果整理成简明报告，并提出实用的保护措施。请告诉我你对计划的看法，以及是否需要修改。期待你的回复。',
     template:
-      '..., which helps us {{carry out our plan}} efficiently. Next, we can {{split up}} to investigate old houses. Finally, we can compile {{all our results}} into a concise report. Please let me know {{whether we should make any changes}}.',
-    hint: '执行计划用 carry out；分头行动 split up；all 在 our 前且 results 加复数',
+      'I {{suggest dividing}} our survey into three clear steps. Finally, we can {{compile all our results}} into a concise report and propose practical protection measures. Please let me know {{what you think of this plan}} and {{whether we should make any changes}}. Looking forward to your reply.',
+    hint: 'suggest 后接 -ing，征询看法的两个从句用陈述语序。',
     sourceCardId: 'A-F-03',
-  },
-  {
-    id: 'fc-pa-06',
-    deck: 'partA-core',
-    title: '小作文 · 社交回复宾语从句与比较（2026）',
-    promptZh: '你们有没有尝过与美国食物非常不同的当地菜肴？我也很好奇你家人对这次中国之行的感受。',
-    template:
-      'Did you try any local dishes that are {{very different from}} American food? I am also curious about {{how your family felt}} about this trip to China.',
-    hint: 'be different from（非 with）；宾语从句陈述语序（去 did）且句尾用句号',
-    sourceCardId: 'A-F-04',
-  },
-  {
-    id: 'fc-pa-07',
-    deck: 'partA-core',
-    title: '小作文 · 道歉改期正式句（2018）',
-    promptZh: '遗憾的是此事与我的行程冲突；我深感抱歉这番突发变动可能给您带来不便；您是否介意把会面改到 7 月 15 日？',
-    template:
-      'Unfortunately, it {{conflicts with}} my travel schedule. I deeply {{regret any inconvenience}} this sudden change may cause. {{Would you mind rescheduling}} our meeting to July 15?',
-    hint: 'regret 直接接名词短语不加 that；Would you mind + doing...? 单层到底配问号',
-    sourceCardId: 'A-F-05',
   },
   {
     id: 'fc-pa-08',
-    deck: 'partA-core',
+    deck: 'templates',
+    subGroup: 'a-shell',
     title: '小作文 · 投诉维权与锁死结尾（2012）',
-    promptZh: '就我设备上的几处烦人故障提出投诉并寻求解决；我一开机它就发烫；如能尽快安排更换或全额退款，我将不胜感激。',
+    promptZh: '我最近在贵网店购买了电子词典，写信投诉设备上的几个问题并寻求妥善解决。如能尽快安排换货或全额退款，我将不胜感激。感谢您对此事的及时关注，期待回复。',
     template:
-      'I am writing to complain about {{a few annoying issues}} with my device and {{seek a proper solution}}. It feels burning hot {{as soon as}} I turn it on. {{I would appreciate it if}} you could arrange a replacement or a {{full refund}} as soon as possible.',
-    hint: 'a few 表「几个」；seek 不加 for；as soon as 一……就；结尾固定背熟',
+      'As a customer who recently purchased an electronic dictionary from your online store, I am writing to {{complain about}} a few annoying issues with my device and {{seek a proper solution}}. I {{would appreciate it if}} you could arrange a replacement or a full refund as soon as possible. Thank you for your {{prompt attention to this matter}}, and I look forward to your reply.',
+    hint: 'complain 后用 about，郑重请求时保留 appreciate it if 中的 it。',
     sourceCardId: 'A-F-05',
   },
   {
-    id: 'fc-pa-09',
-    deck: 'partA-core',
-    title: '小作文 · 模板 1 高阶活动亮点万能句（2022）',
-    promptZh: '美食节将以饺子月饼等传统中餐以及互动烹饪摊位为特色；也欢迎分享家乡菜肴，这将使活动成为热闹的多元文化派对；想申请摊位请回复邮件。',
-    template:
-      'It will {{feature}} traditional Chinese {{dishes}} such as dumplings and mooncakes, {{along with}} interactive cooking stalls. {{You are also welcome to}} share dishes from your hometown, {{which will make}} the event a lively multicultural party. Please {{reply to this email}} if you would like to {{apply for}} a stall.',
-    hint: 'along with 接名词短语放句尾；不用 Welcome sb. to do；reply to 与 apply for 不漏介词；泛指用 food，具体菜用 dishes',
-    sourceCardId: 'A-F-01',
-  },
-  {
-    id: 'fc-pa-10',
-    deck: 'partA-core',
-    title: '小作文 · 积木 5B 教授选题与辩论安排（2019）',
-    promptZh: '感谢您委托我组织辩论会，我写信提议具体辩题并简述安排供您审阅；至于安排，辩论会将于下周五下午两点在 201 报告厅举行；感谢您的指导。',
-    template:
-      'Thank you for {{entrusting me with}} organizing the upcoming debate. I am writing to {{propose a specific debate topic}} and outline the arrangements {{for your review}}. {{As for the arrangements}}, the debate {{will be held in}} {{Lecture Hall}} 201 at 2:00 p.m. next Friday. {{Thank you for your guidance}}.',
-    hint: '提辩题用冒号+引号+简单疑问句绕开从句；报告厅 lecture hall；给教授不用 prompt attention，改用 guidance',
-    sourceCardId: 'A-F-03',
-  },
-  {
-    id: 'fc-pa-11',
-    deck: 'partA-core',
-    title: '小作文 · 积木 4 介绍古迹 / 个人生活习惯（2020 / 2014）',
-    promptZh: '故宫以宏伟的木质宫殿闻名；此外它提供了解中国古代文化的生动窗口。日常生活中我偏好安静整洁的居住空间并乐意分担家务。',
-    template:
-      'The Forbidden City {{is well known for}} its grand wooden halls. {{In addition}}, it offers a vivid window into ancient Chinese culture. {{In my daily life}}, I prefer {{a quiet and tidy living space}} and am always happy to share household chores.',
-    hint: '积木 4A 介绍地点/作品，后可直接拼积木 3（建议）；积木 4B 介绍生活习惯，后可直接拼积木 6B（求建议）',
-    sourceCardId: 'A-F-06',
-  },
-  {
     id: 'fc-pa-12',
-    deck: 'partA-core',
-    title: '小作文 · 接受教授邀请 + 积木 5A 两段大纲（2017）',
-    promptZh: '非常感谢您盛情邀请我作中国文化讲座，我荣幸接受并写信概述演讲大纲供您审阅；我计划将讲座分为两个清晰部分；敬请指导反馈是否需要调整。',
+    deck: 'templates',
+    subGroup: 'a-shell',
+    title: '小作文 · 接受教授邀请与正式结尾（2017）',
+    promptZh: '感谢您邀请我向留学生作中国文化讲座。我荣幸接受，并写信概述演讲供您审阅。感谢您的指导，如您能就大纲是否需要调整给予反馈，我将不胜感激。',
     template:
-      'Thank you very much for your kind invitation to give a talk on Chinese culture. {{I am honored to accept}} and am writing to {{outline my presentation for your review}}. {{I plan to divide}} the talk into {{two clear parts}}. {{Thank you for your guidance}}. I would appreciate your feedback on whether this outline {{needs any adjustment}}.',
-    hint: '2017 正式接受+汇报大纲直接复用积木 5A + 教授正式尾；单数 outline 配 needs',
+      'Thank you very much for your kind invitation to give a talk on Chinese culture to the international students. I {{am honored to accept}} and am writing to {{outline my presentation for your review}}. Thank you for your guidance. I would appreciate {{your feedback on whether}} this outline {{needs any adjustment}}.',
+    hint: '反馈用 feedback on，单数 outline 搭配 needs。',
     sourceCardId: 'A-F-03',
-  },
-  {
-    id: 'fc-pa-13',
-    deck: 'partA-core',
-    title: '小作文 · 时间地点介词 4 铁律与义卖亮点（2021 / 2013）',
-    promptZh: '会议将于本周日下午 2 点到 4 点通过 Zoom 在线举行；义卖将于周六上午 9 点在学校操场举行，提供二手书、手工艺品和自制小点心。',
-    template:
-      'The meeting will be held {{online via Zoom}} {{from 2:00 p.m. to 4:00 p.m.}} this Sunday. The charity sale will be held {{on the school playground}} {{at 9:00 a.m.}} this Saturday. It will {{feature}} second-hand books and {{handicrafts}}, {{along with}} {{homemade snacks}}.',
-    hint: '凡带 to 必配 from...to；钟点用 at；操场用 on the school playground；feature 与 along with 均不多加介词或动词',
-    sourceCardId: 'A-F-01',
-  },
-  {
-    id: 'fc-pa-14',
-    deck: 'partA-core',
-    title: '小作文 · 邀访华、协助活动与生活作息防双谓语（2010 / 2014 / 2015）',
-    promptZh: '我希望你方便时访问中国，我会很乐意带你参观地标；我们招募志愿者协助相关活动；我保持规律作息，通常晚 11 点睡早 7 点起。',
-    template:
-      'I would love for you to {{visit China}} whenever it is convenient for you. I would be delighted to {{show you around}} famous landmarks. Volunteers will {{assist with}} relevant activities. I keep a regular schedule, usually {{going to bed}} around 11:00 p.m. and {{getting up at 7:00 a.m.}}',
-    hint: 'visit 无 to；show you around；assist with（双 s）；逗号不连双谓语改为 going...getting；句尾 a.m. 不打第二个句号',
-    sourceCardId: 'A-F-06',
-  },
-  {
-    id: 'fc-pa-15',
-    deck: 'partA-core',
-    title: '小作文 · 积木 3 防缺谓语锁死版 & 了解/划分（2016 / 2020 / 2024）',
-    promptZh: '首先，你可以广泛阅读中英文并了解中国历史；其次，我建议延长周末开放时间并把调研分成三个清晰步骤，以高效执行计划。',
-    template:
-      'First, {{you can read widely}} in both Chinese and English, {{which helps you}} {{learn about}} Chinese history {{in simple language}}. Second, {{I suggest extending}} {{opening hours}} on weekends and {{dividing}} our survey into three clear steps, which helps us {{carry out our plan}} efficiently.',
-    hint: ', which 前必须有完整主谓（you can / I suggest）；suggest 后用 -ing；了解用 learn about；划分 dividing 别拼成潜水 diving',
-    sourceCardId: 'A-F-02',
-  },
-  {
-    id: 'fc-pa-16',
-    deck: 'partA-core',
-    title: '小作文 · 积木 5A/5B 搭配与复数排雷（2017 / 2019 / 2024）',
-    promptZh: '我计划把讲座分为两部分并介绍剪纸的变化；最后提出实用的保护措施；辩题让双方就出行便利与环境保护分享观点，感谢您的指导。',
-    template:
-      '{{I plan to divide}} the talk into two clear parts and introduce {{changes in}} Chinese paper-cutting. Finally, we can propose practical {{protection measures}}. This question allows {{both sides}} to share clear views on {{travel convenience}} and {{environmental protection}} and ease {{traffic jams}}. Thank you for {{your guidance}}.',
-    hint: 'plan to divide vs suggest dividing；changes in（非 about）；environmental protection (-al)；measures / both sides / traffic jams 复数；your 莫漏 r',
-    sourceCardId: 'A-F-03',
+    sourceCardIds: ['A-F-03', 'A-T-01'],
   },
 ]
 
@@ -502,27 +333,26 @@ const HIGH_RISK_SPELLING_WORDS: Array<{
   { word: 'supervision', promptZh: '监管/监督（strict ~）', hint: 'super + vision → supervision（名词，supervise 是动词）' },
 ]
 
-export function buildAllFlashcards(errorItems: GrammarErrorItem[]): FlashcardItem[] {
-  const spellingCards: FlashcardItem[] = HIGH_RISK_SPELLING_WORDS.map((item, idx) => ({
-    id: `fc-sp-${String(idx + 1).padStart(2, '0')}`,
-    deck: 'spelling',
-    title: `高频拼写排雷 #${idx + 1}`,
-    promptZh: item.promptZh,
-    template: `{{${item.word}}}`,
-    hint: item.hint,
-    isSpelling: true,
-  }))
+const spellingCards: FlashcardItem[] = HIGH_RISK_SPELLING_WORDS.map((item, index) => ({
+  id: `fc-sp-${String(index + 1).padStart(2, '0')}`,
+  deck: 'spelling',
+  title: '高危手滑词',
+  promptZh: item.promptZh,
+  template: `{{${item.word}}}`,
+  hint: item.hint,
+  isSpelling: true,
+}))
 
-  // Also include a quick link marker if any uncleared spelling error exists in logs
-  void errorItems
+export const SPECIALTY_FLASHCARDS = [...PART_B_DRILL_CARDS, ...PART_A_DRILL_CARDS]
+export const ALL_FLASHCARDS = [...CORE_FLASHCARDS, ...SPECIALTY_FLASHCARDS, ...spellingCards]
 
-  return [...CORE_FLASHCARDS, ...spellingCards]
+export const DECK_LABELS: Record<FlashcardDeckId, string> = {
+  'drills-partB': '大作文 40 题专项',
+  'drills-partA': '小作文 30 题专项',
+  templates: '核心模板骨架',
+  spelling: '高危手滑词盲打',
 }
 
-export const DECK_LABELS: Record<FlashcardItem['deck'], { title: string; subtitle: string }> = {
-  'partB-intro': { title: 'Part B 四类首段骨架', subtitle: '柱图 / 饼图 / 动态 / 表格' },
-  'partB-body': { title: 'Part B 中段底座与尾段', subtitle: '6 句短句底座 + 插件 A/B + 收尾' },
-  'partB-angles': { title: 'Part B 五套通用词块', subtitle: '跨题复用高质感词块' },
-  'partA-core': { title: 'Part A 固定头尾 + 8 块积木', subtitle: '头尾外壳 + 8 大功能积木 + Notice' },
-  spelling: { title: '高危手滑拼写盲打', subtitle: '关掉拼写提示的真错词精选' },
+export function getFlashcardsByHandbookCard(cards: FlashcardItem[], cardId: string): FlashcardItem[] {
+  return cards.filter((card) => card.sourceCardId === cardId || card.sourceCardIds?.includes(cardId))
 }

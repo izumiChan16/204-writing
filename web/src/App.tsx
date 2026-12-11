@@ -1,18 +1,18 @@
-import { useEffect, useMemo, useState } from 'react'
+import { lazy, Suspense, useEffect, useMemo, useState } from 'react'
 import { TooltipProvider } from '@/components/ui/tooltip'
 import { AppShell } from '@/components/AppShell'
 import { QuickSearchDialog } from '@/components/QuickSearchDialog'
 import { HandbookQuickSheet } from '@/components/HandbookQuickSheet'
 import { StudyPage } from '@/pages/StudyPage'
 import { RecitePage } from '@/pages/RecitePage'
-import { DrillPage } from '@/pages/DrillPage'
-import { ExamsPage } from '@/pages/ExamsPage'
-import { DashboardPage } from '@/pages/DashboardPage'
-import { ALL_FLASHCARDS, ERRORS_DATA } from '@/data/content'
+import { ALL_FLASHCARDS } from '@/data/content'
 import { isCardDue } from '@/lib/fsrs'
 import { startCloudSyncLifecycle } from '@/lib/cloud-sync'
 import { buildHashUrl, useHashRoute } from '@/lib/useHashRoute'
 import { useStudyStore } from '@/store/useStudyStore'
+
+const ExamsPage = lazy(() => import('@/pages/ExamsPage').then((module) => ({ default: module.ExamsPage })))
+const DashboardPage = lazy(() => import('@/pages/DashboardPage').then((module) => ({ default: module.DashboardPage })))
 
 export default function App() {
   const { route, navigate } = useHashRoute()
@@ -69,11 +69,6 @@ export default function App() {
     () => ALL_FLASHCARDS.filter((c) => isCardDue(fsrsCards[c.id])).length,
     [fsrsCards]
   )
-  const unclearedCount = useMemo(
-    () => ERRORS_DATA.items.filter((e) => !e.clearedInDraft2).length,
-    []
-  )
-
   const handleOpenQuickCard = (cardId: string) => {
     markHandbookViewed(cardId)
     setQuickCardId(cardId)
@@ -86,22 +81,22 @@ export default function App() {
         onNavigate={(tab) => navigate(tab)}
         onOpenSearch={() => setSearchOpen(true)}
         dueCount={dueCount}
-        unclearedCount={unclearedCount}
       >
-        {route.tab === 'study' && <StudyPage routeQuery={route.query} onNavigate={navigate} />}
-        {route.tab === 'recite' && (
-          <RecitePage routeQuery={route.query} onOpenQuickCard={handleOpenQuickCard} />
-        )}
-        {route.tab === 'drill' && (
-          <DrillPage routeQuery={route.query} onOpenQuickCard={handleOpenQuickCard} />
-        )}
-        {route.tab === 'exams' && (
-          <ExamsPage
-            routeParam={route.param}
-            onNavigateYear={(yr) => navigate('exams', yr ? String(yr) : undefined)}
-          />
-        )}
-        {route.tab === 'dashboard' && <DashboardPage onNavigate={navigate} />}
+        <Suspense fallback={<p role="status" className="text-sm text-[var(--ink2)]">载入中…</p>}>
+          {route.tab === 'study' && <StudyPage routeQuery={route.query} onNavigate={navigate} />}
+          {route.tab === 'recite' && (
+            <RecitePage
+              routeQuery={route.query}
+              onOpenQuickCard={handleOpenQuickCard}
+              onNavigate={navigate}
+              shortcutsSuspended={searchOpen || Boolean(quickCardId)}
+            />
+          )}
+          {route.tab === 'exams' && (
+            <ExamsPage routeParam={route.param} onNavigateYear={(year) => navigate('exams', year ? String(year) : undefined)} />
+          )}
+          {route.tab === 'dashboard' && <DashboardPage onNavigate={navigate} />}
+        </Suspense>
       </AppShell>
 
       <QuickSearchDialog
@@ -112,6 +107,7 @@ export default function App() {
       />
 
       <HandbookQuickSheet
+        key={quickCardId}
         cardId={quickCardId}
         onClose={() => setQuickCardId(null)}
         onNavigate={navigate}

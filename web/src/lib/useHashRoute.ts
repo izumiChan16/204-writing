@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 
-export type TabKey = 'study' | 'recite' | 'drill' | 'exams' | 'dashboard'
+export type TabKey = 'study' | 'recite' | 'exams' | 'dashboard'
+export type Navigate = (tab: TabKey, param?: string, query?: Record<string, string>) => void
 
 export interface ParsedRoute {
   tab: TabKey
@@ -8,15 +9,21 @@ export interface ParsedRoute {
   query: Record<string, string>
 }
 
-const VALID_TABS = new Set<TabKey>(['study', 'recite', 'drill', 'exams', 'dashboard'])
+const VALID_TABS = new Set<TabKey>(['study', 'recite', 'exams', 'dashboard'])
 
-function parseHash(rawHash: string): ParsedRoute {
+export function parseHash(rawHash: string): ParsedRoute {
   const cleaned = rawHash.replace(/^#\/?/, '')
   const [pathPart, queryPart] = cleaned.split('?')
   const segments = (pathPart || 'study').split('/').filter(Boolean)
   const rawTab = segments[0] as TabKey
-  const tab: TabKey = VALID_TABS.has(rawTab) ? rawTab : 'study'
-  const param = segments[1] ? decodeURIComponent(segments[1]) : undefined
+  if (!VALID_TABS.has(rawTab)) return { tab: 'study', query: {} }
+  const tab = rawTab
+  let param = segments[1]
+  try {
+    if (param) param = decodeURIComponent(param)
+  } catch {
+    param = ''
+  }
 
   const query: Record<string, string> = {}
   if (queryPart) {
@@ -24,6 +31,11 @@ function parseHash(rawHash: string): ParsedRoute {
     sp.forEach((v, k) => {
       query[k] = v
     })
+  }
+
+  if (tab === 'study' && query.sub && query.sub !== 'notes') {
+    // Retain the old quick-reference bookmark and send the retired study sections to Part B.
+    return { tab, query: query.sub === 'emergency' ? { sub: 'notes' } : { part: 'partB' } }
   }
 
   return { tab, param, query }
@@ -57,7 +69,7 @@ export function useHashRoute() {
     return () => window.removeEventListener('hashchange', onHashChange)
   }, [])
 
-  const navigate = (tab: TabKey, param?: string, query?: Record<string, string>) => {
+  const navigate: Navigate = (tab, param, query) => {
     window.location.hash = buildHashUrl(tab, param, query)
   }
 

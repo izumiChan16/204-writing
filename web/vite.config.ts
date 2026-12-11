@@ -23,6 +23,7 @@ export default defineConfig({
         manualChunks: {
           vendor: ['react', 'react-dom', 'zustand', 'lucide-react'],
           recharts: ['recharts'],
+          'exam-models': [path.resolve(__dirname, 'src/data/generated/exams.json')],
           motion: ['motion'],
           radix: [
             '@radix-ui/react-dialog',

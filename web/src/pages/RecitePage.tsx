@@ -1,657 +1,423 @@
-import { useEffect, useMemo, useState } from 'react'
-import {
-  Bookmark,
-  RotateCcw,
-  Eye,
-  Keyboard,
-  MousePointerClick,
-  BookOpen,
-  Sparkles,
-  Play,
-  CheckCircle2,
-} from 'lucide-react'
-import { motion, AnimatePresence } from 'motion/react'
+import { useEffect, useState } from 'react'
+import { ArrowLeft, Bookmark, BookOpen, CheckCircle2, Eye, Keyboard, MousePointerClick, RotateCcw } from 'lucide-react'
+import { InlinePhrase } from '@/components/ColorifiedText'
 import { Card, CardContent, CardFooter, CardHeader } from '@/components/ui/card'
-import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Progress } from '@/components/ui/progress'
 import { ALL_FLASHCARDS } from '@/data/content'
-import { DECK_LABELS } from '@/data/flashcards'
+import { DECK_LABELS, getFlashcardsByHandbookCard, RECITE_GROUP_LABELS } from '@/data/flashcards'
+import { HANDBOOK_CARDS } from '@/data/handbook-cards'
 import { isCardDue, isCardLearned, previewIntervals, type FsrsCardState, type FsrsRating } from '@/lib/fsrs'
 import { checkSpelling, parseClozeSegments } from '@/lib/spelling-diff'
-import { useStudyStore } from '@/store/useStudyStore'
 import { cn, getTodayKey } from '@/lib/utils'
+import { useStudyStore } from '@/store/useStudyStore'
+import type { Navigate } from '@/lib/useHashRoute'
 import type { FlashcardDeckId, FlashcardItem } from '@/types/content'
-
-type SessionMode = 'today' | 'deck' | 'viewed' | 'spelling' | 'starred'
 
 interface RecitePageProps {
   routeQuery: Record<string, string>
+  onNavigate: Navigate
   onOpenQuickCard: (cardId: string) => void
+  shortcutsSuspended: boolean
 }
 
-interface UndoSnapshot {
-  cardId: string
-  prevState: FsrsCardState | undefined
-  prevIndex: number
+type InputMode = 'tap' | 'type'
+type Session = { title: string; cards: FlashcardItem[]; mode: InputMode }
+type UndoSnapshot = { cardId: string; previous: FsrsCardState | undefined; appended: boolean; reviewDay: string }
+
+const ANGLE_SHORT_LABELS: Record<string, string> = {
+  'B-A-01': '视角1·数字AI',
+  'B-A-02': '视角2·消费文旅',
+  'B-A-03': '视角3·健康减压',
+  'B-A-04': '视角4·成长职场',
+  'B-A-05': '视角5·公服政策',
+}
+const ANGLES = HANDBOOK_CARDS.filter((card) => card.angleRows)
+const SPELLING_CARDS = ALL_FLASHCARDS.filter((card) => card.deck === 'spelling')
+const TOPICS = [
+  {
+    deck: 'drills-partB',
+    groups: [
+      { sub: 'b-g1', label: '句2·特质' }, { sub: 'b-g2', label: '句3·赋能' },
+      { sub: 'b-g3', label: '插件B' }, { sub: 'b-g4', label: '插件A+尾' },
+    ],
+  },
+  {
+    deck: 'drills-partA',
+    groups: [
+      { sub: 'a-g1', label: '第1组·活动邀约介绍' }, { sub: 'a-g2', label: '第2组·建议计划辩题' },
+      { sub: 'a-g3', label: '第3组·感谢道歉投诉' },
+    ],
+  },
+  {
+    deck: 'templates',
+    groups: [
+      { sub: 'b-intro', label: '大作文首段' }, { sub: 'b-body', label: '中段与尾段' }, { sub: 'a-shell', label: '小作文外壳' },
+    ],
+  },
+] as const
+
+function limitBatch(cards: FlashcardItem[], size: number) {
+  return size ? cards.slice(0, size) : cards
 }
 
-export function RecitePage({ routeQuery, onOpenQuickCard }: RecitePageProps) {
-  const fsrsCards = useStudyStore((s) => s.fsrsCards)
-  const examDate = useStudyStore((s) => s.examDate)
-  const dailyNewLimit = useStudyStore((s) => s.dailyNewLimit)
-  const viewedHandbookIds = useStudyStore((s) => s.viewedHandbookIds)
-  const starredIds = useStudyStore((s) => s.starredIds)
-  const toggleStar = useStudyStore((s) => s.toggleStar)
-  const rateFlashcard = useStudyStore((s) => s.rateFlashcard)
-  const restoreFlashcardState = useStudyStore((s) => s.restoreFlashcardState)
-  const dailyActivity = useStudyStore((s) => s.dailyActivity)
-
-  const [sessionQueue, setSessionQueue] = useState<FlashcardItem[] | null>(null)
-  const [currentIndex, setCurrentIndex] = useState(0)
-  const [batchSize, setBatchSize] = useState<number>(10)
-  const [selectedDeck, setSelectedDeck] = useState<FlashcardDeckId>(
-    (routeQuery.deck as FlashcardDeckId) || 'partB-body'
+function resolveSession(query: Record<string, string>, batchSize: number): Session | null {
+  if (query.autostart !== '1') return null
+  if (query.flashcard) {
+    const card = ALL_FLASHCARDS.find((item) => item.id === query.flashcard)
+    return card ? { title: card.title, cards: [card], mode: card.isSpelling ? 'type' : 'tap' } : null
+  }
+  if (query.card) {
+    const handbook = HANDBOOK_CARDS.find((card) => card.id === query.card)
+    const cards = getFlashcardsByHandbookCard(ALL_FLASHCARDS, query.card)
+    return handbook && cards.length ? { title: handbook.title, cards, mode: 'tap' } : null
+  }
+  const deck = query.deck as FlashcardDeckId | undefined
+  const { sub, angle } = query
+  if (!deck && !angle && !sub) return null
+  const cards = ALL_FLASHCARDS.filter((card) =>
+    (!deck || card.deck === deck) && (!sub || card.subGroup === sub) && (!angle || card.angleId === angle),
   )
-  const [inputMode, setInputMode] = useState<'tap' | 'type'>('tap')
-  const [revealedBlanks, setRevealedBlanks] = useState<Record<number, boolean>>({})
-  const [typedInputs, setTypedInputs] = useState<Record<number, string>>({})
-  const [showAll, setShowAll] = useState(false)
-  const [undoStack, setUndoStack] = useState<UndoSnapshot[]>([])
+  const first = cards[0]
+  if (!first) return null
+  const title = ANGLES.find((card) => card.id === angle)?.title ||
+    (sub && first.subGroup ? RECITE_GROUP_LABELS[first.subGroup] : DECK_LABELS[first.deck])
+  const direct = Boolean(sub || angle || deck === 'spelling')
+  return { title, cards: direct ? cards : limitBatch(cards, batchSize), mode: first.deck === 'spelling' ? 'type' : 'tap' }
+}
+
+export function RecitePage({ routeQuery, onNavigate, onOpenQuickCard, shortcutsSuspended }: RecitePageProps) {
+  const fsrsCards = useStudyStore((state) => state.fsrsCards)
+  const dailyActivity = useStudyStore((state) => state.dailyActivity)
+  const dailyNewLimit = useStudyStore((state) => state.dailyNewLimit)
+  const [batchSize, setBatchSize] = useState(10)
+  const [localSession, setLocalSession] = useState<Session | null>(null)
+  const routeKey = JSON.stringify(routeQuery)
+  const routedSession = resolveSession(routeQuery, batchSize)
+  const session = routedSession ?? localSession
+  const sourceCard = routeQuery.from === 'study' && routeQuery.card &&
+    HANDBOOK_CARDS.find((card) => card.id === routeQuery.card)
+
+  useEffect(() => setLocalSession(null), [routeKey])
+
+  const showLobby = () => {
+    setLocalSession(null)
+    onNavigate('recite')
+  }
+
+  if (session) {
+    return (
+      <ReciteSession
+        key={routedSession ? routeKey : 'lobby-session'}
+        session={session}
+        shortcutsSuspended={shortcutsSuspended}
+        onLobby={showLobby}
+        onHandbook={sourceCard ? () => onNavigate('study', undefined, { part: sourceCard.part, card: sourceCard.id }) : undefined}
+        onExams={() => onNavigate('exams')}
+        onOpenQuickCard={onOpenQuickCard}
+      />
+    )
+  }
 
   const now = Date.now()
-  const todayReviews = dailyActivity[getTodayKey()]?.reviews ?? 0
+  const today = getTodayKey()
+  const todayReviews = dailyActivity[today]?.reviews ?? 0
+  const due = ALL_FLASHCARDS.filter((card) => isCardDue(fsrsCards[card.id], now))
+  const learnedCount = ALL_FLASHCARDS.filter((card) => isCardLearned(fsrsCards[card.id])).length
+  const fresh = ALL_FLASHCARDS.filter((card) => !isCardLearned(fsrsCards[card.id]))
+  const dueIds = new Set(due.map((card) => card.id))
+  const quota = Math.max(0, dailyNewLimit - todayReviews)
+  const plan = limitBatch([...due, ...fresh.filter((card) => !dueIds.has(card.id)).slice(0, quota)], batchSize)
 
-  const dueCards = useMemo(
-    () => ALL_FLASHCARDS.filter((c) => isCardDue(fsrsCards[c.id], now)),
-    [fsrsCards, now]
-  )
-  const unlearnedCards = useMemo(
-    () => ALL_FLASHCARDS.filter((c) => !isCardLearned(fsrsCards[c.id])),
-    [fsrsCards]
-  )
-  const viewedCards = useMemo(
-    () => ALL_FLASHCARDS.filter((c) => c.sourceCardId && viewedHandbookIds.includes(c.sourceCardId)),
-    [viewedHandbookIds]
-  )
-  const starredFlashcards = useMemo(
-    () => ALL_FLASHCARDS.filter((c) => starredIds.includes(c.id)),
-    [starredIds]
-  )
-  const spellingCards = useMemo(
-    () => ALL_FLASHCARDS.filter((c) => c.deck === 'spelling'),
-    []
-  )
+  return (
+    <div className="space-y-4">
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <h2 className="font-editorial text-xl font-bold sm:text-2xl">挖空背诵</h2>
+        <div role="group" aria-label="今日计划和整组全刷的每轮题量" className="flex gap-1 rounded-xl border bg-[var(--surface)] p-1">
+          {[10, 20, 0].map((size) => (
+            <button key={size} type="button" aria-pressed={batchSize === size} onClick={() => setBatchSize(size)} className={cn(
+              'cursor-pointer rounded-lg px-3 py-1 text-xs font-medium', batchSize === size ? 'bg-[var(--accent)] text-[#fffdf9]' : 'text-[var(--ink2)]',
+            )}>
+              {size ? `${size} 题` : '全部'}
+            </button>
+          ))}
+        </div>
+      </div>
 
-  const startSession = (mode: SessionMode, customDeck?: FlashcardDeckId) => {
-    let pool: FlashcardItem[] = []
-    if (mode === 'today') {
-      const freshQuota = Math.max(0, dailyNewLimit - todayReviews)
-      const due = dueCards
-      const fresh = unlearnedCards.slice(0, Math.max(5, freshQuota))
-      const seenIds = new Set<string>()
-      pool = [...due, ...fresh].filter((c) => {
-        if (seenIds.has(c.id)) return false
-        seenIds.add(c.id)
-        return true
-      })
-      if (pool.length === 0) {
-        pool = [...ALL_FLASHCARDS].sort(() => Math.random() - 0.5)
-      }
-      setInputMode('tap')
-    } else if (mode === 'deck') {
-      const targetDeck = customDeck || selectedDeck
-      pool = ALL_FLASHCARDS.filter((c) => c.deck === targetDeck)
-      setInputMode(targetDeck === 'spelling' ? 'type' : 'tap')
-    } else if (mode === 'viewed') {
-      pool = viewedCards.length > 0 ? viewedCards : ALL_FLASHCARDS.slice(0, 10)
-      setInputMode('tap')
-    } else if (mode === 'spelling') {
-      pool = [...spellingCards].sort(() => Math.random() - 0.5)
-      setInputMode('type')
-    } else if (mode === 'starred') {
-      pool = starredFlashcards
-      setInputMode('tap')
-    }
+      <dl className="grid grid-cols-3 gap-2.5">
+        {[['待复习', due.length], ['今日已背', todayReviews], ['总覆盖', `${learnedCount}/${ALL_FLASHCARDS.length}`]].map(([label, value]) => (
+          <div key={label} className="paper-card px-3.5 py-2.5">
+            <dt className="text-xs text-[var(--ink2)]">{label}</dt>
+            <dd className="font-editorial text-xl font-bold tabular-nums">{value}</dd>
+          </div>
+        ))}
+      </dl>
 
-    const sliced = batchSize > 0 ? pool.slice(0, batchSize) : pool
-    setSessionQueue(sliced)
-    setCurrentIndex(0)
-    setRevealedBlanks({})
-    setTypedInputs({})
-    setShowAll(false)
-    setUndoStack([])
+      <div className="grid gap-3 sm:grid-cols-2">
+        <Card className="bg-[var(--accent-soft)]/30">
+          <CardContent className="space-y-3">
+            <h3 className="font-editorial text-base font-bold">今日智能复习 <span className="text-xs font-normal text-[var(--ink2)]">FSRS</span></h3>
+            <p className="text-xs text-[var(--ink2)]">待复习 {due.length} 题 · 今日可加 {Math.min(fresh.length, quota)} 张新卡</p>
+            <Button disabled={plan.length === 0} onClick={() => setLocalSession({ title: '今日智能复习', cards: plan, mode: 'tap' })}>
+              {plan.length ? `开始今日计划 (${plan.length} 题)` : '今日计划已完成'}
+            </Button>
+          </CardContent>
+        </Card>
+        <Card className="bg-[var(--method-soft)]/25">
+          <CardContent className="space-y-3">
+            <h3 className="font-editorial text-base font-bold">{DECK_LABELS.spelling}</h3>
+            <p className="text-xs text-[var(--ink2)]">{SPELLING_CARDS.length} 词 · 逐字母核对</p>
+            <Button variant="method" onClick={() => onNavigate('recite', undefined, { deck: 'spelling', autostart: '1' })}>
+              <Keyboard /> 开始盲打
+            </Button>
+          </CardContent>
+        </Card>
+      </div>
+
+      {TOPICS.map(({ deck, groups }) => {
+        const deckCards = ALL_FLASHCARDS.filter((card) => card.deck === deck)
+        return (
+          <Card key={deck}>
+            <CardContent className="space-y-2.5">
+              <div className="flex items-center justify-between gap-2">
+                <h3 className="font-editorial text-base font-bold">{DECK_LABELS[deck]}</h3>
+                <Button size="sm" variant="secondary" onClick={() => onNavigate('recite', undefined, { deck, autostart: '1' })}>全刷</Button>
+              </div>
+              <div className="flex flex-wrap gap-1.5">
+                {groups.map(({ sub, label }) => (
+                  <GroupButton key={sub} deck={deck} onNavigate={onNavigate} query={{ sub }} label={label} count={deckCards.filter((card) => card.subGroup === sub).length} />
+                ))}
+              </div>
+              {deck === 'drills-partB' && (
+                <div className="flex flex-wrap gap-1.5 border-t border-[var(--line)] pt-2.5">
+                  {ANGLES.map((angle, index) => (
+                    <GroupButton key={angle.id} deck={deck} onNavigate={onNavigate} query={{ angle: angle.id }} label={ANGLE_SHORT_LABELS[angle.id] ?? `视角${index + 1}`} count={getFlashcardsByHandbookCard(deckCards, angle.id).length} />
+                  ))}
+                </div>
+              )}
+            </CardContent>
+          </Card>
+        )
+      })}
+    </div>
+  )
+}
+
+function GroupButton({ deck, query, label, count, onNavigate }: {
+  deck: FlashcardDeckId
+  query: Record<string, string>
+  label: string
+  count: number
+  onNavigate: Navigate
+}) {
+  return (
+    <Button size="sm" variant="outline" className="h-auto rounded-full py-1 text-left" onClick={() => onNavigate('recite', undefined, { deck, ...query, autostart: '1' })}>
+      {label} ({count})
+    </Button>
+  )
+}
+
+const RATINGS = [
+  { key: 'again', label: '1 · 不会', variant: 'outline' },
+  { key: 'hard', label: '2 · 费力想起', variant: 'outline' },
+  { key: 'good', label: '3 · 会了', variant: 'success' },
+] as const
+
+function ReciteSession({ session, shortcutsSuspended, onLobby, onHandbook, onExams, onOpenQuickCard }: {
+  session: Session
+  shortcutsSuspended: boolean
+  onLobby: () => void
+  onHandbook?: () => void
+  onExams: () => void
+  onOpenQuickCard: (cardId: string) => void
+}) {
+  const fsrsCards = useStudyStore((state) => state.fsrsCards)
+  const examDate = useStudyStore((state) => state.examDate)
+  const starredIds = useStudyStore((state) => state.starredIds)
+  const toggleStar = useStudyStore((state) => state.toggleStar)
+  const rateFlashcard = useStudyStore((state) => state.rateFlashcard)
+  const restoreFlashcardState = useStudyStore((state) => state.restoreFlashcardState)
+  const [queue, setQueue] = useState(session.cards)
+  const [history, setHistory] = useState<UndoSnapshot[]>([])
+  const [mode, setMode] = useState<InputMode>(session.mode)
+  const [revealed, setRevealed] = useState<Record<number, boolean>>({})
+  const [typed, setTyped] = useState<Record<number, string>>({})
+  const index = history.length
+  const card = queue[index]
+  const parts = card ? parseClozeSegments(card.template) : []
+  const blanks = parts.filter((part) => part.type === 'blank')
+  const allRevealed = blanks.every((blank) => revealed[blank.index])
+  const intervals = card ? previewIntervals(fsrsCards[card.id], examDate) : null
+
+  const clearAnswer = () => {
+    setRevealed({})
+    setTyped({})
   }
-
-  useEffect(() => {
-    if (routeQuery.deck && DECK_LABELS[routeQuery.deck as FlashcardDeckId]) {
-      setSelectedDeck(routeQuery.deck as FlashcardDeckId)
-    }
-  }, [routeQuery.deck])
-
-  const currentCard = sessionQueue && currentIndex < sessionQueue.length ? sessionQueue[currentIndex] : null
-  const clozeParts = useMemo(
-    () => (currentCard ? parseClozeSegments(currentCard.template) : []),
-    [currentCard]
-  )
-  const blankParts = useMemo(
-    () => clozeParts.filter((p): p is { type: 'blank'; index: number; answer: string } => p.type === 'blank'),
-    [clozeParts]
-  )
-
-  const allRevealed =
-    showAll ||
-    (blankParts.length > 0 && blankParts.every((b) => Boolean(revealedBlanks[b.index])))
-
-  const intervalMap = useMemo(
-    () => (currentCard ? previewIntervals(fsrsCards[currentCard.id], examDate) : null),
-    [currentCard, fsrsCards, examDate]
-  )
-
-  const handleRevealAll = () => {
-    const next: Record<number, boolean> = {}
-    blankParts.forEach((b) => {
-      next[b.index] = true
-    })
-    setRevealedBlanks(next)
-    setShowAll(true)
+  const revealAll = () => setRevealed(Object.fromEntries(blanks.map((blank) => [blank.index, true])))
+  const toggleBlank = (blank: number) => setRevealed((current) => ({ ...current, [blank]: !current[blank] }))
+  const rate = (rating: FsrsRating) => {
+    if (!card || !allRevealed) return
+    const appended = rating === 'again' && !history.some((entry) => entry.cardId === card.id)
+    const reviewDay = getTodayKey()
+    const previous = rateFlashcard(card.id, rating)
+    if (appended) setQueue([...queue, card])
+    setHistory([...history, { cardId: card.id, previous, appended, reviewDay }])
+    clearAnswer()
   }
-
-  const handleRate = (rating: FsrsRating) => {
-    if (!currentCard || !sessionQueue) return
-    const prevState = rateFlashcard(currentCard.id, rating)
-    setUndoStack((s) => [...s, { cardId: currentCard.id, prevState, prevIndex: currentIndex }])
-
-    // If 'again' and queue isn't huge, re-queue once at the end for same-session reinforcement
-    if (rating === 'again' && !sessionQueue.slice(currentIndex + 1).some((c) => c.id === currentCard.id)) {
-      setSessionQueue((q) => (q ? [...q, currentCard] : q))
-    }
-
-    setCurrentIndex((i) => i + 1)
-    setRevealedBlanks({})
-    setTypedInputs({})
-    setShowAll(false)
-  }
-
-  const handleUndo = () => {
-    const last = undoStack[undoStack.length - 1]
+  const undo = () => {
+    const last = history.at(-1)
     if (!last) return
-    restoreFlashcardState(last.cardId, last.prevState)
-    setUndoStack((s) => s.slice(0, -1))
-    setCurrentIndex(last.prevIndex)
-    setRevealedBlanks({})
-    setTypedInputs({})
-    setShowAll(false)
+    restoreFlashcardState(last.cardId, last.previous, last.reviewDay)
+    if (last.appended) setQueue(queue.slice(0, -1))
+    setHistory(history.slice(0, -1))
+    clearAnswer()
   }
 
   useEffect(() => {
-    if (!currentCard) return
-    const onKeyDown = (e: KeyboardEvent) => {
-      const target = e.target as HTMLElement | null
-      if (target && (target.tagName === 'INPUT' || target.tagName === 'TEXTAREA')) return
-      if (e.code === 'Space' && !allRevealed) {
-        e.preventDefault()
-        handleRevealAll()
-      } else if (allRevealed) {
-        if (e.key === '1') handleRate('again')
-        if (e.key === '2') handleRate('hard')
-        if (e.key === '3') handleRate('good')
+    if (shortcutsSuspended || !card) return
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.defaultPrevented || event.repeat || event.isComposing || event.ctrlKey || event.altKey || event.metaKey) return
+      if (event.target instanceof HTMLElement && event.target.closest('input, textarea, select, [contenteditable="true"]')) return
+      if (event.code === 'Space' && !allRevealed) {
+        if (event.target instanceof HTMLElement && event.target.closest('button, a, [role="button"]')) return
+        event.preventDefault()
+        revealAll()
       }
+      const rating = RATINGS.find((_, position) => event.key === String(position + 1))
+      if (allRevealed && rating) rate(rating.key)
     }
     window.addEventListener('keydown', onKeyDown)
     return () => window.removeEventListener('keydown', onKeyDown)
   })
 
-  // Lobby view when no active session
-  if (!sessionQueue) {
-    const learnedCount = ALL_FLASHCARDS.filter((c) => isCardLearned(fsrsCards[c.id])).length
-    return (
-      <div className="space-y-5">
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <div>
-            <h2 className="font-editorial text-xl sm:text-2xl font-bold text-[var(--ink)]">
-              FSRS 挖空背诵 & 拼写盲打
-            </h2>
-            <p className="text-xs sm:text-sm text-[var(--ink2)]">
-              根据考试日期动态排期；先回忆再点击或盲打校验，消除提笔忘词与手滑拼错
-            </p>
-          </div>
-          <div className="flex items-center gap-1.5 rounded-xl border border-[var(--line)] bg-[var(--surface)] p-1">
-            {[5, 10, 20, 0].map((sz) => (
-              <button
-                key={sz}
-                type="button"
-                onClick={() => setBatchSize(sz)}
-                className={cn(
-                  'rounded-lg px-2.5 py-1 text-xs font-medium cursor-pointer tabular-nums',
-                  batchSize === sz
-                    ? 'bg-[var(--accent)] text-[#fffdf9]'
-                    : 'text-[var(--ink2)] hover:text-[var(--ink)]'
-                )}
-              >
-                {sz === 0 ? '全部' : `${sz} 张`}
-              </button>
-            ))}
-          </div>
-        </div>
-
-        {/* Summary Stats */}
-        <div className="grid grid-cols-3 gap-3">
-          <div className="paper-card p-3.5">
-            <div className="text-xs text-[var(--ink3)]">当前待复习</div>
-            <div className="mt-1 font-editorial text-2xl font-extrabold text-[var(--accent)] tabular-nums">
-              {dueCards.length}
-            </div>
-          </div>
-          <div className="paper-card p-3.5">
-            <div className="text-xs text-[var(--ink3)]">今日已背诵</div>
-            <div className="mt-1 font-editorial text-2xl font-extrabold text-[var(--ok)] tabular-nums">
-              {todayReviews}
-            </div>
-          </div>
-          <div className="paper-card p-3.5">
-            <div className="text-xs text-[var(--ink3)]">总覆盖进度</div>
-            <div className="mt-1 font-editorial text-2xl font-extrabold text-[var(--ink)] tabular-nums">
-              {learnedCount}/{ALL_FLASHCARDS.length}
-            </div>
-          </div>
-        </div>
-
-        {/* Primary Launch Cards */}
-        <div className="grid gap-3 sm:grid-cols-2">
-          <Card className="border-[var(--accent)]/35 bg-[var(--accent-soft)]/35">
-            <CardContent className="space-y-3">
-              <div className="flex items-center justify-between">
-                <Badge variant="accent">推荐入口</Badge>
-                <span className="text-xs text-[var(--ink3)] tabular-nums">
-                  到期 {dueCards.length} · 未学 {unlearnedCards.length}
-                </span>
-              </div>
-              <div>
-                <h3 className="font-editorial text-lg font-bold text-[var(--ink)]">今日智能复习计划</h3>
-                <p className="mt-1 text-xs text-[var(--ink2)]">
-                  优先消化到期记忆卡，再补充未学新卡，间隔自动压缩在考前完成。
-                </p>
-              </div>
-              <Button className="w-full" onClick={() => startSession('today')}>
-                <Play className="h-4 w-4" /> 开始今日计划
-              </Button>
-            </CardContent>
-          </Card>
-
-          <Card className="border-[var(--method)]/35 bg-[var(--method-soft)]/35">
-            <CardContent className="space-y-3">
-              <div className="flex items-center justify-between">
-                <Badge variant="method">红榜痛点专治</Badge>
-                <span className="text-xs text-[var(--ink3)] tabular-nums">{spellingCards.length} 词</span>
-              </div>
-              <div>
-                <h3 className="font-editorial text-lg font-bold text-[var(--ink)]">高危手滑词盲打校验</h3>
-                <p className="mt-1 text-xs text-[var(--ink2)]">
-                  关闭浏览器拼写纠错，专门盲打 purposes、restaurant、foremost、necessities 等高频错词。
-                </p>
-              </div>
-              <Button variant="method" className="w-full" onClick={() => startSession('spelling')}>
-                <Keyboard className="h-4 w-4" /> 进入盲打模式
-              </Button>
-            </CardContent>
-          </Card>
-        </div>
-
-        {/* Deck Picker */}
-        <Card>
-          <CardHeader className="border-b border-[var(--line)]">
-            <h3 className="font-editorial text-base font-bold">按专题卡组精准背诵</h3>
-          </CardHeader>
-          <CardContent className="grid gap-2.5 sm:grid-cols-2">
-            {(Object.keys(DECK_LABELS) as FlashcardDeckId[]).map((deckKey) => {
-              const info = DECK_LABELS[deckKey]
-              const cards = ALL_FLASHCARDS.filter((c) => c.deck === deckKey)
-              const learned = cards.filter((c) => isCardLearned(fsrsCards[c.id])).length
-              return (
-                <button
-                  key={deckKey}
-                  type="button"
-                  onClick={() => startSession('deck', deckKey)}
-                  className="flex items-center justify-between rounded-xl border border-[var(--line)] bg-[var(--bg)]/50 p-3 text-left transition-colors hover:border-[var(--accent)] cursor-pointer"
-                >
-                  <div className="min-w-0">
-                    <div className="text-sm font-semibold text-[var(--ink)]">{info.title}</div>
-                    <div className="text-xs text-[var(--ink3)]">{info.subtitle}</div>
-                  </div>
-                  <Badge className="shrink-0 tabular-nums">
-                    {learned}/{cards.length}
-                  </Badge>
-                </button>
-              )
-            })}
-          </CardContent>
-          <CardFooter>
-            <Button
-              size="sm"
-              variant="outline"
-              disabled={viewedCards.length === 0}
-              onClick={() => startSession('viewed')}
-            >
-              背刚看过的模具 ({viewedCards.length})
-            </Button>
-            <Button
-              size="sm"
-              variant="outline"
-              disabled={starredFlashcards.length === 0}
-              onClick={() => startSession('starred')}
-            >
-              只背已收藏闪卡 ({starredFlashcards.length})
-            </Button>
-          </CardFooter>
-        </Card>
-      </div>
-    )
-  }
-
-  // Session Completed View
-  if (!currentCard) {
-    return (
-      <Card className="mx-auto max-w-xl text-center py-8">
-        <CardContent className="space-y-4">
-          <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-[var(--ok-soft)] text-[var(--ok)]">
-            <CheckCircle2 className="h-8 w-8" />
-          </div>
-          <h3 className="font-editorial text-xl font-bold text-[var(--ink)]">
-            本轮 {sessionQueue.length} 张闪卡已完成
-          </h3>
-          <p className="text-sm text-[var(--ink2)]">
-            记忆间隔已根据 FSRS 算法自动更新。趁热去「踩坑排雷」刷几道真题错句，或直接换回卡组再巩固一轮！
-          </p>
-          <div className="flex flex-wrap justify-center gap-2 pt-2">
-            <Button onClick={() => setSessionQueue(null)}>返回卡组大厅</Button>
-            <Button variant="outline" onClick={() => startSession('today')}>
-              <Sparkles className="h-4 w-4" /> 再来一轮
-            </Button>
-          </div>
-        </CardContent>
-      </Card>
-    )
-  }
-
-  const pct = Math.round(((currentIndex + 1) / sessionQueue.length) * 100)
+  const starred = Boolean(card && starredIds.includes(card.id))
+  const sourceId = card?.sourceCardId
 
   return (
-    <div className="mx-auto max-w-2xl space-y-4">
-      {/* Session Top Controls */}
+    <div className="mx-auto max-w-2xl space-y-3.5">
+      <div className="flex flex-wrap items-center gap-1.5">
+        {onHandbook && <Button size="sm" variant="ghost" onClick={onHandbook}><ArrowLeft /> 返回手册</Button>}
+        <Button size="sm" variant="ghost" onClick={onLobby}>大厅</Button>
+      </div>
+      <h2 className="font-editorial text-xl font-bold">{session.title}</h2>
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <div className="flex items-center gap-2">
-          <Button size="sm" variant="ghost" onClick={() => setSessionQueue(null)}>
-            ← 退出
-          </Button>
-          <span className="text-xs font-medium text-[var(--ink2)] tabular-nums">
-            {currentIndex + 1} / {sessionQueue.length}
-          </span>
+        <div role="group" aria-label="答题模式" className="flex gap-0.5 rounded-xl border bg-[var(--surface)] p-0.5">
+          <Button size="sm" variant={mode === 'tap' ? 'secondary' : 'ghost'} aria-pressed={mode === 'tap'} onClick={() => {
+            if (mode !== 'tap') clearAnswer()
+            setMode('tap')
+          }}><MousePointerClick /> 点按揭晓</Button>
+          <Button size="sm" variant={mode === 'type' ? 'secondary' : 'ghost'} aria-pressed={mode === 'type'} onClick={() => {
+            if (mode !== 'type') clearAnswer()
+            setMode('type')
+          }}><Keyboard /> 盲打校验</Button>
         </div>
-
         <div className="flex items-center gap-1.5">
-          <div className="inline-flex rounded-xl border border-[var(--line)] bg-[var(--surface)] p-0.5">
-            <button
-              type="button"
-              onClick={() => setInputMode('tap')}
-              className={cn(
-                'inline-flex items-center gap-1 rounded-lg px-2.5 py-1 text-xs font-medium cursor-pointer',
-                inputMode === 'tap'
-                  ? 'bg-[var(--accent)] text-[#fffdf9]'
-                  : 'text-[var(--ink2)]'
-              )}
-            >
-              <MousePointerClick className="h-3.5 w-3.5" /> 点按揭晓
-            </button>
-            <button
-              type="button"
-              onClick={() => setInputMode('type')}
-              className={cn(
-                'inline-flex items-center gap-1 rounded-lg px-2.5 py-1 text-xs font-medium cursor-pointer',
-                inputMode === 'type'
-                  ? 'bg-[var(--method)] text-[#fffdf9]'
-                  : 'text-[var(--ink2)]'
-              )}
-            >
-              <Keyboard className="h-3.5 w-3.5" /> 盲打校验
-            </button>
-          </div>
-
-          <Button
-            size="sm"
-            variant="ghost"
-            disabled={undoStack.length === 0}
-            onClick={handleUndo}
-            title="撤销上一张评分"
-          >
-            <RotateCcw className="h-3.5 w-3.5" /> 撤销
-          </Button>
+          <span className="text-xs tabular-nums text-[var(--ink2)]">{Math.min(index + 1, queue.length)} / {queue.length}</span>
+          <Button size="sm" variant="ghost" disabled={history.length === 0} onClick={undo}><RotateCcw /> 撤销</Button>
         </div>
       </div>
+      <Progress value={(index / queue.length) * 100} aria-label="本轮背诵进度" />
 
-      <Progress value={pct} />
-
-      <AnimatePresence mode="wait">
-        <motion.div
-          key={currentCard.id + '-' + currentIndex}
-          initial={{ opacity: 0, y: 10 }}
-          animate={{ opacity: 1, y: 0 }}
-          exit={{ opacity: 0, y: -8 }}
-          transition={{ duration: 0.16 }}
-        >
-          <Card>
-            <CardHeader className="border-b border-[var(--line)] bg-[var(--surface2)]/40">
-              <div className="flex items-center justify-between gap-2">
+      {card ? (
+        <Card key={`${index}-${card.id}`}>
+          <CardHeader className="space-y-2 border-b border-[var(--line)] bg-[var(--surface2)]/35">
+            <div className="flex items-center justify-between gap-2">
+              <h3 className="text-sm font-semibold">{card.title}</h3>
+              <Button size="sm" variant="ghost" aria-label="收藏闪卡" aria-pressed={starred} onClick={() => toggleStar(card.id)}>
+                <Bookmark className={cn(starred && 'fill-[var(--warn)] text-[var(--warn)]')} />
+              </Button>
+            </div>
+            <p className="whitespace-pre-line text-sm leading-relaxed text-[var(--ink2)]">{card.promptZh}</p>
+          </CardHeader>
+          <CardContent className="space-y-3.5">
+            <div className="english-quote font-english reading-prose rounded-r-md bg-[var(--bg)]/45">
+              {parts.map((part, position) => {
+                if (part.type === 'text') return <span key={position}>{part.value}</span>
+                return mode === 'tap' ? (
+                  <InlinePhrase key={position} text={part.answer} selfTest revealed={revealed[part.index]} onToggle={() => toggleBlank(part.index)} />
+                ) : (
+                  <span key={position} className="rounded-sm bg-[var(--surface2)] px-1 text-xs font-semibold text-[var(--ink2)]">[{part.index + 1}]</span>
+                )
+              })}
+            </div>
+            {mode === 'type' && blanks.map(({ index: blank, answer }) => (
+              <div key={blank} className="space-y-1.5">
                 <div className="flex items-center gap-2">
-                  <Badge variant={currentCard.isSpelling ? 'method' : 'accent'}>
-                    {DECK_LABELS[currentCard.deck].title}
-                  </Badge>
-                  <span className="text-xs font-semibold text-[var(--ink)]">{currentCard.title}</span>
-                </div>
-                <button
-                  type="button"
-                  onClick={() => toggleStar(currentCard.id)}
-                  className="p-1 text-[var(--ink3)] hover:text-[var(--warn)] cursor-pointer"
-                  aria-label="收藏闪卡"
-                >
-                  <Bookmark
-                    className={cn(
-                      'h-4 w-4',
-                      starredIds.includes(currentCard.id) && 'fill-[var(--warn)] text-[var(--warn)]'
-                    )}
+                  <label htmlFor={`recite-blank-${blank}`} className="text-xs font-semibold text-[var(--ink2)]">[{blank + 1}]</label>
+                  <Input
+                    id={`recite-blank-${blank}`}
+                    aria-label={`第 ${blank + 1} 空`}
+                    className="font-english"
+                    value={typed[blank] ?? ''}
+                    spellCheck={false}
+                    autoCorrect="off"
+                    autoCapitalize="off"
+                    autoComplete="off"
+                    onChange={(event) => {
+                      setTyped({ ...typed, [blank]: event.target.value })
+                      setRevealed({ ...revealed, [blank]: false })
+                    }}
+                    onKeyDown={(event) => {
+                      if (event.key === 'Enter' && !event.nativeEvent.isComposing) setRevealed({ ...revealed, [blank]: true })
+                    }}
                   />
-                </button>
+                  <Button size="sm" variant="outline" onClick={() => toggleBlank(blank)}>{revealed[blank] ? '重遮' : '核对'}</Button>
+                </div>
+                {revealed[blank] && <SpellingFeedback value={typed[blank] ?? ''} answer={answer} />}
               </div>
-              <p className="mt-2 text-sm text-[var(--ink2)] leading-relaxed">
-                💡 {currentCard.promptZh}
-              </p>
-            </CardHeader>
-
-            <CardContent className="space-y-4">
-              {inputMode === 'tap' ? (
-                <div className="reading-prose rounded-xl border border-[var(--line)] bg-[var(--bg)]/55 p-4 text-[var(--ink)]">
-                  {clozeParts.map((part, i) => {
-                    if (part.type === 'text') return <span key={i}>{part.value}</span>
-                    const shown = showAll || revealedBlanks[part.index]
-                    return (
-                      <button
-                        key={i}
-                        type="button"
-                        onClick={() =>
-                          setRevealedBlanks((r) => ({ ...r, [part.index]: !r[part.index] }))
-                        }
-                        className={cn(
-                          'mx-1 inline-flex items-center rounded-lg px-2 py-0.5 font-medium transition-all cursor-pointer',
-                          shown
-                            ? 'bg-[var(--ok-soft)] text-[var(--ok)] border border-[var(--ok)]/30'
-                            : 'border border-dashed border-[var(--ink3)]/65 bg-[var(--surface2)] text-transparent select-none hover:border-[var(--accent)]'
-                        )}
-                      >
-                        {part.answer}
-                      </button>
-                    )
-                  })}
-                </div>
-              ) : (
-                <div className="space-y-3">
-                  <div className="reading-prose rounded-xl border border-[var(--line)] bg-[var(--bg)]/55 p-4 text-[var(--ink)]">
-                    {clozeParts.map((part, i) =>
-                      part.type === 'text' ? (
-                        <span key={i}>{part.value}</span>
-                      ) : (
-                        <span
-                          key={i}
-                          className="mx-1 inline-block rounded-md bg-[var(--method-soft)] px-2 py-0.5 text-xs font-semibold text-[var(--method-ink)]"
-                        >
-                          [{part.index + 1}]
-                        </span>
-                      )
-                    )}
-                  </div>
-
-                  <div className="space-y-2.5">
-                    {blankParts.map((blank) => {
-                      const val = typedInputs[blank.index] || ''
-                      const checked = showAll || revealedBlanks[blank.index]
-                      const diff = checked ? checkSpelling(val, blank.answer) : null
-                      return (
-                        <div key={blank.index} className="space-y-1.5">
-                          <div className="flex items-center gap-2">
-                            <span className="text-xs font-mono font-semibold text-[var(--ink3)] w-6">
-                              #{blank.index + 1}
-                            </span>
-                            <Input
-                              value={val}
-                              spellCheck={false}
-                              autoCapitalize="off"
-                              autoCorrect="off"
-                              autoComplete="off"
-                              placeholder="关闭拼写提示盲打填入..."
-                              onChange={(e) =>
-                                setTypedInputs((t) => ({ ...t, [blank.index]: e.target.value }))
-                              }
-                              onKeyDown={(e) => {
-                                if (e.key === 'Enter') {
-                                  setRevealedBlanks((r) => ({ ...r, [blank.index]: true }))
-                                }
-                              }}
-                              className="font-mono text-sm"
-                            />
-                            <Button
-                              size="sm"
-                              variant="outline"
-                              onClick={() =>
-                                setRevealedBlanks((r) => ({ ...r, [blank.index]: !r[blank.index] }))
-                              }
-                            >
-                              核对
-                            </Button>
-                          </div>
-
-                          {diff && (
-                            <div
-                              className={cn(
-                                'ml-8 rounded-lg px-3 py-1.5 text-xs font-mono flex flex-wrap items-center justify-between gap-2',
-                                diff.exact
-                                  ? 'bg-[var(--ok-soft)] text-[var(--ok)]'
-                                  : 'bg-[var(--danger-soft)]/70 text-[var(--ink)]'
-                              )}
-                            >
-                              <div>
-                                {diff.exact ? (
-                                  <span>✓ 完全正确：{diff.normalizedTarget}</span>
-                                ) : (
-                                  <span>
-                                    标准：{diff.normalizedTarget} ｜ 对照：
-                                    {diff.tokens.map((tk, idx) => (
-                                      <span
-                                        key={idx}
-                                        className={cn(
-                                          tk.status === 'match' && 'text-[var(--ok)]',
-                                          tk.status === 'missing' &&
-                                            'bg-[var(--warn-soft)] text-[var(--warn)] underline font-bold',
-                                          tk.status === 'extra' &&
-                                            'bg-[var(--danger-soft)] text-[var(--danger)] line-through font-bold'
-                                        )}
-                                      >
-                                        {tk.char}
-                                      </span>
-                                    ))}
-                                  </span>
-                                )}
-                              </div>
-                              {!diff.exact && (
-                                <span className="text-[11px] text-[var(--ink3)]">
-                                  匹配度 {diff.accuracy}%
-                                </span>
-                              )}
-                            </div>
-                          )}
-                        </div>
-                      )
-                    })}
-                  </div>
-                </div>
-              )}
-
-              {allRevealed && (
-                <div className="rounded-xl border border-[var(--trap)]/25 bg-[var(--trap-soft)]/50 px-3.5 py-2.5 text-xs text-[var(--ink2)]">
-                  <span className="font-semibold text-[var(--trap)]">排雷提示：</span>
-                  {currentCard.hint}
-                </div>
-              )}
-            </CardContent>
-
-            <CardFooter className="flex-col items-stretch gap-3 sm:flex-row sm:items-center sm:justify-between">
-              {currentCard.sourceCardId ? (
-                <Button
-                  size="sm"
-                  variant="ghost"
-                  onClick={() => onOpenQuickCard(currentCard.sourceCardId!)}
-                >
-                  <BookOpen className="h-3.5 w-3.5" /> 回看模具 {currentCard.sourceCardId}
-                </Button>
-              ) : (
-                <span className="text-xs text-[var(--ink3)]">快捷键：Space 显示答案 · 1/2/3 评分</span>
-              )}
-
-              {!allRevealed ? (
-                <Button onClick={handleRevealAll} className="sm:min-w-36">
-                  <Eye className="h-4 w-4" /> 显示全部答案
-                </Button>
-              ) : (
-                <div className="grid grid-cols-3 gap-2 w-full sm:w-auto">
-                  <Button
-                    variant="outline"
-                    className="border-[var(--danger)]/40 text-[var(--danger)] hover:bg-[var(--danger-soft)] flex-col h-auto py-1.5 gap-0"
-                    onClick={() => handleRate('again')}
-                  >
-                    <span className="text-xs font-bold">1 · 不会</span>
-                    <span className="text-[10px] opacity-80">{intervalMap?.again.label}</span>
+            ))}
+            {allRevealed && <p className="border-l-2 border-[var(--line)] pl-3 text-xs leading-relaxed text-[var(--ink2)]">{card.hint}</p>}
+          </CardContent>
+          <CardFooter className="flex-wrap gap-2">
+            {sourceId && <Button size="sm" variant="ghost" onClick={() => onOpenQuickCard(sourceId)}><BookOpen /> 回看模具</Button>}
+            {allRevealed ? (
+              <div className="ml-auto grid grid-cols-3 gap-1.5">
+                {RATINGS.map(({ key, label, variant }) => (
+                  <Button key={key} variant={variant} className="h-auto flex-col gap-0 px-2 py-1.5" onClick={() => rate(key)}>
+                    <span>{label}</span><span className="text-[10px] opacity-80">{intervals?.[key].label}</span>
                   </Button>
-                  <Button
-                    variant="outline"
-                    className="border-[var(--warn)]/40 text-[var(--warn)] hover:bg-[var(--warn-soft)] flex-col h-auto py-1.5 gap-0"
-                    onClick={() => handleRate('hard')}
-                  >
-                    <span className="text-xs font-bold">2 · 费力想起</span>
-                    <span className="text-[10px] opacity-80">{intervalMap?.hard.label}</span>
-                  </Button>
-                  <Button
-                    variant="success"
-                    className="flex-col h-auto py-1.5 gap-0"
-                    onClick={() => handleRate('good')}
-                  >
-                    <span className="text-xs font-bold">3 · 会了</span>
-                    <span className="text-[10px] opacity-90">{intervalMap?.good.label}</span>
-                  </Button>
-                </div>
-              )}
-            </CardFooter>
-          </Card>
-        </motion.div>
-      </AnimatePresence>
+                ))}
+              </div>
+            ) : (
+              <Button className="ml-auto" onClick={revealAll}><Eye /> 显示全部答案</Button>
+            )}
+          </CardFooter>
+        </Card>
+      ) : (
+        <Card>
+          <CardContent className="space-y-4 py-6">
+            <h3 className="flex items-center gap-2 font-editorial text-lg font-bold"><CheckCircle2 className="h-5 w-5 text-[var(--ok)]" /> 本轮 {session.cards.length} 题已完成</h3>
+            <div className="flex flex-wrap gap-2">
+              {onHandbook && <Button variant="secondary" onClick={onHandbook}><ArrowLeft /> 返回手册</Button>}
+              <Button variant="outline" onClick={onLobby}>返回背诵大厅</Button>
+              <Button onClick={() => {
+                setQueue(session.cards)
+                setHistory([])
+                setMode(session.mode)
+                clearAnswer()
+              }}>再来一轮</Button>
+              <Button variant="outline" onClick={onExams}>去真题库对照</Button>
+            </div>
+          </CardContent>
+        </Card>
+      )}
+      {card && <p className="text-xs text-[var(--ink2)]"><kbd className="font-mono">Space</kbd> 全显 · <kbd className="font-mono">1 / 2 / 3</kbd> 评分</p>}
+    </div>
+  )
+}
+
+function SpellingFeedback({ value, answer }: { value: string; answer: string }) {
+  const diff = checkSpelling(value, answer)
+  return (
+    <div role="status" className={cn('ml-6 rounded-lg px-2.5 py-1.5 text-xs', diff.exact ? 'bg-[var(--ok-soft)]' : 'bg-[var(--surface2)]')}>
+      <span>{diff.exact ? '正确' : '标准答案'} </span><span className="font-english">{answer}</span>
+      {!diff.exact && <div className="whitespace-pre-wrap font-mono">{diff.tokens.map((token, index) => (
+        <span key={index} className={cn(
+          token.status === 'missing' && 'font-bold text-[var(--warn)] underline',
+          token.status === 'extra' && 'font-bold text-[var(--danger)] line-through',
+        )}>{token.char}</span>
+      ))}</div>}
     </div>
   )
 }

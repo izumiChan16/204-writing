@@ -1,64 +1,3 @@
-export type ErrorCategoryTag =
-  | '[骨架/谓语]'
-  | '[主谓/单复数]'
-  | '[时态/语态]'
-  | '[冠词]'
-  | '[介词/搭配]'
-  | '[词性]'
-  | '[中式语序]'
-  | '[拼写/标点]'
-
-export interface ErrorCategoryMeta {
-  tag: ErrorCategoryTag
-  label: string
-  commonPitfalls: string
-  mnemonic: string
-}
-
-export interface GrammarErrorItem {
-  id: string
-  dateLabel: string
-  sourceTitle: string
-  tag: ErrorCategoryTag
-  wrongSentence: string
-  hint: string
-  correctSentence: string
-  rule: string
-  clearedInDraft2: boolean
-}
-
-export interface ErrorCategoryStat {
-  tag: ErrorCategoryTag
-  label: string
-  total: number
-  uncleared: number
-}
-
-export interface WhitelistEntry {
-  id: string
-  label: string
-  content: string
-}
-
-export interface WhitelistSection {
-  title: string
-  entries: WhitelistEntry[]
-}
-
-export interface WhitelistDay {
-  dayLabel: string
-  title: string
-  sections: WhitelistSection[]
-}
-
-export interface ErrorsGeneratedData {
-  syncedAt: string
-  categories: ErrorCategoryMeta[]
-  categoryStats: ErrorCategoryStat[]
-  items: GrammarErrorItem[]
-  whitelistDays: WhitelistDay[]
-}
-
 export interface SprintDayItem {
   day: number
   dayLabel: string
@@ -146,6 +85,15 @@ export interface HandbookSegment {
   maskable?: boolean
 }
 
+export type AngleSlotKey = '句2 特质' | '句3 赋能' | '插件B 升级' | '插件A / 尾段'
+
+export interface AngleMemoryRow {
+  slot: AngleSlotKey
+  zhCue: string
+  enPhrase: string
+  tip?: string
+}
+
 export interface HandbookCard {
   id: string
   part: 'partB' | 'partA'
@@ -157,17 +105,19 @@ export interface HandbookCard {
   segments: HandbookSegment[]
   benchmarkTitle?: string
   benchmarkEssay?: string[]
+  topics?: string[]
+  angleRows?: AngleMemoryRow[]
+  benchmarkItems?: Array<{ tag: string; text: string }>
   pitfallNotes: string[]
   relatedAngles?: string[]
-  deckRef?: string
 }
 
-export type FlashcardDeckId =
-  | 'partB-intro'
-  | 'partB-body'
-  | 'partB-angles'
-  | 'partA-core'
-  | 'spelling'
+export type FlashcardDeckId = 'drills-partB' | 'drills-partA' | 'templates' | 'spelling'
+export type FlashcardAngleId = 'B-A-01' | 'B-A-02' | 'B-A-03' | 'B-A-04' | 'B-A-05'
+export type FlashcardSubGroup =
+  | 'b-g1' | 'b-g2' | 'b-g3' | 'b-g4'
+  | 'a-g1' | 'a-g2' | 'a-g3'
+  | 'b-intro' | 'b-body' | 'a-shell'
 
 export interface FlashcardItem {
   id: string
@@ -177,17 +127,11 @@ export interface FlashcardItem {
   template: string
   hint: string
   sourceCardId?: string
+  sourceCardIds?: string[]
+  subGroup?: FlashcardSubGroup
+  subGroupLabel?: string
+  angleId?: FlashcardAngleId
   isSpelling?: boolean
-}
-
-export interface JudgeDrillItem {
-  id: string
-  category: '审题/数据' | '语法骨架' | '搭配/词性' | '格式/文风'
-  statement: string
-  isCorrect: boolean
-  highlightPhrase: string
-  explanation: string
-  relatedCardId: string
 }
 
 export interface ExamChartData {

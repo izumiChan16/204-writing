@@ -1,20 +1,21 @@
 import { useMemo, useState } from 'react'
-import { Search, BookOpen, AlertTriangle, FileText, ShieldCheck, ArrowRight } from 'lucide-react'
+import { Search, BookOpen, FileText, Layers, ArrowRight } from 'lucide-react'
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogCloseButton } from '@/components/ui/dialog'
 import { Input } from '@/components/ui/input'
 import { Badge } from '@/components/ui/badge'
 import { HANDBOOK_CARDS } from '@/data/handbook-cards'
-import { STUDY_NOTES } from '@/data/study-notes'
-import { ERRORS_DATA, EXAMS_DATA } from '@/data/content'
+import { EXAM_SELF_CHECK, STUDY_NOTES } from '@/data/study-notes'
+import { EXAMS_DATA } from '@/data/content'
+import { SPECIALTY_FLASHCARDS } from '@/data/flashcards'
 import { cn } from '@/lib/utils'
-import type { TabKey } from '@/lib/useHashRoute'
+import type { Navigate } from '@/lib/useHashRoute'
 
-type SearchScope = 'all' | 'handbook' | 'notes' | 'errors' | 'exams' | 'whitelist'
+type SearchScope = 'all' | 'handbook' | 'drills' | 'notes' | 'exams'
 
 interface QuickSearchDialogProps {
   open: boolean
   onOpenChange: (open: boolean) => void
-  onNavigate: (tab: TabKey, param?: string, query?: Record<string, string>) => void
+  onNavigate: Navigate
   onOpenQuickCard: (cardId: string) => void
 }
 
@@ -42,7 +43,9 @@ export function QuickSearchDialog({
 
     if (scope === 'all' || scope === 'handbook') {
       for (const card of HANDBOOK_CARDS) {
-        const hay = `${card.id} ${card.title} ${card.summary} ${card.segments.map((s) => s.text).join(' ')} ${card.pitfallNotes.join(' ')}`.toLowerCase()
+        const hay = [card.id, card.title, card.summary, ...card.segments.map((s) => s.text), ...card.pitfallNotes,
+          ...(card.topics ?? []), ...(card.angleRows ?? []).map((row) => row.zhCue),
+        ].join(' ').replace(/`/g, '').toLowerCase()
         if (!q || hay.includes(q)) {
           results.push({
             id: `hb-${card.id}`,
@@ -60,15 +63,15 @@ export function QuickSearchDialog({
     }
 
     if (scope === 'all' || scope === 'notes') {
-      for (const note of STUDY_NOTES) {
+      for (const note of [EXAM_SELF_CHECK, ...STUDY_NOTES]) {
         const hay = `${note.title} ${note.category} ${note.summary} ${note.points
           .map((p) => `${p.label || ''} ${p.content}`)
-          .join(' ')} ${(note.examples || []).join(' ')}`.toLowerCase()
+          .join(' ')} ${(note.examples || []).join(' ')}`.replace(/`/g, '').toLowerCase()
         if (!q || hay.includes(q)) {
           results.push({
             id: `nt-${note.id}`,
             scope: 'notes',
-            badge: `心得 · ${note.category}`,
+            badge: note.category,
             title: note.title,
             snippet: note.summary,
             onSelect: () => {
@@ -99,63 +102,40 @@ export function QuickSearchDialog({
       }
     }
 
-    if ((scope === 'all' && q.length >= 1) || scope === 'errors') {
-      for (const err of ERRORS_DATA.items) {
-        const hay = `${err.sourceTitle} ${err.tag} ${err.wrongSentence} ${err.hint} ${err.correctSentence} ${err.rule}`.toLowerCase()
+    if (scope === 'drills' || (scope === 'all' && q)) {
+      for (const card of SPECIALTY_FLASHCARDS) {
+        const answer = card.template.replace(/[{}]/g, '')
+        const hay = `${card.id} ${card.title} ${card.subGroupLabel} ${card.promptZh} ${answer} ${card.hint}`.toLowerCase()
         if (!q || hay.includes(q)) {
           results.push({
-            id: err.id,
-            scope: 'errors',
-            badge: `${err.tag}`,
-            title: err.correctSentence,
-            snippet: `原错句：${err.wrongSentence} ｜ ${err.rule}`,
+            id: card.id,
+            scope: 'drills',
+            badge: card.deck === 'drills-partB' ? '大作文专项' : '小作文专项',
+            title: card.title,
+            snippet: card.promptZh,
             onSelect: () => {
               onOpenChange(false)
-              onNavigate('drill', undefined, { tab: 'errors', tag: err.tag, q: q || err.sourceTitle })
+              onNavigate('recite', undefined, { flashcard: card.id, autostart: '1' })
             },
           })
         }
       }
     }
 
-    if ((scope === 'all' && q.length >= 1) || scope === 'whitelist') {
-      for (const day of ERRORS_DATA.whitelistDays) {
-        for (const sec of day.sections) {
-          for (const ent of sec.entries) {
-            const hay = `${day.title} ${sec.title} ${ent.label} ${ent.content}`.toLowerCase()
-            if (!q || hay.includes(q)) {
-              results.push({
-                id: ent.id,
-                scope: 'whitelist',
-                badge: `${day.dayLabel} · 白名单`,
-                title: ent.label || sec.title,
-                snippet: ent.content.replace(/`/g, ''),
-                onSelect: () => {
-                  onOpenChange(false)
-                  onNavigate('study', undefined, { sub: 'whitelist' })
-                },
-              })
-            }
-          }
-        }
-      }
-    }
-
-    return results.slice(0, 30)
+    return scope === 'all' && !q ? results.slice(0, 30) : results
   }, [query, scope, onNavigate, onOpenChange, onOpenQuickCard])
 
   const scopes: Array<{ key: SearchScope; label: string }> = [
     { key: 'all', label: '全部' },
-    { key: 'handbook', label: '模具与抽屉' },
-    { key: 'notes', label: '心得手记' },
+    { key: 'handbook', label: '模具与视角' },
+    { key: 'drills', label: '40+30语料' },
+    { key: 'notes', label: '实用手记' },
     { key: 'exams', label: '17年真题' },
-    { key: 'errors', label: '个人踩坑' },
-    { key: 'whitelist', label: '白名单' },
   ]
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="p-0">
+      <DialogContent className="p-0" aria-describedby={undefined}>
         <DialogHeader className="py-2.5">
           <div className="flex items-center gap-2 flex-1">
             <Search className="h-4 w-4 text-[var(--ink3)] shrink-0" />
@@ -163,7 +143,8 @@ export function QuickSearchDialog({
               autoFocus
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              placeholder="搜模具卡（如 B-M-00）、年份（2025）、错词（prompt / account for）..."
+              aria-label="搜索关键词"
+              placeholder="搜模具、语料、手记或真题年份"
               className="border-0 bg-transparent px-0 focus-visible:ring-0 shadow-none"
             />
           </div>
@@ -177,6 +158,7 @@ export function QuickSearchDialog({
               key={s.key}
               type="button"
               onClick={() => setScope(s.key)}
+              aria-pressed={scope === s.key}
               className={cn(
                 'rounded-full px-2.5 py-0.5 text-xs font-medium transition-colors cursor-pointer',
                 scope === s.key
@@ -203,27 +185,18 @@ export function QuickSearchDialog({
                 className="flex w-full items-start justify-between gap-3 px-4 py-3 text-left hover:bg-[var(--surface2)]/55 transition-colors cursor-pointer"
               >
                 <div className="min-w-0 flex-1 space-y-1">
-                  <div className="flex items-center gap-2">
+                  <div className="flex min-w-0 items-center gap-2">
                     <Badge
-                      variant={
-                        hit.scope === 'handbook' || hit.scope === 'notes'
-                          ? 'method'
-                          : hit.scope === 'errors'
-                            ? 'danger'
-                            : hit.scope === 'whitelist'
-                              ? 'ok'
-                              : 'accent'
-                      }
+                      variant={hit.scope === 'handbook' || hit.scope === 'notes' ? 'method' : 'accent'}
                     >
                       {(hit.scope === 'handbook' || hit.scope === 'notes') && (
                         <BookOpen className="h-3 w-3" />
                       )}
-                      {hit.scope === 'errors' && <AlertTriangle className="h-3 w-3" />}
+                      {hit.scope === 'drills' && <Layers className="h-3 w-3" />}
                       {hit.scope === 'exams' && <FileText className="h-3 w-3" />}
-                      {hit.scope === 'whitelist' && <ShieldCheck className="h-3 w-3" />}
                       {hit.badge}
                     </Badge>
-                    <span className="truncate text-sm font-semibold text-[var(--ink)]">{hit.title}</span>
+                    <span className="min-w-0 truncate text-sm font-semibold text-[var(--ink)]">{hit.title}</span>
                   </div>
                   <p className="line-clamp-2 text-xs text-[var(--ink2)]">{hit.snippet}</p>
                 </div>

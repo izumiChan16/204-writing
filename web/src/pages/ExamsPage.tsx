@@ -284,7 +284,7 @@ function ExamDetailWorkspace({
                 <CardHeader className="border-b border-[var(--line)] bg-[var(--accent-soft)]/50">
                   <div className="flex items-center justify-between gap-2">
                     <Badge variant="accent">{exam.partA.functionType}</Badge>
-                    <span className="text-xs font-mono text-[var(--accent-ink)]">
+                    <span className="text-xs font-english text-[var(--accent-ink)]">
                       署名：{exam.partA.model.signature}
                     </span>
                   </div>
@@ -541,7 +541,7 @@ function ModelEssayCard({
             <span className="colorify-data">橙=数据/格式</span>
             {selfTestMold && (
               <span className="text-[var(--accent-ink)] font-medium ml-1">
-                （点击灰色胶囊可逐个揭晓）
+                点击填空可逐个揭晓
               </span>
             )}
           </div>
@@ -590,7 +590,7 @@ function ModelEssayCard({
                     }}
                   />
                 ) : (
-                  <p className="reading-prose whitespace-pre-line text-[var(--ink)]">
+                  <p className="font-english reading-prose whitespace-pre-line text-[var(--ink)]">
                     {rawParagraph}
                   </p>
                 )}

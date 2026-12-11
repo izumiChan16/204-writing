@@ -46,8 +46,8 @@ export const STUDY_NOTES: StudyNoteItem[] = [
       },
     ],
     examples: [
-      'Getting a job remained the main path, though its share declined from 68.1% in 2013 to 60.7% in 2018.',
-      'Yet such community facilities and organized programs remain relatively scarce in many neighborhoods.',
+      'Getting a job `remained the main path`, though its share declined from 68.1% in 2013 to 60.7% in 2018.',
+      'Yet such community facilities and organized programs `remain relatively scarce` in many neighborhoods.',
     ],
   },
   {
@@ -72,7 +72,7 @@ export const STUDY_NOTES: StudyNoteItem[] = [
       },
     ],
     examples: [
-      'Meanwhile, the share pursuing further education rose steadily from 26.3% to 34.0%, while the proportion starting their own businesses doubled from 1.3% to 2.6%.',
+      'Meanwhile, `the share pursuing further education` rose steadily from 26.3% to 34.0%, while `the proportion starting their own businesses` doubled from 1.3% to 2.6%.',
     ],
   },
   {
@@ -142,8 +142,8 @@ export const STUDY_NOTES: StudyNoteItem[] = [
       },
     ],
     examples: [
-      'The meeting will be held online via Zoom from 2:00 p.m. to 4:00 p.m. this Sunday. It will feature group discussions on campus life, along with a brief question-and-answer session.',
-      'The charity sale will be held on the school playground at 9:00 a.m. this Saturday. It will feature second-hand books and handicrafts, along with homemade snacks.',
+      'The meeting will be held `online via Zoom` `from 2:00 p.m. to 4:00 p.m.` this Sunday. It will feature group discussions on campus life, along with a brief question-and-answer session.',
+      'The charity sale will be held `on the school playground` `at 9:00 a.m.` this Saturday. It will feature second-hand books and handicrafts, along with homemade snacks.',
     ],
   },
   {
@@ -170,8 +170,8 @@ export const STUDY_NOTES: StudyNoteItem[] = [
       },
     ],
     examples: [
-      'This enables ordinary residents to access scientific health knowledge and prevent common diseases more effectively in daily life.',
-      'Knowing your strong interest in Chinese history and food, I would love for you to visit China whenever it is convenient for you. I would be delighted to show you around famous landmarks and share authentic local dishes with you.',
+      'This enables ordinary residents to access scientific health knowledge and `prevent common diseases` more effectively in daily life.',
+      'Knowing your strong interest in Chinese history and food, I would love for you to `visit China` whenever it is convenient for you. I would be delighted to `show you around` famous landmarks and share authentic local dishes with you.',
     ],
   },
   {
@@ -198,8 +198,8 @@ export const STUDY_NOTES: StudyNoteItem[] = [
       },
     ],
     examples: [
-      'First, you can read widely in both Chinese and English, which helps you notice natural expressions rather than translating word for word.',
-      'First, I suggest extending opening hours on weekends, which helps students study more efficiently.',
+      'First, `you can read widely` in both Chinese and English, `which helps you` notice natural expressions rather than translating word for word.',
+      'First, `I suggest extending` opening hours on weekends, which helps students study more efficiently.',
     ],
   },
   {
@@ -231,8 +231,8 @@ export const STUDY_NOTES: StudyNoteItem[] = [
       },
     ],
     examples: [
-      'Beyond that, digital services such as smart healthcare and online public services rely heavily on simple design and patient guidance. Yet such guidance remains relatively scarce among older adults.',
-      'Overall, this pattern is understandable in modern life, yet it is essential for consumers to strike a balance between enjoying holidays and spending wisely. With proper planning, people are likely to gain lasting benefits and enjoy a more meaningful life in the years ahead.',
+      'Beyond that, digital services such as smart healthcare and online public services `rely heavily on` simple design and patient guidance. Yet such guidance `remains relatively scarce` among older adults.',
+      'Overall, this pattern is understandable in modern life, yet it is essential for consumers to strike a balance between enjoying holidays and spending wisely. With proper planning, `people are likely to` gain lasting benefits and enjoy a more meaningful life in the years ahead.',
     ],
   },
   {
@@ -254,8 +254,8 @@ export const STUDY_NOTES: StudyNoteItem[] = [
       },
     ],
     examples: [
-      'This enables new urban residents to access quality educational and medical resources more effectively in cities.',
-      'This question is closely linked to students\' daily lives and allows both sides to share clear views on travel convenience and environmental protection.',
+      'This enables new urban residents to access `quality educational and medical resources` more effectively in cities.',
+      'This question is closely linked to students\' daily lives and allows both sides to share clear views on travel convenience and `environmental protection`.',
     ],
   },
   {
@@ -438,8 +438,8 @@ export const STUDY_NOTES: StudyNoteItem[] = [
       },
     ],
     examples: [
-      'Beyond that, faster mobile networks and affordable smartphones prompt ordinary residents to read and access news online more frequently.',
-      'Consequently, urban residents increasingly treat green travel as a responsible lifestyle rather than an inconvenient choice.',
+      'Beyond that, faster mobile networks and `affordable smartphones` prompt ordinary residents to read and access news online more frequently.',
+      'Consequently, urban residents `increasingly treat` `green travel` as a responsible lifestyle rather than an inconvenient choice.',
     ],
   },
   {
@@ -514,29 +514,30 @@ export const STUDY_NOTES: StudyNoteItem[] = [
       },
     ],
   },
-  {
-    id: 'note-self-check',
-    category: '考场操作与自检',
-    title: '交卷前 2 分钟 4 步自检（把一稿硬伤压到 ≤3 处）',
-    dayTag: 'Day 10',
-    summary: '顺着句意通读时大脑会自动把拼错的词脑补成对的，必须用机械步骤逐项排查。',
-    points: [
-      {
-        label: '第 1 步｜主谓单复数、冠词与 own',
-        content: '扫每句主语与动词是否一致（不可数/动名词配三单、`people` 必配 `are`、`that cater` 前先行词必复数）；用「能加三个吗」扫单数可数名词是否裸奔、`both / many / all` 后是否漏 `-s`；扫 `own` 前是否带 `their / one\'s`。',
-      },
-      {
-        label: '第 2 步｜时态与百分比 %',
-        content: '有过去年份的数据句是否全切一般过去时（防 `remain` 漏 `-ed`）；无过去年份是否统一现在时；每个百分比是否都带 `%`。',
-      },
-      {
-        label: '第 3 步｜高频动词铁搭',
-        content: '`tracks changes in`、`stand out for`、`rely heavily on`、`cater to`、`prompt sb. to do`、`treat + 动名词 + as + 复数一致`、`reply to`、`apply for`、`plan to divide` vs `suggest dividing`、`feel + adj.`。',
-      },
-      {
-        label: '第 4 步｜从最后一词倒着逐词扫拼写',
-        content: '从全文最后一个单词往前倒着看字母（断开语境防大脑脑补），专抓 `business / activities / sharper / improve / ambitious / governments / purposes / guidance`。',
-      },
-    ],
-  },
 ]
+
+export const EXAM_SELF_CHECK: StudyNoteItem = {
+  id: 'note-self-check',
+  category: '考场操作与自检',
+  title: '交卷前 2 分钟 4 步自检',
+  dayTag: 'Day 10',
+  summary: '逐项核对主谓与冠词、时态与百分号、动词搭配和拼写。',
+  points: [
+    {
+      label: '1. 主谓与冠词',
+      content: '扫主谓单复数、单数可数名词的冠词，以及 `own` 前的所有格。',
+    },
+    {
+      label: '2. 时态与百分号',
+      content: '过去年份的数据句用过去时，逐个核对 `%`。',
+    },
+    {
+      label: '3. 动词搭配',
+      content: '检查常漏的介词或动词形式，如 `stand out for`、`rely heavily on`、`reply to` 和 `suggest doing`。',
+    },
+    {
+      label: '4. 倒序查拼写',
+      content: '从最后一个词往前逐词扫字母，重点查 `business`、`activities` 和 `guidance`。',
+    },
+  ],
+}

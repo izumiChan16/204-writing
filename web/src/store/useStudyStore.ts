@@ -50,7 +50,7 @@ interface StudyStore extends PersistedStudyData {
   setErrorMastered: (id: string, mastered: boolean) => void
 
   rateFlashcard: (cardId: string, rating: FsrsRating) => FsrsCardState | undefined
-  restoreFlashcardState: (cardId: string, prevState: FsrsCardState | undefined) => void
+  restoreFlashcardState: (cardId: string, prevState: FsrsCardState | undefined, reviewDay?: string) => void
 
   recordJudgeAnswer: (drillId: string, isCorrect: boolean) => void
   saveDraftNote: (key: string, content: string) => void
@@ -180,7 +180,7 @@ export const useStudyStore = create<StudyStore>()(
           return prev
         },
 
-        restoreFlashcardState: (cardId, prevState) =>
+        restoreFlashcardState: (cardId, prevState, reviewDay) =>
           updateData((state) => {
             const copy = { ...state.fsrsCards }
             if (prevState) {
@@ -188,7 +188,15 @@ export const useStudyStore = create<StudyStore>()(
             } else {
               delete copy[cardId]
             }
-            return { fsrsCards: copy }
+            const activity = reviewDay ? state.dailyActivity[reviewDay] : undefined
+            if (!reviewDay || !activity?.reviews) return { fsrsCards: copy }
+            return {
+              fsrsCards: copy,
+              dailyActivity: {
+                ...state.dailyActivity,
+                [reviewDay]: { ...activity, reviews: activity.reviews - 1 },
+              },
+            }
           }),
 
         recordJudgeAnswer: (drillId, isCorrect) =>

@@ -1,107 +1,115 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState, type KeyboardEvent } from 'react'
 import { cn } from '@/lib/utils'
-import type { HandbookSegment, SegmentRole } from '@/types/content'
+import type { HandbookSegment } from '@/types/content'
 
-const ROLE_CLASS: Record<SegmentRole, string> = {
-  verb: 'colorify-verb',
-  chunk: 'colorify-chunk',
-  data: 'colorify-data',
-  trap: 'colorify-trap',
-  connector: 'colorify-connector',
+export async function copyText(text: string) {
+  if (!navigator.clipboard) return false
+  try {
+    await navigator.clipboard.writeText(text)
+    return true
+  } catch {
+    return false
+  }
+}
+
+interface InlinePhraseProps {
+  text: string
+  selfTest?: boolean
+  revealed?: boolean
+  onToggle?: () => void
+}
+
+export function InlinePhrase({ text, selfTest, revealed, onToggle }: InlinePhraseProps) {
+  const [copied, setCopied] = useState(false)
+  const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined)
+  useEffect(() => () => clearTimeout(timer.current), [])
+
+  const activate = async () => {
+    if (selfTest) {
+      onToggle?.()
+    } else if (await copyText(text)) {
+      setCopied(true)
+      clearTimeout(timer.current)
+      timer.current = setTimeout(() => setCopied(false), 900)
+    }
+  }
+
+  const onKeyDown = (event: KeyboardEvent<HTMLSpanElement>) => {
+    if (event.key === 'Enter' || event.key === ' ') {
+      event.preventDefault()
+      void activate()
+    }
+  }
+
+  const label = selfTest ? (revealed ? `重遮 ${text}` : '揭晓词块') : `${copied ? '已复制' : '复制'} ${text}`
+  return (
+    <span
+      role="button"
+      tabIndex={0}
+      aria-label={label}
+      aria-pressed={selfTest ? Boolean(revealed) : undefined}
+      title={label}
+      onClick={() => void activate()}
+      onKeyDown={onKeyDown}
+      className={cn('font-english inline-phrase', selfTest && !revealed && 'phrase-hidden',
+        ((selfTest && revealed) || (!selfTest && copied)) && 'phrase-revealed')}
+    >
+      {text}
+    </span>
+  )
 }
 
 interface ColorifiedSegmentsProps {
   segments: HandbookSegment[]
-  selfTest: boolean
-  revealedKeys: Record<number, boolean>
-  onToggleKey: (index: number) => void
+  selfTest?: boolean
+  revealedKeys?: Record<number, boolean>
+  onToggleKey?: (index: number) => void
 }
 
-export function ColorifiedSegments({
-  segments,
-  selfTest,
-  revealedKeys,
-  onToggleKey,
-}: ColorifiedSegmentsProps) {
+export function ColorifiedSegments({ segments, selfTest, revealedKeys, onToggleKey }: ColorifiedSegmentsProps) {
   return (
-    <div className="reading-prose whitespace-pre-line text-[var(--ink)]">
+    <div className="template-prose font-english reading-prose whitespace-pre-line">
       {segments.map((seg, idx) => {
-        const isMask = selfTest && seg.maskable && !revealedKeys[idx]
-        if (isMask) {
+        if (selfTest && seg.maskable) {
+          const text = seg.text.trim()
           return (
-            <button
-              key={idx}
-              type="button"
-              onClick={() => onToggleKey(idx)}
-              className="mx-0.5 inline-flex items-center rounded-md border border-dashed border-[var(--ink3)]/60 bg-[var(--surface2)] px-2 py-0.5 text-[0.9em] font-medium text-transparent select-none transition-colors hover:border-[var(--accent)] hover:bg-[var(--accent-soft)]/50 cursor-pointer"
-              title="点击揭晓"
-            >
-              <span className="pointer-events-none">{seg.text}</span>
-            </button>
-          )
-        }
-        if (seg.role) {
-          return (
-            <span
-              key={idx}
-              onClick={() => {
-                if (selfTest && seg.maskable) onToggleKey(idx)
-              }}
-              className={cn(
-                ROLE_CLASS[seg.role],
-                selfTest && seg.maskable && 'cursor-pointer ring-1 ring-inset ring-[var(--accent)]/30'
-              )}
-            >
-              {seg.text}
+            <span key={idx}>
+              {seg.text.match(/^\s*/)?.[0]}
+              <InlinePhrase text={text} selfTest revealed={revealedKeys?.[idx]} onToggle={() => onToggleKey?.(idx)} />
+              {seg.text.match(/\s*$/)?.[0]}
             </span>
           )
         }
-        return <span key={idx}>{seg.text}</span>
+        if (seg.role) return <span key={idx} className={`colorify-${seg.role}`}>{seg.text}</span>
+        return (
+          <span key={idx}>
+            {seg.text.split(/(?:^|\n)[ \t]*【([^】\n]+)】\s*/).map((piece, part) => (
+              part % 2 ? <span key={part} className="template-label">{piece}</span> : piece
+            ))}
+          </span>
+        )
       })}
     </div>
   )
 }
 
-interface InlineBacktickTextProps {
-  text: string
-  selfTest?: boolean
+export function InlineBacktickText({ text, selfTest = false }: { text: string; selfTest?: boolean }) {
+  return <BacktickPhrases key={`${selfTest}-${text}`} text={text} selfTest={selfTest} />
 }
 
-export function InlineBacktickText({ text, selfTest = false }: InlineBacktickTextProps) {
+function BacktickPhrases({ text, selfTest }: { text: string; selfTest: boolean }) {
   const [revealed, setRevealed] = useState<Record<number, boolean>>({})
-  const parts = text.split(/(`[^`]+`)/g)
-
   return (
-    <span>
-      {parts.map((part, idx) => {
-        if (part.startsWith('`') && part.endsWith('`') && part.length >= 2) {
-          const phrase = part.slice(1, -1)
-          const hidden = selfTest && !revealed[idx]
-          return (
-            <button
-              key={idx}
-              type="button"
-              onClick={() => {
-                if (selfTest) {
-                  setRevealed((r) => ({ ...r, [idx]: !r[idx] }))
-                } else if (navigator.clipboard) {
-                  navigator.clipboard.writeText(phrase).catch(() => {})
-                }
-              }}
-              title={selfTest ? '点击揭晓' : '点击复制短语'}
-              className={cn(
-                'mx-0.5 inline-block rounded-md px-1.5 py-0.5 font-mono text-[0.88em] transition-all cursor-pointer',
-                hidden
-                  ? 'border border-dashed border-[var(--ink3)]/60 bg-[var(--surface2)] text-transparent select-none'
-                  : 'bg-[var(--method-soft)] text-[var(--method-ink)] hover:opacity-85'
-              )}
-            >
-              {phrase}
-            </button>
-          )
-        }
-        return <span key={idx}>{part}</span>
-      })}
-    </span>
+    <>
+      {text.replace(/\*\*([^*]+)\*\*/g, '$1').split(/`([^`]+)`/g).map((part, index) => index % 2 ? (
+        <InlinePhrase
+          key={index}
+          text={part}
+          selfTest={selfTest}
+          revealed={revealed[index]}
+          onToggle={() => setRevealed((current) => ({ ...current, [index]: !current[index] }))}
+        />
+      ) : part)}
+    </>
   )
 }

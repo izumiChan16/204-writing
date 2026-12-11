@@ -96,6 +96,69 @@ html[data-fs="130"] {
   font-family: "Songti SC", "Noto Serif SC", "Source Han Serif SC", "STSong", Georgia, serif;
 }
 
+.font-english {
+  font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+  line-height: 1.72;
+  text-align: left;
+}
+
+.english-quote {
+  border-left: 3px solid color-mix(in srgb, var(--method) 36%, var(--line));
+  background: var(--surface);
+  padding: 0.65rem 0.9rem;
+  overflow-wrap: anywhere;
+  white-space: pre-line;
+}
+
+.template-label {
+  display: block;
+  margin: 0.8rem 0 0.25rem;
+  line-height: 1.4;
+  color: var(--ink2);
+  font-size: 0.8em;
+  font-weight: 700;
+}
+
+.template-prose > :first-child > .template-label:first-child { margin-top: 0; }
+
+.inline-phrase {
+  display: inline;
+  border: 1px solid transparent;
+  border-bottom: 1.5px solid color-mix(in srgb, var(--method) 40%, transparent);
+  border-radius: 4px;
+  padding: 1px 0.25rem;
+  background-color: color-mix(in srgb, var(--surface2) 75%, transparent);
+  color: var(--ink);
+  font-weight: 600;
+  cursor: pointer;
+  overflow-wrap: anywhere;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+  transition: background-color 120ms, color 120ms;
+}
+
+.inline-phrase:hover {
+  background-color: color-mix(in srgb, var(--method-soft) 70%, transparent);
+  color: var(--method-ink);
+}
+
+.inline-phrase:focus-visible { outline: 2px solid var(--method); outline-offset: 2px; }
+
+.inline-phrase.phrase-hidden {
+  border: 1px dashed color-mix(in srgb, var(--ink3) 65%, transparent);
+  background-color: var(--surface2);
+  color: transparent;
+  user-select: none;
+}
+
+.inline-phrase.phrase-hidden:hover { border-color: var(--method); }
+
+.inline-phrase.phrase-revealed {
+  border-color: color-mix(in srgb, var(--ok) 28%, transparent);
+  background-color: var(--ok-soft);
+  color: var(--ink);
+}
+
 .tabular-nums {
   font-variant-numeric: tabular-nums;
 }
@@ -112,46 +175,26 @@ html[data-fs="130"] {
   box-shadow: var(--shadow-card);
 }
 
-/* Colorify semantic tokens */
-.colorify-verb {
-  color: var(--method-ink);
-  background-color: var(--method-soft);
-  padding: 0.08rem 0.36rem;
-  border-radius: 6px;
-  font-weight: 600;
-}
-
-.colorify-chunk {
-  color: var(--ok);
-  background-color: var(--ok-soft);
-  padding: 0.08rem 0.36rem;
-  border-radius: 6px;
-  font-weight: 600;
-}
-
-.colorify-data {
-  color: var(--warn);
-  background-color: var(--warn-soft);
-  padding: 0.08rem 0.36rem;
-  border-radius: 6px;
-  font-weight: 600;
-}
-
-.colorify-trap {
-  color: var(--trap);
-  background-color: var(--trap-soft);
-  padding: 0.08rem 0.36rem;
-  border-radius: 6px;
-  font-weight: 600;
-}
-
+.colorify-verb,
+.colorify-chunk,
+.colorify-data,
+.colorify-trap,
 .colorify-connector {
-  color: var(--accent-ink);
-  background-color: var(--accent-soft);
-  padding: 0.08rem 0.36rem;
-  border-radius: 6px;
+  display: inline;
+  background-color: color-mix(in srgb, var(--mark) 55%, transparent);
+  color: color-mix(in srgb, var(--mark-ink) 68%, var(--ink));
+  padding: 0.04rem 0.28rem;
+  border-radius: 4px;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
   font-weight: 600;
 }
+
+.colorify-verb { --mark: var(--method-soft); --mark-ink: var(--method-ink); }
+.colorify-chunk { --mark: var(--ok-soft); --mark-ink: var(--ok); }
+.colorify-data { --mark: var(--warn-soft); --mark-ink: var(--warn); }
+.colorify-trap { --mark: var(--trap-soft); --mark-ink: var(--trap); }
+.colorify-connector { --mark: var(--accent-soft); --mark-ink: var(--accent-ink); }
 
 /* Custom thin scrollbars */
 ::-webkit-scrollbar {
