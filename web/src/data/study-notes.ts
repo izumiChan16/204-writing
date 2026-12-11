@@ -236,6 +236,39 @@ export const STUDY_NOTES: StudyNoteItem[] = [
     ],
   },
   {
+    id: 'note-day12-intro-rules',
+    category: '核心动词与句式',
+    title: '大作文首段 4 条硬规律 + 2027 十大预测主题词',
+    dayTag: 'Day 12 晚',
+    summary: '把头名词介词、无生命所有格、Chinese vs in China、aged 主语防坑和 10 大 2027 预测主题词收成一张考前速查卡。',
+    points: [
+      {
+        label: '1. 首段头名词介词 2 组秒分（别惯性全写 of）',
+        content:
+          '配 `of`：`purposes of`、`ways of`、`the number of`、`the rate / level of`；配 `for / toward / behind`：`reasons for`、`needs for`、`channels for`、`attitudes toward`、`factors behind`（“了解”固定 `learn about`）。',
+      },
+      {
+        label: '2. 无生命不用 \'s & Chinese vs in China',
+        content:
+          '有生命可用 `\'s`（`employees\' attitudes`），无生命一律用 `the [名词] of` 或名词作定语（`the sales volume of new energy vehicles in China` / `China\'s new energy vehicle sales`）；“中国品牌”用 `Chinese car brands`，“在中国的销量/情况”用 `in China`；可数人数用 `the number of + 复数`（`volume` 留给销量/快递体量）。',
+      },
+      {
+        label: '3. the main + 复数、share 单复数 & aged 前必带人',
+        content:
+          '多项选项必写 `the main + 复数`（`purposes / factors / ways / reasons / needs / channels`）；饼图 1 项占 1 份用单数 `the largest share`，多选柱 3 项用复数 `lower shares`；表格 `aged ...` 是修饰语绝不能裸当主语，前面必加 `Employees / Workers / Those`（`>50 岁` 直接 `employees over 50`）；“反对率”用名词 `opposition rate`（非 `opposite`）。',
+      },
+      {
+        label: '4. 2027 十大预测主题词唯一锁死版',
+        content:
+          '① `using AI learning tools`（辅助写作 `assisting with writing`，`foreign` 无 `h`）；② `the digital reading rate of Chinese adults`；③ `the sales volume of new energy vehicles in China`；④ `the main factors behind buying domestic brands`；⑤ `the main ways of relieving daily stress`；⑥ `the main reasons for choosing green travel`；⑦ `the number of online vocational education users in China`；⑧ `employees\' attitudes toward remote work across three age groups`；⑨ `the main needs for community elderly care services`；⑩ `the main channels for learning about traditional culture`。',
+      },
+    ],
+    examples: [
+      'The bar chart tracks changes in `the sales volume of new energy vehicles in China` between 2020 and 2025. The total volume `rose sharply` from 1.4 million in 2020 to 6.9 million in 2022, and reached 12.8 million in 2025.',
+      'The table compares `employees\' attitudes toward remote work` `across three age groups` in a company. `Employees aged 35 and under` stand out with the highest support rate at 62.0% and the lowest `opposition rate` at only 14.0%.',
+    ],
+  },
+  {
     id: 'note-noun-vs-al',
     category: '词性与名词压缩',
     title: '3 秒秒分「实体名词直接叠」vs「10 大抽象领域用 -al」',
@@ -490,8 +523,8 @@ export const STUDY_NOTES: StudyNoteItem[] = [
         content: '`donate`（`do-nate`，`a` 非 `o`）；`assist`（双 `s`）；`handicrafts` 合写无空格；活动亮点遇到不会拼的生词（如 `calligraphy`），考场直接换 100% 会拼的熟词（如 `paper-cutting`、`traditional painting`）。',
       },
       {
-        label: 'inconvenient / exercise / broaden / library / dividing',
-        content: '`in-` + `convenient` = `inconvenient`（否定前缀 `in-`，非 `un-`）；`exercise`（`ex-er-cise`）；`broaden`（`broad + en`）；`library`（`li-bra-ry`）；`dividing`（划分）莫拼成 `diving`（潜水）。',
+        label: 'inconvenient / exercise / broaden / library / dividing / foreign',
+        content: '`in-` + `convenient` = `inconvenient`（否定前缀 `in-`，非 `un-`）；`exercise`（`ex-er-cise`）；`broaden`（`broad + en`）；`library`（`li-bra-ry`）；`dividing`（划分）莫拼成 `diving`（潜水）；`foreign` 拆记 `for + eign`（没有 `h`）。',
       },
     ],
   },

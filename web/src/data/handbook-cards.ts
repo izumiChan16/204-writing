@@ -63,9 +63,9 @@ export const HANDBOOK_CARDS: HandbookCard[] = [
       'The bar chart illustrates the results of a survey on the main daily leisure activities among older adults in a community. Watching TV ranks first, chosen by 90.8% of respondents, followed by walking at 68.3%. By contrast, gardening, reading, and playing chess receive noticeably lower shares, at 34.7%, 31.8%, and 18.4% respectively.',
     ],
     pitfallNotes: [
-      "多选图用 `chosen by` / `cited by` 描述受访者。",
-      "`followed by` 后接名词短语，比例用 `at`。",
-      "按比例排序，多个数据用 `respectively` 对应。",
+      "多选图用 `chosen by` / `cited by` 描述受访者，绝不用 `account for`。",
+      "首句多项选项必用 `the main + 复数`（`purposes / ways / needs`），`followed by` 后接名词短语 + `at`。",
+      "3 项低占比配复数 `lower shares`，多个数据用 `respectively` 对应，逐个核对 `%`。",
     ],
   },
   {
@@ -75,7 +75,7 @@ export const HANDBOOK_CARDS: HandbookCard[] = [
     title: '② 静态单选饼图（百分比总和 = 100%）',
     badge: '饼图铁律 · 4/17',
     years: [2015, 2016, 2018, 2020],
-    summary: '各项相加严格等于 100%。主谓搭配可用 accounts for / constitutes / makes up，并严格区分「是否超过 50%」。',
+    summary: '各项相加严格等于 100%。4 根动词骨头：breaks down → accounts for / ranks second → represents / other ... make up。',
     segments: [
       { text: 'The pie chart ' },
       { text: 'breaks down', role: 'verb', maskable: true },
@@ -103,8 +103,8 @@ export const HANDBOOK_CARDS: HandbookCard[] = [
       'The pie chart breaks down the purposes of smartphone reading among university students. Acquiring knowledge constitutes the majority at 59.5%, while passing the time ranks second at 21.3%. Meanwhile, accessing information represents 17.0%, whereas other purposes make up merely 2.2% of the total.',
     ],
     pitfallNotes: [
-      "超过一半用 `constitutes the majority`。",
-      "不足一半用 `accounts for the largest share`。",
+      "超过一半用 `constitutes the majority`，不足一半用 `accounts for the largest share`（1 项占 1 份用单数 `share`）。",
+      "首句用无从句锁定款 `breaks down the main factors behind doing / reasons for doing / channels for doing`，避免 `when + 主语 + doing` 缺谓语。",
       "图中有明确过去年份时，数据句用过去时。",
     ],
   },
@@ -144,8 +144,8 @@ export const HANDBOOK_CARDS: HandbookCard[] = [
       'The line chart tracks changes in the health literacy level of Chinese residents aged 15 to 69 between 2012 and 2021. The level rose gradually from 8.80% in 2012 to 11.58% in 2016, while it climbed much faster in the following five years, nearly tripling overall to reach 25.40% by 2021.',
     ],
     pitfallNotes: [
-      "时间范围用 `between ... and ...`，数值范围用 `from ... to ...`。",
-      "只有起止数据时直接用 `jumping from ... to ...`。",
+      "时间范围用 `between ... and ...`，数值范围用 `from ... to ...`；过去年份数据句必切一般过去时（`rose sharply / surged`）。",
+      "无生命不用 `'s`，用 `the [指标] of ... in China` 或名词作定语；无需硬翻“几倍”，直接 `jumping from X to Y`。",
       "`the share` 后可直接接 `pursuing` 等 -ing 短语。",
     ],
   },
@@ -170,18 +170,18 @@ export const HANDBOOK_CARDS: HandbookCard[] = [
       { text: '.\n' },
       { text: 'In sharp contrast, ', role: 'connector', maskable: true },
       { text: '[群体 B] ' },
-      { text: 'report zero satisfaction and a striking 64.0% dissatisfaction rate', role: 'chunk', maskable: true },
+      { text: 'report only [低比例]% [正向词] and a striking [高比例]% [反向词] rate', role: 'chunk', maskable: true },
       { text: ', while half of ' },
-      { text: 'those aged 40 and under', role: 'data', maskable: true },
-      { text: ' remain uncertain at 50.0%.' },
+      { text: 'those aged [中间段]', role: 'data', maskable: true },
+      { text: ' remain uncertain at Z%.' },
     ],
     benchmarkTitle: '2012 Part B 表格首段 · 个人二稿 14/15 标杆',
     benchmarkEssay: [
       'The table compares employee job satisfaction across three age groups in a company. Employees over 50 stand out with the highest satisfaction rate at 40.0% and the lowest dissatisfaction rate at only 10.0%. In sharp contrast, workers aged 41 to 50 report zero satisfaction and a striking 64.0% dissatisfaction rate, while half of those aged 40 and under remain uncertain at 50.0%.',
     ],
     pitfallNotes: [
-      "年龄分组用 `employees over 50` / `workers aged 41 to 50`。",
-      "先抓最大反差，再补有代表性的数据。",
+      "`aged ...` 是后置定语，绝不可脱离人单独当主语，前面必加 `Employees / Workers / Those`（`>50 岁` 直接写 `employees over 50`）；“反对率”用 `opposition rate`。",
+      "句 3 拆两半：前半句报反差最惨组的“极低正向 + 惊人反向”，后半句 `while` 接中间组的“近半不确定”。",
     ],
   },
 
