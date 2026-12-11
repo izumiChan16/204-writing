@@ -2,10 +2,13 @@ import { InlinePhrase } from '@/components/ColorifiedText'
 import type { AngleMemoryRow, AngleSlotKey } from '@/types/content'
 
 export const SLOT_COLORS: Record<AngleSlotKey, string> = {
-  '句2 特质': 'bg-[var(--method-soft)]/65 text-[var(--method-ink)]',
-  '句3 赋能': 'bg-[var(--ok-soft)]/70 text-[var(--ink)]',
-  '插件B 升级': 'bg-[var(--accent-soft)]/65 text-[var(--accent-ink)]',
-  '插件A / 尾段': 'bg-[var(--surface2)] text-[var(--ink2)]',
+  '句2 特质': 'bg-[var(--method-soft)]/70 text-[var(--method-ink)]',
+  '句3 赋能': 'bg-[var(--ok-soft)]/75 text-[var(--ink)]',
+  '插件A·受限': 'bg-[var(--warn-soft)] text-[var(--warn)]',
+  '插件B·动力': 'bg-[var(--accent-soft)]/70 text-[var(--accent-ink)]',
+  '插件B·定位': 'bg-[var(--accent-soft)]/70 text-[var(--accent-ink)]',
+  '尾段②·举措': 'bg-[var(--trap-soft)] text-[var(--trap)]',
+  '尾段③·平衡': 'bg-[var(--trap-soft)] text-[var(--trap)]',
 }
 
 interface AngleMemoryTableProps {

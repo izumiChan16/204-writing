@@ -3,8 +3,29 @@ import {
   CONCLUSION_OPTIONS, DRAWER_PHRASE_MAP, PLUGIN_OPTIONS,
   type DrawerPhraseId, type MatchConclusionChoice, type MatchPluginChoice,
 } from '@/data/material-match'
+import type { AngleSlotKey } from '@/types/content'
 import { cn } from '@/lib/utils'
 import { matchButton, matchOutline, matchPrimary } from './MatchControls'
+
+const SLOT_ORDER: Record<AngleSlotKey, number> = {
+  '句2 特质': 1,
+  '句3 赋能': 2,
+  '插件A·受限': 3,
+  '插件B·动力': 4,
+  '插件B·定位': 5,
+  '尾段②·举措': 6,
+  '尾段③·平衡': 7,
+}
+
+const SLOT_SHORT: Record<AngleSlotKey, string> = {
+  '句2 特质': '句2',
+  '句3 赋能': '句3',
+  '插件A·受限': '插件A',
+  '插件B·动力': 'B·动力',
+  '插件B·定位': 'B·定位',
+  '尾段②·举措': '尾段②',
+  '尾段③·平衡': '尾段③',
+}
 
 interface MatchSelectionProps {
   selected: ReadonlySet<DrawerPhraseId>
@@ -66,20 +87,22 @@ export function MatchSelection({
       </div>
       {selected.size ? (
         <ul className="flex max-h-28 flex-wrap gap-1 overflow-y-auto p-0.5">
-          {[...selected].map((id) => {
-            const phrase = DRAWER_PHRASE_MAP[id]
-            const label = `视角${phrase.angleIndex} · ${phrase.zhCue}`
-            const classes = 'inline-flex min-h-8 items-center gap-1 rounded-lg bg-[var(--accent-soft)] px-1.5 text-left text-[calc(11px*var(--font-scale))] font-semibold leading-snug text-[var(--accent-ink)]'
-            return (
-              <li key={id}>
-                {revealed ? <span className={classes}>{label}</span> : (
-                  <button type="button" aria-label={`移除${label}`} onClick={() => onRemove(id)} className={cn(classes, 'cursor-pointer hover:bg-[var(--surface2)] focus-visible:outline-2 focus-visible:outline-[var(--method)]')}>
-                    {label}<X className="size-3 shrink-0" aria-hidden="true" />
-                  </button>
-                )}
-              </li>
-            )
-          })}
+          {[...selected]
+            .sort((a, b) => SLOT_ORDER[DRAWER_PHRASE_MAP[a].slot] - SLOT_ORDER[DRAWER_PHRASE_MAP[b].slot])
+            .map((id) => {
+              const phrase = DRAWER_PHRASE_MAP[id]
+              const label = `${SLOT_SHORT[phrase.slot]} · 视角${phrase.angleIndex} ${phrase.zhCue}`
+              const classes = 'inline-flex min-h-8 items-center gap-1 rounded-lg bg-[var(--accent-soft)] px-1.5 text-left text-[calc(11px*var(--font-scale))] font-semibold leading-snug text-[var(--accent-ink)]'
+              return (
+                <li key={id}>
+                  {revealed ? <span className={classes}>{label}</span> : (
+                    <button type="button" aria-label={`移除${label}`} onClick={() => onRemove(id)} className={cn(classes, 'cursor-pointer hover:bg-[var(--surface2)] focus-visible:outline-2 focus-visible:outline-[var(--method)]')}>
+                      {label}<X className="size-3 shrink-0" aria-hidden="true" />
+                    </button>
+                  )}
+                </li>
+              )
+            })}
         </ul>
       ) : (
         <p className="text-xs leading-snug text-[var(--ink2)]">{revealed ? '本次直接查看了参考搭配' : '从 5 套抽屉点选 2–4 条，支持跨抽屉混搭'}</p>

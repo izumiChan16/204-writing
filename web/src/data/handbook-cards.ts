@@ -3,7 +3,14 @@ import type { AngleMemoryRow, AngleSlotKey, FlashcardAngleId, HandbookCard } fro
 
 type AngleCardDetails = Pick<HandbookCard, 'topics' | 'angleRows' | 'segments' | 'benchmarkItems' | 'pitfallNotes'>
 
-const ANGLE_SLOTS = ['句2 特质', '句3 赋能', '插件B 升级', '插件A / 尾段'] satisfies AngleSlotKey[]
+function resolveAngleSlot(id: FlashcardAngleId, index: number): AngleSlotKey {
+  if (index <= 1) return '句2 特质'
+  if (index <= 3) return '句3 赋能'
+  if (index === 4) return '插件B·动力'
+  if (index === 5) return '插件B·定位'
+  if (index === 6) return '插件A·受限'
+  return id === 'B-A-01' || id === 'B-A-02' ? '尾段③·平衡' : '尾段②·举措'
+}
 
 function angleDetails(
   id: FlashcardAngleId,
@@ -11,8 +18,8 @@ function angleDetails(
   rows: Array<[slot: 1 | 2 | 3 | 4, zhCue: string, enPhrase: string, tip?: string]>,
   pitfallNotes: string[],
 ): AngleCardDetails {
-  const angleRows: AngleMemoryRow[] = rows.map(([slot, zhCue, enPhrase, tip]) => ({
-    slot: ANGLE_SLOTS[slot - 1], zhCue, enPhrase, tip,
+  const angleRows: AngleMemoryRow[] = rows.map(([, zhCue, enPhrase, tip], index) => ({
+    slot: resolveAngleSlot(id, index), zhCue, enPhrase, tip,
   }))
   return {
     topics,

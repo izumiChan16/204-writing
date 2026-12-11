@@ -350,6 +350,7 @@ function MatchRound({
               activeDrawer={activeDrawer}
               onDrawerChange={setActiveDrawer}
               selected={selected}
+              selectedPlugin={plugin}
               seen={seen}
               chineseOnly={chineseOnly}
               inspecting={revealed}

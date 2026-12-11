@@ -85,7 +85,14 @@ export interface HandbookSegment {
   maskable?: boolean
 }
 
-export type AngleSlotKey = '句2 特质' | '句3 赋能' | '插件B 升级' | '插件A / 尾段'
+export type AngleSlotKey =
+  | '句2 特质'
+  | '句3 赋能'
+  | '插件A·受限'
+  | '插件B·动力'
+  | '插件B·定位'
+  | '尾段②·举措'
+  | '尾段③·平衡'
 
 export interface AngleMemoryRow {
   slot: AngleSlotKey
