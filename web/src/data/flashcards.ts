@@ -268,6 +268,16 @@ export const CORE_FLASHCARDS: FlashcardItem[] = [
     hint: '愈发用 increasingly（非 more treat）；参加活动 take part in；绿色出行 green travel；inconvenient (in-)；treat 后不放动词原形',
     sourceCardId: 'B-A-05',
   },
+  {
+    id: 'fc-ba-09',
+    deck: 'partB-angles',
+    title: '插件 A & 尾段收官避坑 · rely on / venues / people are / long-term（Day 12）',
+    promptZh: '智能医疗等数字服务高度依赖简洁设计与耐心指导；团队运动依赖合适场地与充足空闲时间；为支持员工长期发展与学生身心健康，各方提供满足需求的公服与体育设施，人们有望过上更有意义的生活。',
+    template:
+      'Digital services such as {{smart healthcare}} {{rely heavily on}} {{simple design}} and patient guidance. {{Team sports}} rely heavily on {{suitable venues}} and {{enough free time}}. To support employees\' {{long-term development}}, enterprises provide flexible {{work arrangements}} and {{sports facilities}} {{that cater to different needs}}. {{People are likely to}} {{enjoy a more meaningful life}}.',
+    hint: 'rely heavily on 莫漏 on；venues 场地（非 revenue）；people 必配 are；先行词复数配 cater；long-term（非 longer）；sports facilities 带 s',
+    sourceCardId: 'B-A-05',
+  },
 
   // ===== Part A 小作文高迁移万能句 =====
   {
@@ -420,6 +430,16 @@ export const CORE_FLASHCARDS: FlashcardItem[] = [
     hint: ', which 前必须有完整主谓（you can / I suggest）；suggest 后用 -ing；了解用 learn about；划分 dividing 别拼成潜水 diving',
     sourceCardId: 'A-F-02',
   },
+  {
+    id: 'fc-pa-16',
+    deck: 'partA-core',
+    title: '小作文 · 积木 5A/5B 搭配与复数排雷（2017 / 2019 / 2024）',
+    promptZh: '我计划把讲座分为两部分并介绍剪纸的变化；最后提出实用的保护措施；辩题让双方就出行便利与环境保护分享观点，感谢您的指导。',
+    template:
+      '{{I plan to divide}} the talk into two clear parts and introduce {{changes in}} Chinese paper-cutting. Finally, we can propose practical {{protection measures}}. This question allows {{both sides}} to share clear views on {{travel convenience}} and {{environmental protection}} and ease {{traffic jams}}. Thank you for {{your guidance}}.',
+    hint: 'plan to divide vs suggest dividing；changes in（非 about）；environmental protection (-al)；measures / both sides / traffic jams 复数；your 莫漏 r',
+    sourceCardId: 'A-F-03',
+  },
 ]
 
 const HIGH_RISK_SPELLING_WORDS: Array<{
@@ -477,6 +497,9 @@ const HIGH_RISK_SPELLING_WORDS: Array<{
   { word: 'dividing', promptZh: '划分（~ our survey into）', hint: 'divide 去 e 加 -ing → dividing（莫敲成 diving 潜水）' },
   { word: 'confidence', promptZh: '自信/信心（cultural ~）', hint: '名词 confidence（convince 是动词“说服”）' },
   { word: 'affordable', promptZh: '价格亲民的（~ smartphones）', hint: 'afford + able → affordable（形容词修饰名词）' },
+  { word: 'venues', promptZh: '场地/场馆（suitable ~）', hint: 'v-e-n-u-e-s（莫与财政收入 revenue 混淆，考场可用 places 平替）' },
+  { word: 'environmental', promptZh: '环境保护的（~ protection）', hint: 'environment + al → environmental（莫漏中间的 n）' },
+  { word: 'supervision', promptZh: '监管/监督（strict ~）', hint: 'super + vision → supervision（名词，supervise 是动词）' },
 ]
 
 export function buildAllFlashcards(errorItems: GrammarErrorItem[]): FlashcardItem[] {

@@ -167,3 +167,67 @@
   8. `Consequently, people increasingly treat regular exercise as an indispensable part of daily life rather than a burden.`（`treat A as B` 中 `A` 必为名词/动名词，禁放动词原形 `exercise regularly`，改为名词短语 `regular exercise`；`part of` 必加 `of`）
   9. `Consequently, university students increasingly treat part-time jobs and practical labor courses as valuable growth opportunities rather than extra burdens.`（“宝贵的”用形容词 `valuable` 不用名词 `treasure`；“成长机会”用 `growth opportunities` 不用有歧义的 `growing chances`；前后复数对齐 `extra burdens`）
   10. `Consequently, urban residents increasingly treat green travel as a responsible lifestyle rather than an inconvenient choice.`（`traffic` 指马路车流，个人绿色出行锁死 `green travel`；否定前缀用 `inconvenient`，联想道歉信 `inconvenience`）
+
+---
+
+## 第 4 组（收官组）：中段句 4–5 插件 A + 尾段②/③ 平衡改善（10 题 · 专攻短板/失衡/压力题）
+
+> **本组目标**：补齐大作文最后一块高难拼图——**短板受限型插件 A**（前 5 题）+ **尾段②机构改善款 & 尾段③个人平衡款**（后 5 题），专攻 **2012 职场、2014 城乡、2015 理性消费、2021 体育锻炼、2025 社区养老** 以及 **数字鸿沟 / AI 学习平衡** 等高频预测，完成后大作文 40/40 语料全饱和收官！
+
+**锁死骨架（写前看 30 秒，闭卷开写）**：
+- **前 5 题｜插件 A（短板受限）**：
+  `Beyond that, [低占比选项 / 理想目标] rely/relies heavily on [制约条件]. Yet such [条件回指] remain(s) relatively scarce [范围].`
+  *(盯紧 2 点：① `remain` 永无被动；② `such + 不可数名词`（`support / guidance / time`）配 `remains`，`such + 复数`（`facilities / services / resources`）配 `remain`！)*
+- **后 5 题｜尾段②（机构改善款）& 尾段③（个人平衡款）**：
+  - **尾段②**：`Overall, this [pattern / trend] is understandable in modern life, yet it is essential to strike a balance between [A] and [B]. To support [人群]'s [核心目标], [责任方] could provide [改善举措] that cater to different needs.`
+  - **尾段③**：`Overall, this [trend / pattern] is understandable in modern life, yet it is essential for [人群] to strike a balance between [A] and [B]. With [外部支持 / 合理规划], [人群] are likely to gain lasting benefits and [积极结果] in the years ahead.`
+
+### 前 5 题｜插件 A：`Beyond that, ... rely/relies heavily on ... Yet such ... remain(s) relatively scarce ...`
+
+1. **抽屉 1** *(预测：老龄化数字鸿沟)*：除此之外，**使用智能医疗和线上公共服务等数字服务**高度依赖**简洁的设计和耐心指导**。然而，这类**指导**对许多老年人而言仍然相对稀缺。
+   > Beyond that, using digital services such as intelligent medic and online public service rely heavily on concise design and patient guidance. Yet such guidance remains relatively scarce among elder adults.
+2. **抽屉 2** *(2018 品质餐饮 / 文旅消费短板)*：除此之外，**高品质的文旅和特色餐饮体验**高度依赖**专业服务和严格监管**。然而，这类**可靠的服务**在许多中小城市仍然相对稀缺。
+   > Beyond that, quality travel and featured food experience rely heavily professional service and strict supervise. Yet such reliable service remains relatively scarce in many cities.
+3. **抽屉 3** *(2021 锻炼 / 2025 社区老年休闲 / 2026 户外)*：除此之外，**团队运动和户外活动等更积极的选择**高度依赖**合适的场地和充裕的空闲时间**。然而，这类**公共设施**在许多社区仍然相对稀缺。
+   > Beyond that, more active choices such as group sports and outdoor activities rely heavily proper revenue and rich space time. Yet such public facilities remain scarce in many communities.
+4. **抽屉 4** *(2012 职场满意度 / 2024 劳动实践团队合作)*：除此之外，**良好的职业发展和团队合作收获**高度依赖**清晰的发展机会和有效沟通**。然而，这类**支持**在许多公司和课堂中仍然相对稀缺。
+   > Beyond that, a good vocational path and teamwork gains rely heavily clear developing opportunities and effective communication. Yet such support remains scarce in many companies and class.
+5. **抽屉 5** *(2014 城镇化城乡差距 / 2023 农村健康素养)*：除此之外，**农村地区的高质量教育和医疗服务**高度依赖**充足的资金投入和专业人才**。然而，这类**资源**在许多农村地区仍然相对稀缺。
+   > Beyond that, quality education and medical service in rural areas rely heavily sufficient financial invest and professional workers. Yet such resources remain scarce in many rural areas.
+
+### AI 第 4 组前 5 题批改（12/11 07:42）
+- **整体大亮点**：**第 2 句（`Yet such ... remain(s) ...`）5 题单复数 100% 全对！** `guidance remains`、`reliable service remains`、`public facilities remain`、`support remains`、`resources remain` 无一出错且全程零被动！这说明你对可数/不可数其实有很准的直觉（包括你猜 `communication` 不加 `s` 也完全猜对了）。
+- **核心排雷（这 5 题最大收获）**：
+  1. **铁搭焊死 `rely heavily on`**：后 4 题连漏了 4 次 `on`（第 3 题直觉刚提醒你加 `on`，相信直觉！）；
+  2. **形容词后必接名词不接动词**：`strict supervision`（非 `supervise`）、`financial investment / support`（非 `invest`）；
+  3. **词义/易混词排雷**：`venues` 场地（非 `revenue` 财政收入）、`spare/free time`（非 `space` 太空）、`older adults`（非 `elder`）、`smart healthcare`（非 `medic` 军医）、`simple design`（非 `concise` 言简意赅）、`smaller cities`（“中小城市”考场零负担地道平替）。
+- **1–5 唯一锁死定稿**：
+  1. `Beyond that, digital services such as smart healthcare and online public services rely heavily on simple design and patient guidance. Yet such guidance remains relatively scarce among older adults.`（去掉 `using` 直接用复数 `digital services` 配 `rely`，比动名词三单 `relies` 更省心不易错）
+  2. `Beyond that, quality cultural travel and unique dining experiences rely heavily on professional service and strict supervision. Yet such reliable service remains relatively scarce in smaller cities.`（补 `on`；`experiences` 体验可数；`supervision` 名词；`such reliable service remains` 表抽象服务质量完全正确；中小城市用 `smaller cities` 最稳）
+  3. `Beyond that, more active choices such as team sports and outdoor activities rely heavily on suitable venues and enough free time. Yet such public facilities remain relatively scarce in many communities.`（补 `on`；`team sports`；场地 `suitable venues` 或熟词 `places`；`enough free time` 避开 `rich space time`）
+  4. `Beyond that, good career development and teamwork gains rely heavily on clear development opportunities and effective communication. Yet such support remains relatively scarce in many companies and classrooms.`（补 `on`；`career development`；`development opportunities`；`communication` 不可数不加 `s`；`many` 后复数 `classrooms`）
+  5. `Beyond that, quality educational and medical services in rural areas rely heavily on sufficient financial investment and qualified professionals. Yet such resources remain relatively scarce in many rural areas.`（补 `on`；`educational and medical services`；`investment` 名词或直接用熟词 `financial support`）
+
+### 后 5 题｜尾段②（机构改善款 6–8）& 尾段③（个人平衡款 9–10）
+
+6. **尾段② · 抽屉 5** *(2012 员工满意度 · 职场平衡)*：总体而言，这种现象在现代生活中是可以理解的，但**在工作压力与个人福祉之间取得平衡**至关重要。为了支持**员工的长期发展**，**企业**可以提供**更灵活的工作安排和公平的晋升机会**，以满足不同需求。
+   > Overall, this trend is understandable in modern life, yet it is essential to strike a balance between work stress and personal well-being. To support workers' longer development, enterprises could provide more flexible arrangement and fair promotion that cater to different needs.
+7. **尾段② · 抽屉 5** *(2014 城镇化城乡人口)*：总体而言，这种趋势在现代生活中是可以理解的，但**在城市发展与农村发展之间取得平衡**至关重要。为了支持**城乡居民的共同福祉**，**政府**可以在农村地区提供**更多优质公共服务**，以满足不同需求。
+   > Overall, this trend is understandable in modern life, yet it is essential to strike a balance between urban and rural development. To support residents' common well-being in all areas, governments could provide more quality public service that cater to different needs.
+8. **尾段② · 抽屉 3** *(2021 体育锻炼 / 2025 社区休闲)*：总体而言，这种现象在现代生活中是可以理解的，但**在课业学习与日常锻炼之间取得平衡**至关重要。为了支持**学生的身心健康**，**高校**可以提供**更多便利的体育设施和有组织的活动**，以满足不同需求。
+   > Overall, this pattern is understandable in modern life, yet it is essential to strike a balance between classroom study and daily exercise. To support students' body-mental health, universities could provide more convenient sport facilities and organized activities that cater to different needs.
+9. **尾段③ · 抽屉 2** *(2015 春节花销 / 理性消费预测)*：总体而言，这种现象在现代生活中是可以理解的，但对**消费者**而言，**在享受节日与理性消费之间取得平衡**至关重要。通过**合理规划**，**人们**有望在未来获得持久益处，并**过上更有意义的生活**。
+   > Overall, this pattern is understandable in modern life, yet it is essential for consumers to strike a balance between enjoying holidays and rational consumption. With reasonable planning, people is likely to gain lasting benefits and have a more meaningful life.
+10. **尾段③ · 抽屉 4** *(预测：AI 学习工具平衡 / 2013 兼职 / 2019 升学)*：总体而言，这种趋势在现代生活中是可以理解的，但对**大学生**而言，**在借助 AI 工具与保持独立思考之间取得平衡**至关重要。在**高校的持续引导下**，**学生**有望在未来获得持久益处，并**实现更好的个人发展**。
+    > Overall, this trend is understandable in modern life, yet it is essential for university students to strike a balance between cooperating with AI tools and keeping independent thinking. With universities' continuous guidance, students are likely to gain lasting benefits and achieve better personal development.
+
+---
+
+### AI 第 4 组后 5 题统一批改区（12/11 08:45 · 大作文 40/40 饱和收官！）
+- **整体大亮点**：**5 题尾段骨架 100% 零硬伤、一气呵成！** `cater to different needs` 3/3 全对（旧坑彻底清零）；现学现用「能加三个吗」自己推出 `holidays` 复数；自己悟通考场降维（“过上”直接用 `have / enjoy a more meaningful life`，且一眼识破“借助”≠`borrow`）；第 10 题几乎全文零硬伤直达 14/15 质感！
+- **6–10 唯一锁死定稿（大作文 40 题专项圆满收官）**：
+  6. `Overall, this pattern is understandable in modern life, yet it is essential to strike a balance between work stress and personal well-being. To support employees' long-term development, enterprises could provide more flexible work arrangements and fair promotion opportunities that cater to different needs.`（“长期的”用 `long-term`；先行词配复数 `arrangements / promotion opportunities` 与复数 `cater` 严格一致）
+  7. `Overall, this trend is understandable in modern life, yet it is essential to strike a balance between urban and rural development. To support both urban and rural residents' shared well-being, governments could provide more quality public services in rural areas that cater to different needs.`（具体公共服务项目加复数 `public services` 配 `cater`；“共同福祉”用 `shared well-being` 避开 `common` 歧义）
+  8. `Overall, this pattern is understandable in modern life, yet it is essential to strike a balance between classroom study and daily exercise. To support students' physical and mental well-being, universities could provide more accessible sports facilities and organized activities that cater to different needs.`（“身心健康”锁死 `physical and mental well-being`；“体育设施”作定语加 `-s` 写 `sports facilities`）
+  9. `Overall, this pattern is understandable in modern life, yet it is essential for consumers to strike a balance between enjoying holidays and spending wisely. With proper planning, people are likely to gain lasting benefits and enjoy a more meaningful life in the years ahead.`（**核心防翻车**：`people` 天生复数必配 `are`；“过上”直接用 `enjoy / have a more meaningful life`；`enjoying holidays and spending wisely` 动名词左右更平行）
+  10. `Overall, this trend is understandable in modern life, yet it is essential for university students to strike a balance between using AI tools and maintaining independent thinking. With continued guidance from universities, students are likely to gain lasting benefits and achieve better personal development in the years ahead.`（“借助某工具”降维直接用 `using AI tools` 最地道；`With continued guidance from universities` 避开所有格撇号手滑风险）

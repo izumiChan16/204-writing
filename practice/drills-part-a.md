@@ -72,7 +72,7 @@
 
 **本组锁死骨架速览（写前看 30 秒，闭卷开写）**：
 - **积木 3（推荐与建议）**：`To be honest, it is hard to choose between [A] and [B], but I would strongly recommend [A].` / `First, [建议 1], which helps you [好处 1]. Second, [建议 2], which gives you a great chance to broaden your horizons and [好处 2].`
-- **积木 5A（分步计划/大纲）**：`I [suggest / plan] dividing [our survey / the talk] into [three / two] clear [steps / parts]. First, ... Next / Second, ... [Finally, we can compile all our results into a concise report.]`
+- **积木 5A（分步计划/大纲）**：`I [suggest dividing / plan to divide] [our survey / the talk] into [three / two] clear [steps / parts]. First, ... Next / Second, ... [Finally, we can compile all our results into a concise report.]`
 - **积木 5B（提具体辩题）**：`I would like to propose the topic: "[用引号直接写简单疑问句?]" This question is closely linked to [领域] and allows both sides to share clear views on [维度 1] and [维度 2].`
 - **双结尾壳**：教授正式尾 `Thank you for your guidance. I would appreciate your feedback on whether this outline needs any adjustment.`｜同伴征询尾 `Please let me know what you think of this plan and whether we should make any changes. Looking forward to your reply.`
 
@@ -101,21 +101,76 @@
   4. `First, I suggest extending opening hours on weekends, which helps students study more efficiently. Second, the library could provide more power outlets and quiet seats to meet different students' needs.`（`suggest/recommend` 后必接 `-ing`；开放时间 `opening hours`；`library` 拼写；`provide` 替代裸 `set` + `more` 后复数 `seats`）
   5. `I suggest dividing our survey into three clear steps. First, we can gather some useful information online before our field trip, which helps us carry out our plan efficiently.`（`dividing` 划分 vs `diving` 潜水；`information` 不可数满分；执行计划铁搭 `carry out our plan`，`conduct` 搭调研）
 6. *(2024 古镇调研后两步)* 接着，我们可以**分头行动去调研不同类型的古建筑**。最后，我们可以把**全部结果整理成一份简明报告并提出实用的保护措施**。
-   > 
+   > Next, we can split up to investigate different kinds of ancient buildings. Finally, we can compile all our results into a concise report and propose practical protection measure.
 7. *(2017 接受教授邀请 + 两段大纲)* 我荣幸接受您的邀请，并写信**概述我的演讲大纲供您审阅**。我计划把**讲座分成两个清晰的部分**：首先，我将介绍**汉字的演变**；其次，我将重点讲**春节和中秋节等传统节日**。
-   > 
+   > I am honored to accept your invitation and am writing to outline my presentation for your review. I plan to divide the talk into two clear parts. First, I will introduce changes about Chinese paper cutting. Second, I will emphasize traditional festivals such as the Spring Festival and the Dragon Boat Festival.
 
 **板块 C｜积木 5B + 双结尾壳（2019 / AI 辩题预测 / 正式与同伴尾）**
 8. *(2019 教授辩题)* 我想提议这个辩题：**“城市应该限制私家车以缓解交通拥堵吗？”** 这个问题与**学生的日常生活密切相关**，并且能让双方就**出行便利与环境保护**分享清晰观点。
-   > 
+   > I would like to propose the topic: "Should cities restrict private cars to relieve traffic jam?" This question is closely linked to students' daily lives and allows both sides to share clear views on transportation convenience and environment protection.
 9. *(预测：校园 AI 辩题 · 积木 5B 迁移)* 我想提议这个辩题：**“大学生应该在日常学习中使用 AI 工具吗？”** 这个问题与**高校教育密切相关**，并且能让双方就**学习效率与独立思考**分享清晰观点。
-   > 
+   > I would like to propose the topic: "Should university students use AI tools in daily study routine?" This question is closely linked to students' daily lives and allows both side to share clear views on efficiency and independent thinking.
 10. *(结尾壳切换：教授正式尾 vs 同伴征询尾)*
     - **A（给教授）**：感谢您的指导。如您能就**这份大纲是否需要调整**给予反馈，我将不胜感激。
     - **B（给搭档）**：请告诉我你对**这个计划的看法**以及**我们是否应该做任何修改**。期待你的回复。
+    > A: Thank you for you guidance. I would appreciate your feedback on whether this outline need s any adjustment.
+    > B: Please let me know what you think of this plan and whether we should make any changes. Looking forward to your reply.
+
+---
+
+### AI 第 2 组后 5 题统一批改区（12/11 07:05）
+- **整体亮点**：**积木 5A、5B 与双结尾壳全部 0 骨架硬伤！** 第 10B 题一字不差直接满分；最值钱的是你的考场应急反应——卡壳“汉字 / 中秋节”时当场果断秒切 100% 会拼的 `Chinese paper cutting` 和 `the Dragon Boat Festival`，且节日专有名词大小写 + `the` 全部写对（12/09 闪测旧坑彻底清零）！暴露的 5 处小错几乎全是 **30 秒自检能当场救回的复数/裸奔/手滑**。
+- **6–10 唯一锁死定稿（小作文第 2 组 10/10 全部收官）**：
+  6. `Next, we can split up to investigate different kinds of ancient buildings. Finally, we can compile all our results into a concise report and propose practical protection measures.`（仅修单数裸奔：`measures` 加复数 `-s`；`split up` 与 `all our results` 满分）
+  7. `I am honored to accept your invitation and am writing to outline my presentation for your review. I plan to divide the talk into two clear parts. First, I will introduce changes in Chinese paper-cutting. Second, I will focus on traditional festivals such as the Spring Festival and the Dragon Boat Festival.`（表“某方面的变化”介词用 `in`，同 `tracks changes in`；也可用 `the development of Chinese characters / paper-cutting`；“重点讲”用 `focus on / highlight` 更贴合讲座大纲；顺认两个熟词拼装：`Chinese characters` 汉字、`the Mid-Autumn Festival` 中秋节）
+  8. `I would like to propose the topic: "Should cities restrict private cars to ease traffic jams?" This question is closely linked to students' daily lives and allows both sides to share clear views on travel convenience and environmental protection.`（`traffic jams` 复数不裸奔；环保领域锁死 `-al` 形容词 `environmental protection`；出行便利用 `travel convenience` 更精炼）
+  9. `I would like to propose the topic: "Should university students use AI tools in their daily study?" This question is closely linked to higher education and allows both sides to share clear views on learning efficiency and independent thinking.`（`in their daily study` 或 `in their daily study routines` 避开单数裸奔；`both sides` 必加复数；高校教育 `higher education`）
+  10. **A（给教授）**：`Thank you for your guidance. I would appreciate your feedback on whether this outline needs any adjustment.`（抓掉 `your` 漏 `r` 与 `needs` 多空格）
+      **B（给搭档）**：`Please let me know what you think of this plan and whether we should make any changes. Looking forward to your reply.`（100% 满分零改！）
+
+---
+
+## 第 3 组（收官组）：感谢追问 + 道歉婉拒 + 投诉维权 + 申请咨询兜底（积木 6 / 7 / 8 + 预测）
+
+> **本组覆盖真题**：2010（感谢款待）、2012（投诉电子词典）、2014（向室友求当地建议）、2018（道歉取消拜访与改期）、2026（视频追问）+ 婉拒邀请 / 申请志愿者 / 咨询项目细节 3 大高频预测。写完这 10 题，小作文 **30/30** 与大作文 **40/40** 全部饱和收官！
+
+**本组锁死骨架速览（写前看 30 秒，闭卷开写）**：
+- **积木 6A（感谢感受）**：`Thank you so much for [善举]. I especially loved [具体亮点], as [真实感受].`
+- **积木 6B（追问/求建议）**：`I would love to [hear more stories / ask for some practical advice on ...]. [疑问句?] I am also curious about [how/what + 主语 + 动词（陈述语序，句尾打句号）].`
+- **积木 7（道歉改期/婉拒）**：`I am truly sorry that I have to cancel [计划] and will not be able to [原动作] as planned. Unfortunately, [突发事件] conflicts with my schedule, which prevents me from [doing]. I deeply regret any inconvenience this sudden change may cause. Would you mind rescheduling [会议] to [新日期] to [目的]?`
+- **积木 8（投诉求解决）**：`As a customer who recently purchased [商品] from your online store, I am writing to complain about a few annoying issues with my [设备] and seek a proper solution. I found two serious problems when it arrived. First, ... as soon as ..., which makes it difficult to use. Second, ... I would appreciate it if you could arrange a replacement or a full refund as soon as possible. Thank you for your prompt attention to this matter, and I look forward to your reply.`
+
+### 10 道中文提示（可一次写完，或前 5 题 + 后 5 题分两批交）
+
+**板块 A｜积木 6A & 6B：感谢感受 + 追问细节 / 求建议（2010 / 2026 / 2014）**
+1. *(积木 6A · 2010 感谢美国同事款待)* 非常感谢你**在我访美期间的热情款待**。我尤其喜欢**我们在那家当地餐厅共进晚餐的夜晚**，因为这让我**感到宾至如归**。
+   > 
+2. *(积木 6B · 2026 视频追问 · 宾语从句)* 我很想听听关于你这次旅行的更多故事！**哪座城市的风景让你印象最深刻**，而且你有没有尝试**和美国食物截然不同的当地美食**？我也很好奇**你的家人对这次中国之行感觉如何**。
+   > 
+3. *(积木 6B · 2014 向未来室友求当地建议)* 我很想向你**请教一些关于当地生活的实用建议**。你能告诉我**我出发前应该带什么必需品**以及**去学校最方便的方式是什么**吗？我也很好奇**校园附近的天气怎么样**。
+   > 
+
+**板块 B｜积木 7：道歉改期 / 婉拒邀请（2018 + 婉拒预测）**
+4. *(积木 7 前半 · 2018 取消拜访)* 我真的很抱歉我不得不**取消下周五的拜访计划**，无法**按原计划去看望您**。不幸的是，**一场重要的学术会议与我的行程冲突**，使我无法出行。
+   > 
+5. *(积木 7 后半 · 2018 致歉与改期问句)* 我对这一突然变动可能造成的任何不便深表歉意。您介意**将我们的会面改到 7 月 15 日以完善我的论文**吗？
+   > 
+6. *(预测：婉拒邀请 · 积木 7 迁移)* 我真的很抱歉我无法**按原计划参加你本周六的聚会**。不幸的是，**一场临时的家庭活动与我的安排冲突**，使我无法到场。我对这一突然变动可能造成的任何不便深表歉意。
+   > 
+
+**板块 C｜积木 8：投诉故障 + 要求解决（2012 电子词典）**
+7. *(积木 8 前半 · 2012 投诉开头 + 故障 1)* 作为一名**最近在贵网店购买了电子词典的顾客**，我写信是想**投诉该设备的几个烦人问题并寻求妥善解决方案**。到货时我发现了两个严重问题：首先，**我一开机电池就总是发烫**，这让它很难使用。
+   > 
+8. *(积木 8 后半 · 2012 故障 2 + 求解决 + 投诉尾)* 其次，**屏幕经常无故随机闪烁并伤眼睛**。如您能尽快**安排换货或全额退款**，我将不胜感激。感谢您对此事的及时关注，期待您的回复。
+   > 
+
+**板块 D｜高频预测兜底：申请信 + 咨询信（直接复用熟词零新增模板）**
+9. *(预测：申请志愿者/实习)* 我写信是想**申请国际文化交流项目的学生志愿者岗位**。我不仅**英语沟通流利**，而且**有丰富的校园活动组织经验**，这让我能够**高效协助相关活动**。
+   > 
+10. *(预测：咨询项目细节)* 我写信是想**咨询关于贵校暑期交流项目的一些细节**。您能否告诉我**申请截止日期是什么时候**以及**该项目是否向国际学生提供奖学金**？感谢您的时间与考虑，期待您的回复。
     > 
 
 ---
 
-### AI 第 2 组统一批改区
+### AI 第 3 组统一批改区
 - *(写完后统一批改)*

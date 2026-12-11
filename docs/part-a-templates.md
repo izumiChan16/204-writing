@@ -68,7 +68,7 @@
 ### 积木 5：汇报计划步骤 / 演讲大纲 / 提辩题（2017 / 2019 / 2024）
 - **脊椎骨口诀**：`divide ... into ... clear parts/steps` / `propose the topic: "简单疑问句?"`
 - **5A · 分步计划 / 演讲大纲（2017 讲座大纲 / 2024 调研步骤）**：
-  > `I [plan / suggest] dividing [the talk / our survey] into [two / three] clear [parts / steps]. First, [步骤/部分 1], which helps [us carry out our plan efficiently / students understand ...]. Next/Second, [步骤/部分 2，如 we can split up to investigate ... / I will highlight ...]. [Finally, we can compile all our results into a concise report.]`
+  > `I [plan to divide / suggest dividing] [the talk / our survey] into [two / three] clear [parts / steps]. First, [步骤/部分 1], which helps [us carry out our plan efficiently / students understand ...]. Next/Second, [步骤/部分 2，如 we can split up to investigate ... / I will highlight ...]. [Finally, we can compile all our results into a concise report.]`
 - **5B · 提具体辩题 / 方案（2019 教授辩题）**：
   > `I would like to propose the topic: "[用引号直接写简单疑问句，如 Should cities limit private cars to ease traffic jams?]" This question is closely linked to students' daily lives and allows both sides to share clear views on [维度 1] and [维度 2].`
 

@@ -203,44 +203,82 @@ export const STUDY_NOTES: StudyNoteItem[] = [
     ],
   },
   {
+    id: 'note-plugin-a-and-tail-day12',
+    category: '核心动词与句式',
+    title: '插件 A / 尾段②③ / 积木 5 四大必守语法钉',
+    dayTag: 'Day 12',
+    summary: '大作文专项 40/40 收官与小作文第 2 组收官挖出的最后 4 颗高危语法钉，一次焊死。',
+    points: [
+      {
+        label: '1. rely heavily on 绝不漏 on + 去掉 using 防三单',
+        content:
+          '`rely` 是不及物动词，插件 A 整体焊死 **`rely/relies heavily on`**；主语尽量直接用复数名词（`digital services ... rely heavily on`），比动名词开头（`using ... relies`）更省心、永不踩动名词三单坑。',
+      },
+      {
+        label: '2. people 永远配 are + 先行词与 cater 复数对齐',
+        content:
+          '`people` 天生是复数，绝不写 people is，永远用 **`people are likely to`**；尾段②定语从句 **`that cater to different needs`** 谓语是复数 `cater`，前面先行词必须用复数（`more flexible work arrangements / fair promotion opportunities / more quality public services / more accessible sports facilities`）。',
+      },
+      {
+        label: '3. suggest dividing vs plan to divide + changes in',
+        content:
+          '积木 5A 搭配精准区分：**`I suggest dividing ... into ...`**（建议搭档）vs **`I plan to divide ... into ...`**（自己计划）；表“某方面的变化”固定配介词 **`in`**（`changes in Chinese paper-cutting`，与大作文 `tracks changes in` 同源，不用 `about`）。',
+      },
+      {
+        label: '4. 形容词后必接名词不接动词 + 限定词后必复数',
+        content:
+          '`strict supervision`（非 supervise）、`sufficient financial investment / support`（非 invest）；自检专门扫一遍 `both / many / all / several` 后面的名词词尾（`both sides`、`in many companies and classrooms`、`all our results`）。',
+      },
+    ],
+    examples: [
+      'Beyond that, digital services such as smart healthcare and online public services rely heavily on simple design and patient guidance. Yet such guidance remains relatively scarce among older adults.',
+      'Overall, this pattern is understandable in modern life, yet it is essential for consumers to strike a balance between enjoying holidays and spending wisely. With proper planning, people are likely to gain lasting benefits and enjoy a more meaningful life in the years ahead.',
+    ],
+  },
+  {
     id: 'note-noun-vs-al',
     category: '词性与名词压缩',
-    title: '3 秒秒分「实体名词直接叠」vs「8 大抽象领域用 -al」',
-    dayTag: 'Day 9–11',
+    title: '3 秒秒分「实体名词直接叠」vs「10 大抽象领域用 -al」',
+    dayTag: 'Day 9–12',
     summary: '抛掉不好区分的中文“……性的”，直接按「具体实体 vs 抽象大领域」一秒判定。',
     points: [
       {
         label: '具体实体/机构/物品 → 直接用名词作定语（省 of 和 \'s）',
         content:
-          '能摸到、有明确边界的具体实体直接放前面修饰：`university policies`、`community elderly care services`、`classroom knowledge`、`product choices`、`job market demands`、`campus activities`、`student participation`。',
+          '能摸到、有明确边界的具体实体直接放前面修饰（一律用单数）：`university policies`、`community elderly care services`、`classroom knowledge`、`product choices`、`job market demands`、`campus activities`、`development opportunities`。',
       },
       {
-        label: '8 大抽象领域 + 泛称名词 → 一律用 -al 形容词',
+        label: '10 大抽象领域 + 泛称名词 → 一律用 -al 形容词',
         content:
-          '后面接 `resources / services / value / support / skills / problems` 时认准这 8 组通杀全考研：`educational resources`、`medical resources`、`cultural value`、`financial support`、`vocational courses`、`professional skills`、`practical experience`、`social support`。',
+          '后面接 `resources / services / value / support / skills / protection / changes` 时认准这 10 组通杀全考研：`educational resources`、`medical services`、`cultural value`、`financial support`、`vocational courses`、`professional skills`、`practical experience`、`social support`、`environmental protection`、`technological changes`。',
       },
     ],
     examples: [
       'This enables new urban residents to access quality educational and medical resources more effectively in cities.',
-      'University start-up policies stand out for their strong financial support and professional guidance.',
+      'This question is closely linked to students\' daily lives and allows both sides to share clear views on travel convenience and environmental protection.',
     ],
   },
   {
     id: 'note-uncountable',
     category: '词性与名词压缩',
-    title: '大作文高频「绝对不可数名词」清单',
-    dayTag: 'Day 6–10',
-    summary: '这些词在考研作文里高频出现，牢记永远不加 -s，也不能随便在前面裸加 a。',
+    title: '考研名词「加不加 -s」3 秒秒判卡（能加“三个”吗？）',
+    dayTag: 'Day 6–12',
+    summary: '彻底治好“不知道名词加不加 -s”的内耗！考场问自己一句话：“它前面能加「三个」吗？”',
     points: [
       {
-        label: '必记清单（12 个）',
+        label: '① 不能说“三个……” → 铁打不加 -s（绝对不可数，配 remains / is）',
         content:
-          '`support`（支持）、`guidance`（指导）、`training`（培训）、`care`（照料）、`access`（触达/渠道）、`convenience`（便利）、`awareness`（意识）、`advice`（建议）、`information`（信息）、`knowledge`（知识）、`work`（工作）、`company`（陪伴）、`transportation`（交通）。',
+          '多为 `-tion / -ment / -ance / -ness` 抽象概念词，这 18 个覆盖 90% 考点：`support`、`guidance`、`supervision`、`communication`、`care`、`training`、`education`、`development`、`investment`、`funding`、`awareness`、`knowledge`、`information`、`advice`、`time`、`work`、`stress / pressure`、`convenience / access / company / transportation`。',
       },
       {
-        label: '配套语法提示',
+        label: '② 能说“三个……” → 泛指铁打必加 -s（同时干掉单数裸奔！）',
         content:
-          '作主语时动词用三单（`such awareness remains`）；想说“繁忙的工作之后”不能说 a busy daily work，应写 `after a busy day at work`；`service` 泛指不可数（`quality service`），指具体服务项目可用复数（`community elderly care services`）。',
+          '能数“三个设施 / 三个机会 / 三个措施 / 三个城市 / 三个假日”的，泛指一律直接加 `-s` 最安全：`measures`、`choices / options`、`opportunities`、`resources`、`activities`、`skills`、`needs`、`gains`、`benefits`、`issues`、`jams`、`holidays`、`venues`、`facilities`、`classrooms`、`communities`、`cities`、`brands`。',
+      },
+      {
+        label: '③ 只需分清 2 个高频双面词（不内耗）',
+        content:
+          '`service`：指抽象服务质量不加 `s`（`reliable service remains`），指一项项具体服务项目加 `s`（`public / medical / digital services remain`），只要与动词单复数一致都满分；`experience`：工作/实践经验不加 `s`（`hands-on experience`），一段段具体体验加 `s`（`travel / dining experiences`）。',
       },
     ],
   },
@@ -405,6 +443,30 @@ export const STUDY_NOTES: StudyNoteItem[] = [
     ],
   },
   {
+    id: 'note-day12-boundaries-and-retreat',
+    category: '词义边界与积累',
+    title: 'Day 12 易混词排雷 + 中文动词秒切降维法',
+    dayTag: 'Day 12',
+    summary: '一次清掉 venues/revenue、spare/space、long-term/longer 等易混词，并把“借助/过上/中小城市/冷门细节”全部降维成 100% 会拼的熟词。',
+    points: [
+      {
+        label: '5 组高危易混词秒分',
+        content:
+          '① 场地 `suitable venues`（或熟词 `places`）vs `revenue`（财政收入）；② 空闲时间 `enough free time / spare time` vs `space`（太空）；③ 长期的 `long-term development` vs `longer`（更长的）；④ 老年人 `older adults` vs `elder`（辈分长者）；⑤ 智能医疗 `smart healthcare`（`medic` 是军医）、简洁设计 `simple design`（`concise` 只修饰文字）。',
+      },
+      {
+        label: '体育/身心/中小城市地道搭配',
+        content:
+          '团队运动 `team sports`；体育设施作定语带 `-s` 写 **`sports facilities`**；身心健康锁死 **`physical and mental well-being`**（不造 body-mental）；“中小城市”零负担地道平替 **`smaller cities`**；“共同福祉”用 `shared well-being`。',
+      },
+      {
+        label: '中文卡壳词 1 秒降维（考场提速神技）',
+        content:
+          '① 中文“借助某工具”≠ borrow/cooperate，直接降维 **`using AI tools`**（或 `making use of`）；② 中文“过上……生活”直接降维 **`enjoy / have a more meaningful life`**；③ 小作文大纲/举例遇到不会拼的冷门词（如汉字 `Chinese characters`、中秋 `the Mid-Autumn Festival`），当场果断秒切 100% 会拼的熟词（`Chinese paper-cutting` / `the Dragon Boat Festival`），不卡壳、零扣分！',
+      },
+    ],
+  },
+  {
     id: 'note-spelling-anchors',
     category: '考场操作与自检',
     title: '高危拼写防手滑记忆锚（闭卷不再丢冤枉分）',
@@ -461,7 +523,7 @@ export const STUDY_NOTES: StudyNoteItem[] = [
     points: [
       {
         label: '第 1 步｜主谓单复数、冠词与 own',
-        content: '扫每句主语与动词是否一致（不可数/动名词配三单）；扫单数可数名词是否裸奔；扫 `own` 前是否带 `their / one\'s`。',
+        content: '扫每句主语与动词是否一致（不可数/动名词配三单、`people` 必配 `are`、`that cater` 前先行词必复数）；用「能加三个吗」扫单数可数名词是否裸奔、`both / many / all` 后是否漏 `-s`；扫 `own` 前是否带 `their / one\'s`。',
       },
       {
         label: '第 2 步｜时态与百分比 %',
@@ -469,7 +531,7 @@ export const STUDY_NOTES: StudyNoteItem[] = [
       },
       {
         label: '第 3 步｜高频动词铁搭',
-        content: '`tracks changes in`、`stand out for`、`cater to`、`prompt sb. to do`、`treat + 动名词 + as + 复数一致`、`reply to`、`apply for`、`feel + adj.`。',
+        content: '`tracks changes in`、`stand out for`、`rely heavily on`、`cater to`、`prompt sb. to do`、`treat + 动名词 + as + 复数一致`、`reply to`、`apply for`、`plan to divide` vs `suggest dividing`、`feel + adj.`。',
       },
       {
         label: '第 4 步｜从最后一词倒着逐词扫拼写',
