@@ -9,7 +9,7 @@ function resolveAngleSlot(id: FlashcardAngleId, index: number): AngleSlotKey {
   if (index === 4) return '插件B·动力'
   if (index === 5) return '插件B·定位'
   if (index === 6) return '插件A·受限'
-  return id === 'B-A-01' || id === 'B-A-02' ? '尾段③·平衡' : '尾段②·举措'
+  return id === 'B-A-01' || id === 'B-A-02' ? '尾段·平衡' : '尾段②·举措'
 }
 
 function angleDetails(

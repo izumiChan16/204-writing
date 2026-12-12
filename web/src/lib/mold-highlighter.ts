@@ -87,6 +87,7 @@ const PART_B_PHRASES: Record<'verb' | 'connector' | 'chunk', string[]> = {
     'is understandable in modern life',
     'it is essential to',
     'it is essential for',
+    'strike a balance between',
     'could provide',
   ],
   connector: [
@@ -111,20 +112,12 @@ const PART_B_PHRASES: Record<'verb' | 'connector' | 'chunk', string[]> = {
     'such as',
   ],
   chunk: [
-    // 只保留真正跨题不变的模板结构块、固定尾段收尾块与高频通用短状语；
-    // 所有需从 5 套抽屉挑选的主题素材词块（如 hands-on nature / classroom knowledge / rising disposable income）
-    // 均归属「素材语料」，绝不混入骨架高亮！
+    // 严格只保留跨题不变的纯模板结构块与固定收尾/副词；
+    // 凡按题切换的语料（包括 physical and mental well-being / long-term development / growing expectations / shared well-being 等尾段目标词，以及全部 5 抽屉素材词）均归属「可选语料」，绝不混入纯骨架！
     'the results of a survey on the main',
     'effortlessly',
     'more effectively',
     'anytime and anywhere',
-    'in their daily routines',
-    'in their daily study routines',
-    'in their busy daily lives',
-    'in their spare time',
-    'in daily life',
-    'in real-life situations',
-    'in the job market',
     'other options',
     'other gains',
     'other benefits',
@@ -132,11 +125,6 @@ const PART_B_PHRASES: Record<'verb' | 'connector' | 'chunk', string[]> = {
     'other factors',
     'other expectations',
     'increasingly',
-    'strike a balance between',
-    'physical and mental well-being',
-    'long-term development',
-    'growing expectations',
-    'shared well-being',
     'that cater to different needs',
     'cater to different needs',
     'is likely to bring lasting benefits in the years ahead',

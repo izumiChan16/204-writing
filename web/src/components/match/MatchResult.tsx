@@ -105,7 +105,7 @@ function MatchFeedback({ question, selected, plugin, conclusion, titleRef }: Mat
               return (
                 <li key={id} className={cn(matchPill, 'px-2 py-1', hit ? OK : 'bg-[var(--surface2)] text-[var(--ink2)]')}>
                   {hit && <span className="inline-flex shrink-0 items-center gap-0.5"><Check className="size-3 text-[var(--ok)]" aria-hidden="true" /> 合理借用 ·</span>}
-                  视角{phrase.angleIndex} · {phrase.zhCue}
+                  {phrase.badgeLabel} · {phrase.zhCue}
                 </li>
               )
             })}
@@ -118,7 +118,7 @@ function MatchFeedback({ question, selected, plugin, conclusion, titleRef }: Mat
           <ul className="mt-1 flex flex-wrap gap-1">
             {offTrack.map((id) => {
               const phrase = DRAWER_PHRASE_MAP[id]
-              return <li key={id} className={cn(matchPill, 'bg-[var(--surface)] text-[var(--ink2)]')}>视角{phrase.angleIndex} · {phrase.zhCue}</li>
+              return <li key={id} className={cn(matchPill, 'bg-[var(--surface)] text-[var(--ink2)]')}>{phrase.badgeLabel} · {phrase.zhCue}</li>
             })}
           </ul>
           <p className="mt-1.5 text-[calc(13px*var(--font-scale))] leading-relaxed text-[var(--ink)]">{question.offTrackHintZh}</p>
@@ -135,13 +135,24 @@ function AdaptationHighlights({ paragraph, adaptations, selected }: {
 }) {
   const lower = paragraph.toLowerCase()
   const spans: Array<{ start: number; end: number; id: DrawerPhraseId }> = []
-  const longestFirst = [...adaptations].sort((a, b) => b.usedAs.length - a.usedAs.length)
+  const candidates: Array<{ phraseId: DrawerPhraseId; needle: string }> = []
+  for (const { phraseId, usedAs } of adaptations) {
+    const full = usedAs.trim().toLowerCase()
+    if (full) candidates.push({ phraseId, needle: full })
+    for (const part of full.split(/\s+(?:and|rather than)\s+/)) {
+      if (part !== full && part.split(/\s+/).length >= 2) {
+        candidates.push({ phraseId, needle: part })
+      }
+    }
+  }
+  candidates.sort((a, b) => b.needle.length - a.needle.length)
 
-  for (const { phraseId, usedAs } of longestFirst) {
-    const needle = usedAs.toLowerCase()
-    if (!needle) continue
+  for (const { phraseId, needle } of candidates) {
     for (let start = lower.indexOf(needle); start !== -1; start = lower.indexOf(needle, start + 1)) {
       const end = start + needle.length
+      const before = start > 0 ? lower[start - 1] : ' '
+      const after = end < lower.length ? lower[end] : ' '
+      if (/[a-z0-9]/.test(before) || /[a-z0-9]/.test(after)) continue
       if (!spans.some((span) => start < span.end && end > span.start)) spans.push({ start, end, id: phraseId })
     }
   }
@@ -158,7 +169,7 @@ function AdaptationHighlights({ paragraph, adaptations, selected }: {
               {paragraph.slice(start, end)}
             </mark>
             <sup aria-hidden="true" className={cn('mx-0.5 whitespace-nowrap rounded px-0.5 font-sans text-[0.65em] font-bold', hit ? OK : METHOD)}>
-              视角{DRAWER_PHRASE_MAP[id].angleIndex}
+              {DRAWER_PHRASE_MAP[id].badgeLabel}
             </sup>
           </Fragment>
         )

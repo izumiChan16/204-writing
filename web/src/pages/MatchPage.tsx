@@ -8,12 +8,11 @@ import { MatchMobileActions, MatchSelection } from '@/components/match/MatchSele
 import { Switch } from '@/components/ui/switch'
 import {
   DRAWER_GROUPS, MATERIAL_MATCH_QUESTIONS,
-  type DrawerPhraseId, type MatchConclusionChoice, type MatchPluginChoice, type MatchPool, type MaterialMatchQuestion,
+  type DrawerPhraseId, type MatchConclusionChoice, type MatchDrawerId, type MatchPluginChoice, type MatchPool, type MaterialMatchQuestion,
 } from '@/data/material-match'
 import type { Navigate } from '@/lib/useHashRoute'
 import { cn } from '@/lib/utils'
 import { useStudyStore } from '@/store/useStudyStore'
-import type { FlashcardAngleId } from '@/types/content'
 
 type PoolFilter = MatchPool | 'all'
 
@@ -229,7 +228,7 @@ function MatchRound({
   const [seen, setSeen] = useState<Set<DrawerPhraseId>>(() => new Set())
   const [plugin, setPlugin] = useState<MatchPluginChoice | null>(null)
   const [conclusion, setConclusion] = useState<MatchConclusionChoice | null>(null)
-  const [activeDrawer, setActiveDrawer] = useState<FlashcardAngleId>(FIRST_DRAWER)
+  const [activeDrawer, setActiveDrawer] = useState<MatchDrawerId>(FIRST_DRAWER)
   const [showSpine, setShowSpine] = useState(false)
   const [revealed, setRevealed] = useState(false)
   const [inspectDrawers, setInspectDrawers] = useState(false)
@@ -285,9 +284,10 @@ function MatchRound({
       const target = event.target instanceof Element ? event.target : null
       if (target?.closest('input, textarea, select, [contenteditable]:not([contenteditable="false"]), [role="textbox"], [role="dialog"]')) return
 
-      if (/^[1-5]$/.test(event.key) && (!revealed || inspectDrawers)) {
+      if (/^[1-6]$/.test(event.key) && (!revealed || inspectDrawers)) {
         event.preventDefault()
-        setActiveDrawer(DRAWER_GROUPS[Number(event.key) - 1].id)
+        const targetDrawer = DRAWER_GROUPS[Number(event.key) - 1]
+        if (targetDrawer) setActiveDrawer(targetDrawer.id)
       } else if (event.key === 'ArrowLeft' && canGoBack) {
         event.preventDefault()
         onPrevious()
@@ -341,7 +341,7 @@ function MatchRound({
           {revealed && (
             <div role="group" aria-label="揭晓后视图" className="inline-grid grid-cols-2 gap-0.5 rounded-xl border border-[var(--line)] bg-[var(--surface2)]/75 p-1">
               <button type="button" aria-pressed={!inspectDrawers} onClick={() => setInspectDrawers(false)} className={cn(matchSegment, 'px-2.5')}>搭配解析与示范</button>
-              <button type="button" aria-pressed={inspectDrawers} onClick={() => setInspectDrawers(true)} className={cn(matchSegment, 'px-2.5')}>回看五套抽屉</button>
+              <button type="button" aria-pressed={inspectDrawers} onClick={() => setInspectDrawers(true)} className={cn(matchSegment, 'px-2.5')}>回看六套词库</button>
             </div>
           )}
           {(!revealed || inspectDrawers) && (
@@ -351,6 +351,7 @@ function MatchRound({
               onDrawerChange={setActiveDrawer}
               selected={selected}
               selectedPlugin={plugin}
+              selectedConclusion={conclusion}
               seen={seen}
               chineseOnly={chineseOnly}
               inspecting={revealed}

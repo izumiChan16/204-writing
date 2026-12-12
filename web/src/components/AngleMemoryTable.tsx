@@ -7,8 +7,9 @@ export const SLOT_COLORS: Record<AngleSlotKey, string> = {
   '插件A·受限': 'bg-[var(--warn-soft)] text-[var(--warn)]',
   '插件B·动力': 'bg-[var(--accent-soft)]/70 text-[var(--accent-ink)]',
   '插件B·定位': 'bg-[var(--accent-soft)]/70 text-[var(--accent-ink)]',
+  '尾段·平衡': 'bg-[var(--trap-soft)] text-[var(--trap)]',
+  '尾段②·目标': 'bg-[var(--method-soft)]/55 text-[var(--method-ink)]',
   '尾段②·举措': 'bg-[var(--trap-soft)] text-[var(--trap)]',
-  '尾段③·平衡': 'bg-[var(--trap-soft)] text-[var(--trap)]',
 }
 
 interface AngleMemoryTableProps {

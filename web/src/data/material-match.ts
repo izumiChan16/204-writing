@@ -5,6 +5,7 @@ export type MatchPool = 'exam' | 'everyday'
 export type MatchChartKind = 'multi-bar' | 'pie' | 'trend' | 'table'
 export type MatchPluginChoice = 'A' | 'B'
 export type MatchConclusionChoice = '1' | '2' | '3'
+export type MatchDrawerId = FlashcardAngleId | 'B-C-01'
 
 export type DrawerPhraseId =
   | 'B-A-01-0' | 'B-A-01-1' | 'B-A-01-2' | 'B-A-01-3' | 'B-A-01-4' | 'B-A-01-5' | 'B-A-01-6' | 'B-A-01-7'
@@ -12,12 +13,14 @@ export type DrawerPhraseId =
   | 'B-A-03-0' | 'B-A-03-1' | 'B-A-03-2' | 'B-A-03-3' | 'B-A-03-4' | 'B-A-03-5' | 'B-A-03-6' | 'B-A-03-7'
   | 'B-A-04-0' | 'B-A-04-1' | 'B-A-04-2' | 'B-A-04-3' | 'B-A-04-4' | 'B-A-04-5' | 'B-A-04-6' | 'B-A-04-7'
   | 'B-A-05-0' | 'B-A-05-1' | 'B-A-05-2' | 'B-A-05-3' | 'B-A-05-4' | 'B-A-05-5' | 'B-A-05-6' | 'B-A-05-7'
+  | 'B-C-B-01' | 'B-C-B-02' | 'B-C-B-03' | 'B-C-B-04' | 'B-C-B-05'
+  | 'B-C-G-01' | 'B-C-G-02' | 'B-C-G-03' | 'B-C-G-04'
 
 export interface DrawerPhraseEntry {
   id: DrawerPhraseId
-  angleId: FlashcardAngleId
-  angleIndex: number // 1..5
-  angleShortLabel: string
+  drawerId: MatchDrawerId
+  badgeLabel: string // '视角1'..'视角5' | '尾段'
+  angleIndex: number // 1..5 for body perspectives, 6 for conclusion drawer
   slot: AngleSlotKey
   zhCue: string
   enPhrase: string
@@ -25,8 +28,9 @@ export interface DrawerPhraseEntry {
 }
 
 export interface DrawerGroupMeta {
-  id: FlashcardAngleId
+  id: MatchDrawerId
   index: number
+  kind: 'body' | 'conclusion'
   shortLabel: string
   mobileLabel: string
   title: string
@@ -125,7 +129,7 @@ export const CONCLUSION_OPTIONS: Array<{
     id: '2',
     label: '② 机构改善',
     shortLabel: '② 机构',
-    cue: 'strike a balance → could provide ... that cater to',
+    cue: 'strike a balance → To support ... could provide',
   },
   {
     id: '3',
@@ -152,15 +156,16 @@ const ANGLE_META: Record<FlashcardAngleId, { index: number; shortLabel: string; 
   'B-A-05': { index: 5, shortLabel: '公服政策', mobileLabel: '公服' },
 }
 
-export const DRAWER_GROUPS: DrawerGroupMeta[] = (
-  ['B-A-01', 'B-A-02', 'B-A-03', 'B-A-04', 'B-A-05'] as FlashcardAngleId[]
-).map((angleId) => {
+const ANGLE_IDS: FlashcardAngleId[] = ['B-A-01', 'B-A-02', 'B-A-03', 'B-A-04', 'B-A-05']
+
+const BODY_DRAWER_GROUPS: DrawerGroupMeta[] = ANGLE_IDS.map((angleId) => {
   const card = HANDBOOK_CARDS.find((c) => c.id === angleId)
   const meta = ANGLE_META[angleId]
-  const rows = card?.angleRows ?? []
+  const rows = (card?.angleRows ?? []).slice(0, 7) // 0..6 = 纯中段 7 张卡（句2×2、句3×2、插件B×2、插件A×1）
   return {
     id: angleId,
     index: meta.index,
+    kind: 'body',
     shortLabel: meta.shortLabel,
     mobileLabel: meta.mobileLabel,
     title: card?.title ?? `视角 ${meta.index}`,
@@ -168,9 +173,9 @@ export const DRAWER_GROUPS: DrawerGroupMeta[] = (
     topics: card?.topics ?? [],
     phrases: rows.map((row, idx) => ({
       id: `${angleId}-${idx}` as DrawerPhraseId,
-      angleId,
+      drawerId: angleId,
+      badgeLabel: `视角${meta.index}`,
       angleIndex: meta.index,
-      angleShortLabel: meta.shortLabel,
       slot: row.slot,
       zhCue: row.zhCue,
       enPhrase: row.enPhrase,
@@ -179,14 +184,150 @@ export const DRAWER_GROUPS: DrawerGroupMeta[] = (
   }
 })
 
+function handbookRowPhrase(angleId: FlashcardAngleId, rowIndex: number): DrawerPhraseEntry {
+  const card = HANDBOOK_CARDS.find((c) => c.id === angleId)
+  const row = card?.angleRows?.[rowIndex]
+  return {
+    id: `${angleId}-${rowIndex}` as DrawerPhraseId,
+    drawerId: 'B-C-01',
+    badgeLabel: '尾段',
+    angleIndex: 6,
+    slot: row?.slot ?? '尾段②·举措',
+    zhCue: row?.zhCue ?? '',
+    enPhrase: row?.enPhrase ?? '',
+    tip: row?.tip,
+  }
+}
+
+const CONCLUSION_PHRASES: DrawerPhraseEntry[] = [
+  // 槽 1：尾段·平衡（strike a balance between ___）— 覆盖尾段②与尾段③全部高频平衡对
+  handbookRowPhrase('B-A-01', 7),
+  handbookRowPhrase('B-A-02', 7),
+  {
+    id: 'B-C-B-01',
+    drawerId: 'B-C-01',
+    badgeLabel: '尾段',
+    angleIndex: 6,
+    slot: '尾段·平衡',
+    zhCue: '被动休息与积极运动',
+    enPhrase: 'passive rest and active exercise',
+    tip: '老人休闲 / 锻炼 / 下班放松',
+  },
+  {
+    id: 'B-C-B-02',
+    drawerId: 'B-C-01',
+    badgeLabel: '尾段',
+    angleIndex: 6,
+    slot: '尾段·平衡',
+    zhCue: '放松休闲与个人成长',
+    enPhrase: 'relaxation and personal growth',
+    tip: '旅游目的 / 休闲娱乐',
+  },
+  {
+    id: 'B-C-B-03',
+    drawerId: 'B-C-01',
+    badgeLabel: '尾段',
+    angleIndex: 6,
+    slot: '尾段·平衡',
+    zhCue: '学业学习与实践技能',
+    enPhrase: 'academic study and practical skills',
+    tip: '毕业去向 / 兼职 / 课外兴趣',
+  },
+  {
+    id: 'B-C-B-04',
+    drawerId: 'B-C-01',
+    badgeLabel: '尾段',
+    angleIndex: 6,
+    slot: '尾段·平衡',
+    zhCue: '工作压力与个人福祉',
+    enPhrase: 'work stress and personal well-being',
+    tip: '职场满意度 / 夜校 / 混合办公',
+  },
+  {
+    id: 'B-C-B-05',
+    drawerId: 'B-C-01',
+    badgeLabel: '尾段',
+    angleIndex: 6,
+    slot: '尾段·平衡',
+    zhCue: '城市与农村发展',
+    enPhrase: 'urban and rural development',
+    tip: '城镇化 / 城乡公共服务',
+  },
+
+  // 槽 2：尾段②·支持目标（To support [人群]'s ___）— 4 选 1 全覆盖
+  {
+    id: 'B-C-G-01',
+    drawerId: 'B-C-01',
+    badgeLabel: '尾段',
+    angleIndex: 6,
+    slot: '尾段②·目标',
+    zhCue: '身心健康',
+    enPhrase: 'physical and mental well-being',
+    tip: '健康 / 锻炼 / 老人 / 减压类',
+  },
+  {
+    id: 'B-C-G-02',
+    drawerId: 'B-C-01',
+    badgeLabel: '尾段',
+    angleIndex: 6,
+    slot: '尾段②·目标',
+    zhCue: '长期发展',
+    enPhrase: 'long-term development',
+    tip: '职场 / 企业 / 个人成长类',
+  },
+  {
+    id: 'B-C-G-03',
+    drawerId: 'B-C-01',
+    badgeLabel: '尾段',
+    angleIndex: 6,
+    slot: '尾段②·目标',
+    zhCue: '日益增长的期待',
+    enPhrase: 'growing expectations',
+    tip: '消费餐饮 / 便民服务 / 适老类',
+  },
+  {
+    id: 'B-C-G-04',
+    drawerId: 'B-C-01',
+    badgeLabel: '尾段',
+    angleIndex: 6,
+    slot: '尾段②·目标',
+    zhCue: '共同福祉',
+    enPhrase: 'shared well-being',
+    tip: '城乡发展 / 公共服务均衡类',
+  },
+
+  // 槽 3：尾段②·机构举措（could provide ___ that cater to different needs）
+  handbookRowPhrase('B-A-03', 7),
+  handbookRowPhrase('B-A-04', 7),
+  handbookRowPhrase('B-A-05', 7),
+]
+
+// 视角 1/2 的插件 A 词条（简洁设计与耐心指导、专业服务与严格监管）同样可直接作为尾段②机构举措，
+// 在「6 尾段」选项卡中以同一 ID 联动展示（点击任一处同步选中，不重复计数）
+export const CONCLUSION_LINKED_MEASURE_IDS: DrawerPhraseId[] = ['B-A-01-6', 'B-A-02-6']
+
+const CONCLUSION_DRAWER_GROUP: DrawerGroupMeta = {
+  id: 'B-C-01',
+  index: 6,
+  kind: 'conclusion',
+  shortLabel: '尾段词库',
+  mobileLabel: '尾段',
+  title: '尾段专用词库：平衡两端 · 支持目标 · 机构举措',
+  summary: '尾段①直接复用中段正向词条；尾段②依次挑「平衡两端 + 支持目标 + 机构举措」；尾段③挑「平衡两端」。',
+  topics: ['strike a balance', 'To support', 'could provide'],
+  phrases: CONCLUSION_PHRASES,
+}
+
+export const DRAWER_GROUPS: DrawerGroupMeta[] = [...BODY_DRAWER_GROUPS, CONCLUSION_DRAWER_GROUP]
+
 export const DRAWER_PHRASE_MAP: Record<DrawerPhraseId, DrawerPhraseEntry> = Object.fromEntries(
   DRAWER_GROUPS.flatMap((group) => group.phrases.map((phrase) => [phrase.id, phrase])),
 ) as Record<DrawerPhraseId, DrawerPhraseEntry>
 
 // =========================================================================
-// 严守「固定骨架 + 40 条抽屉原词组装」铁律：
-// 全部 27 题中尾段均 100% 由「不变 6 句骨架/3 套尾段 + 题干图例词 + 5 套抽屉原词（原样或干净取半）」拼装，
-// 杜绝任何抽屉外生造短语或强行“假微调”，确保考场只要选对抽屉词条就能原样落笔！
+// 严守「除去纯模板骨架，其他全是可选语料」铁律：
+// 段 2（视角 1–5）与段 3（6 尾段：平衡两端 / 支持目标 / 机构举措）每一个非题干填空槽
+// 均 100% 可从选项卡直接点选并原样嵌入，杜绝“没地方选却凭空冒出来”的孤儿词块！
 // =========================================================================
 export const MATERIAL_MATCH_QUESTIONS: MaterialMatchQuestion[] = [
   // =========================================================================
@@ -265,16 +406,16 @@ export const MATERIAL_MATCH_QUESTIONS: MaterialMatchQuestion[] = [
       { label: '下棋', value: 18.4, display: '18.4%', emphasis: 'low' },
     ],
     recommendedAngles: ['B-A-03', 'B-A-05'],
-    corePhrases: ['B-A-03-0', 'B-A-03-2', 'B-A-03-6', 'B-A-03-7'],
+    corePhrases: ['B-A-03-0', 'B-A-03-2', 'B-A-03-6', 'B-C-B-01', 'B-C-G-01', 'B-A-03-7'],
     acceptablePhrases: ['B-A-01-1', 'B-A-03-3', 'B-A-05-0', 'B-A-05-4'],
     recommendedPlugin: 'A',
     recommendedConclusion: '2',
-    strategyZh: '视角 3 一套抽屉几乎全包：句 2 用「低门槛与放松特质」解释看电视和散步，句 3 用「缓解压力+增强体质」，插件 A 取「合适场地 + 有组织活动」，尾段②呼吁社区补充公共设施与活动。',
-    offTrackHintZh: '老年人日常休闲分化重在「低门槛放松」对比「场地与组织稀缺」，避免选职场就业或商业消费词条。',
+    strategyZh: '中段锁定视角 3（低门槛放松 → 缓解压力+增强体质 → 合适场地与有组织活动受限）；尾段切去「6 尾段」配齐三件套：平衡「被动休息与积极运动」+ 目标「身心健康」+ 举措「公共设施与有组织活动」。',
+    offTrackHintZh: '老年人日常休闲分化重在「低门槛放松」对比「场地与组织稀缺」，尾段选「身心健康」和设施活动，避免选职场就业或商业消费词条。',
     bodyParagraph:
       "This notable preference primarily stems from two key factors. First and foremost, watching TV and walking stand out for their low entry barrier and relaxing nature. This enables older adults to relieve daily stress and improve their physical health effortlessly in their daily routines. Beyond that, more active choices such as gardening, reading, and playing chess rely heavily on suitable venues and organized activities. Yet such public facilities remain relatively scarce in many neighborhoods. Taken together, these factors largely shape older adults' choices of leisure activities.",
     conclusionParagraph:
-      "Overall, this pattern is understandable in modern life, yet it is essential to strike a balance between passive rest and active social activities. To support older adults' physical and mental well-being, communities and local governments could provide more accessible public facilities and organized activities that cater to different needs.",
+      "Overall, this pattern is understandable in modern life, yet it is essential to strike a balance between passive rest and active exercise. To support older adults' physical and mental well-being, communities and local governments could provide more accessible public facilities and organized activities that cater to different needs.",
     adaptations: [
       {
         phraseId: 'B-A-03-0',
@@ -297,9 +438,24 @@ export const MATERIAL_MATCH_QUESTIONS: MaterialMatchQuestion[] = [
         noteZh: '原样取前半：老人不缺时间，缺的是合适场地',
       },
       {
+        phraseId: 'B-A-05-4',
+        usedAs: 'public facilities',
+        noteZh: '原样取后半：中段回指与尾段举措同步复用',
+      },
+      {
+        phraseId: 'B-C-B-01',
+        usedAs: 'passive rest and active exercise',
+        noteZh: '原样直用：尾段②核心平衡两端，一字不改',
+      },
+      {
+        phraseId: 'B-C-G-01',
+        usedAs: 'physical and mental well-being',
+        noteZh: '原样直用：尾段② To support 支持目标',
+      },
+      {
         phraseId: 'B-A-03-7',
         usedAs: 'organized activities',
-        noteZh: '原样取后半：中段插件 A 与尾段②双处复用，零额外负担',
+        noteZh: '原样取后半：中段插件 A 与尾段②双处复用',
       },
     ],
   },
@@ -324,7 +480,7 @@ export const MATERIAL_MATCH_QUESTIONS: MaterialMatchQuestion[] = [
     recommendedPlugin: 'A',
     acceptablePlugins: ['B'],
     recommendedConclusion: '1',
-    strategyZh: '全程锁定视角 4 原词拼装：句 2 取「实践价值 + 实用技能培训」，句 3 取「运用课堂知识 + 提升实践技能」，插件 A 直接取「有效沟通」+ 视角 5「专业指导」解释团队合作垫底，尾段①肯定价值。',
+    strategyZh: '全程锁定视角 4 原词拼装：句 2 取「实践价值 + 实用技能培训」，句 3 取「运用课堂知识 + 提升实践技能」，插件 A 直接取「有效沟通」+ 视角 5「专业指导」解释团队合作垫底，尾段①直接复用实践价值与教育意义。',
     offTrackHintZh: '本题主轴是高校劳动课的实践收获与协作指导不足，集中在视角 4（可搭视角 5 专业指导），不必选消费或医疗词条。',
     bodyParagraph:
       "This notable pattern primarily stems from two key factors. First and foremost, practical labor courses stand out for their high practical value and practical skill training. This enables students to apply classroom knowledge and improve their practical skills more effectively in real-life situations. Beyond that, other gains such as enhancing teamwork skills rely heavily on effective communication and professional guidance. Yet such support remains relatively scarce in many classrooms. Taken together, these factors largely shape students' main gains from practical labor courses.",
@@ -386,7 +542,7 @@ export const MATERIAL_MATCH_QUESTIONS: MaterialMatchQuestion[] = [
     acceptablePhrases: ['B-A-01-0', 'B-A-01-1', 'B-A-01-2', 'B-A-05-0', 'B-A-05-2'],
     recommendedPlugin: 'B',
     recommendedConclusion: '1',
-    strategyZh: '十年持续走高属于纯正向趋势：句 2 借视角 1 高便利高效率写科普渠道，句 3 原样上视角 5「获取健康知识与防常见病」，插件 B 原样叠加「健康意识增强 + 政策支持」与「日常必需对比负担」，尾段①展望。',
+    strategyZh: '十年持续走高属于纯正向趋势：句 2 借视角 1 高便利高效率写科普渠道，句 3 原样上视角 5「获取健康知识与防常见病」，插件 B 原样叠加「健康意识增强 + 政策支持」与「日常必需对比负担」，尾段①直接复用展望。',
     offTrackHintZh: '十年大幅攀升用插件 B 双正向驱动 + 尾段①，不需要选场地或指导稀缺类词条。',
     bodyParagraph:
       "This notable trend primarily stems from two key factors. First and foremost, public health campaigns and digital media stand out for their high accessibility and high efficiency. This enables ordinary residents to access scientific health knowledge and prevent common diseases more effectively in daily life. Beyond that, growing health awareness and strong policy support prompt citizens to pay more attention to daily health. Consequently, Chinese residents increasingly treat health management as an indispensable part of daily life rather than a burden. Taken together, these factors largely shape the steady rise in residents' health literacy.",
@@ -443,7 +599,7 @@ export const MATERIAL_MATCH_QUESTIONS: MaterialMatchQuestion[] = [
     acceptablePhrases: ['B-A-02-5', 'B-A-03-5', 'B-A-05-4', 'B-A-05-7'],
     recommendedPlugin: 'B',
     recommendedConclusion: '1',
-    strategyZh: '网购与农村快递爆发：句 2 原样上视角 1「便利与多样商品」，句 3 用视角 2「满足日常需求」，插件 B 拼「收入增长 + 更快移动网络」与「日常必需对比昂贵奢侈品」，尾段①正向肯定。',
+    strategyZh: '网购与农村快递爆发：句 2 原样上视角 1「便利与多样商品」，句 3 用视角 2「满足日常需求」，插件 B 拼「收入增长 + 更快移动网络」与「日常必需对比昂贵奢侈品」，尾段①直接复用正向肯定。',
     offTrackHintZh: '全国和农村双双高速增长，锁定视角 1（数字便利）+ 视角 2（收入消费）走插件 B，无需写稀缺短板。',
     bodyParagraph:
       "This notable trend primarily stems from two key factors. First and foremost, online shopping stands out for its high accessibility and diverse product choices. This enables both urban and rural consumers to meet their daily needs effortlessly anytime and anywhere. Beyond that, rising disposable income and faster mobile networks prompt rural residents to shop online more frequently. Consequently, both urban and rural residents increasingly treat express delivery as an indispensable part of daily life rather than an expensive luxury. Taken together, these factors largely shape Chinese residents' lifestyle.",
@@ -498,16 +654,16 @@ export const MATERIAL_MATCH_QUESTIONS: MaterialMatchQuestion[] = [
       { label: '团体活动', value: 15.8, display: '15.8%', emphasis: 'low' },
     ],
     recommendedAngles: ['B-A-03', 'B-A-04'],
-    corePhrases: ['B-A-03-0', 'B-A-03-2', 'B-A-03-6', 'B-A-03-7'],
-    acceptablePhrases: ['B-A-01-1', 'B-A-03-3', 'B-A-03-4', 'B-A-04-1', 'B-A-05-4'],
+    corePhrases: ['B-A-03-0', 'B-A-03-2', 'B-A-03-6', 'B-C-G-01', 'B-A-03-7'],
+    acceptablePhrases: ['B-A-01-1', 'B-A-03-3', 'B-A-03-4', 'B-A-04-1', 'B-A-05-4', 'B-C-B-01'],
     recommendedPlugin: 'A',
     recommendedConclusion: '2',
-    strategyZh: '个人锻炼高、团体锻炼低，视角 3 整套通杀：句 2 用「低门槛 + 灵活时间」，句 3 拼「增强体质 + 缓解日常压力」，插件 A 原样直上「合适场地与空闲时间」，尾段②原样直上「便利体育设施与有组织活动」。',
-    offTrackHintZh: '看到「独自锻炼高、团体活动低」的显著落差，锁定视角 3 走插件 A（场地时间稀缺）+ 尾段②（社区增设设施）。',
+    strategyZh: '中段视角 3 通杀（低门槛+灵活时间 → 增强体质与减压 → 场地与空闲时间受限）；尾段切去「6 尾段」选目标「身心健康」+ 举措「便利体育设施与有组织活动」，平衡两端紧扣图表的独自锻炼与有组织活动。',
+    offTrackHintZh: '看到「独自锻炼高、团体活动低」的显著落差，锁定视角 3 走插件 A + 尾段②（身心健康 + 体育设施与有组织活动）。',
     bodyParagraph:
       "This notable preference primarily stems from two key factors. First and foremost, exercising alone and working out with friends stand out for their low entry barrier and flexible schedules. This enables busy residents to improve their physical health and relieve daily stress effortlessly in their daily routines. Beyond that, other options such as family workouts and group activities rely heavily on suitable venues and enough free time. Yet such public facilities remain relatively scarce in many communities. Taken together, these factors largely shape urban residents' exercise habits.",
     conclusionParagraph:
-      "Overall, this pattern is understandable in modern life, yet it is essential to strike a balance between individual workouts and group exercise. To support residents' physical and mental well-being, communities and local governments could provide more accessible sports facilities and organized activities that cater to different needs.",
+      "Overall, this pattern is understandable in modern life, yet it is essential to strike a balance between individual workouts and organized activities. To support residents' physical and mental well-being, communities and local governments could provide more accessible sports facilities and organized activities that cater to different needs.",
     adaptations: [
       {
         phraseId: 'B-A-03-0',
@@ -535,9 +691,19 @@ export const MATERIAL_MATCH_QUESTIONS: MaterialMatchQuestion[] = [
         noteZh: '原样直用：一字不改解释为何家庭和团体锻炼偏低',
       },
       {
+        phraseId: 'B-A-05-4',
+        usedAs: 'public facilities',
+        noteZh: '原样取后半：句 5 回指社区公共设施稀缺',
+      },
+      {
+        phraseId: 'B-C-G-01',
+        usedAs: 'physical and mental well-being',
+        noteZh: '原样直用：尾段② To support 支持目标',
+      },
+      {
         phraseId: 'B-A-03-7',
         usedAs: 'more accessible sports facilities and organized activities',
-        noteZh: '原样直用：尾段②一字不改直接落地',
+        noteZh: '原样直用：尾段②一字不改落地，前句同步借 organized activities',
       },
     ],
   },
@@ -621,16 +787,16 @@ export const MATERIAL_MATCH_QUESTIONS: MaterialMatchQuestion[] = [
       { label: '自主创业', steps: '1.3% (2013) → 2.6% (2018)', delta: '五年翻倍 ↑', direction: 'up' },
     ],
     recommendedAngles: ['B-A-04', 'B-A-05'],
-    corePhrases: ['B-A-04-0', 'B-A-04-3', 'B-A-05-1', 'B-A-04-5'],
+    corePhrases: ['B-A-04-0', 'B-A-04-3', 'B-A-05-1', 'B-A-04-5', 'B-C-B-03'],
     acceptablePhrases: ['B-A-04-4', 'B-A-05-4', 'B-A-04-6'],
     recommendedPlugin: 'B',
     recommendedConclusion: '3',
-    strategyZh: '4 条抽屉原词严丝合缝撑满全段：视角 4 负责升学的「实践价值与职业优势 → 提升技能增强竞争力」，视角 5 原样直上「资金支持与专业指导」解释创业翻倍，插件 B 落位「宝贵成长机会对比额外负担」，尾段③平衡学术与实践。',
-    offTrackHintZh: '毕业生升学与创业双增，锁定视角 4（成长就业）+ 视角 5（创业扶持政策与指导），不要扯健康或餐饮消费。',
+    strategyZh: '中段视角 4+5 严丝合缝（实践与职业优势 → 提升技能增强竞争力 → 资金支持与专业指导 → 宝贵成长机会对比额外负担）；尾段③切去「6 尾段」原样直选「学业学习与实践技能」。',
+    offTrackHintZh: '毕业生升学与创业双增，锁定视角 4（成长就业）+ 视角 5（创业扶持）+ 尾段「学业学习与实践技能」，不要扯健康或餐饮消费。',
     bodyParagraph:
       "This notable trend primarily stems from two key factors. First and foremost, pursuing further education stands out for its high practical value and career advantages. This enables young graduates to improve their professional skills and boost their competitiveness more effectively in the job market. Beyond that, strong financial support and professional guidance prompt ambitious graduates to start their own businesses. Consequently, they increasingly treat further study and entrepreneurship as valuable growth opportunities rather than extra burdens. Taken together, these factors largely shape university graduates' post-graduation choices.",
     conclusionParagraph:
-      'Overall, this trend is understandable in modern life, yet it is essential for graduates to strike a balance between academic knowledge and practical skills. With continued support from universities and society, graduates are likely to gain lasting benefits and achieve better development in the years ahead.',
+      'Overall, this trend is understandable in modern life, yet it is essential for graduates to strike a balance between academic study and practical skills. With continued support from universities and society, graduates are likely to gain lasting benefits and achieve better development in the years ahead.',
     adaptations: [
       {
         phraseId: 'B-A-04-0',
@@ -652,6 +818,11 @@ export const MATERIAL_MATCH_QUESTIONS: MaterialMatchQuestion[] = [
         usedAs: 'valuable growth opportunities rather than extra burdens',
         noteZh: '原样直用：复数 further study and entrepreneurship 完美匹配复数定位',
       },
+      {
+        phraseId: 'B-C-B-03',
+        usedAs: 'academic study and practical skills',
+        noteZh: '原样直用：尾段③核心平衡两端',
+      },
     ],
   },
   {
@@ -671,18 +842,18 @@ export const MATERIAL_MATCH_QUESTIONS: MaterialMatchQuestion[] = [
       { label: '其他', value: 4.7, display: '4.7%', emphasis: 'low' },
     ],
     recommendedAngles: ['B-A-02', 'B-A-03'],
-    corePhrases: ['B-A-02-2', 'B-A-02-4', 'B-A-02-5', 'B-A-02-6'],
+    corePhrases: ['B-A-02-2', 'B-A-02-4', 'B-A-02-5', 'B-C-G-03', 'B-A-02-6'],
     acceptablePhrases: ['B-A-02-1', 'B-A-02-7', 'B-A-03-0', 'B-A-03-2'],
     recommendedPlugin: 'B',
     acceptablePlugins: ['A'],
     recommendedConclusion: '2',
     acceptableConclusions: ['3'],
-    strategyZh: '视角 2 消费升级王牌题：句 2 借「放松特质 + 专业服务」承接环境与服务，句 3 原样直上「享受美食与增进亲情」，插件 B 原样用「收入增长 → 享受生活对比昂贵奢侈品」，尾段②原样呼吁「专业服务与严格监管」。',
-    offTrackHintZh: '价格只占 8.4%，重点是看重体验的消费升级（视角 2），不要选就业竞争或公共医疗词条。',
+    strategyZh: '中段视角 2 消费升级王牌（放松与专业服务 → 享受美食与增进亲情 → 收入增长 → 享受生活对比奢侈品）；尾段②切去「6 尾段」选目标「日益增长的期待」+ 举措「专业服务与严格监管」，平衡两端借「享受美食与理性消费」。',
+    offTrackHintZh: '价格只占 8.4%，重点是看重体验的消费升级（视角 2）与尾段「日益增长的期待」，不要选就业或身心健康目标词。',
     bodyParagraph:
       "This notable preference primarily stems from two key factors. First and foremost, unique restaurants stand out for their relaxing nature and professional service. This enables consumers to enjoy quality food and strengthen family bonds effortlessly in their busy daily lives. Beyond that, rising disposable income prompts consumers to value quality and personal experience more. Consequently, they increasingly treat dining out as a way to enjoy life rather than an expensive luxury. Taken together, these factors largely shape consumers' restaurant choices.",
     conclusionParagraph:
-      "Overall, this pattern is understandable in modern life, yet it is essential to strike a balance between enjoying quality food and spending wisely. To support consumers' growing expectations, restaurants and local regulators could provide professional service and strict supervision that cater to different needs.",
+      "Overall, this pattern is understandable in modern life, yet it is essential to strike a balance between professional service and spending wisely. To support consumers' growing expectations, restaurants and local regulators could provide professional service and strict supervision that cater to different needs.",
     adaptations: [
       {
         phraseId: 'B-A-03-0',
@@ -692,7 +863,7 @@ export const MATERIAL_MATCH_QUESTIONS: MaterialMatchQuestion[] = [
       {
         phraseId: 'B-A-02-2',
         usedAs: 'enjoy quality food and strengthen family bonds',
-        noteZh: '原样直用：一整条原词直接完成句 3',
+        noteZh: '原样直用：一整条原词完成句 3，尾段同步借 enjoying quality food',
       },
       {
         phraseId: 'B-A-02-4',
@@ -705,14 +876,19 @@ export const MATERIAL_MATCH_QUESTIONS: MaterialMatchQuestion[] = [
         noteZh: '原样直用：消费升级最稳的句 5 定位',
       },
       {
+        phraseId: 'B-A-02-7',
+        usedAs: 'spending wisely',
+        noteZh: '原样取后半：尾段②与 enjoying quality food 组成理性餐饮平衡',
+      },
+      {
+        phraseId: 'B-C-G-03',
+        usedAs: 'growing expectations',
+        noteZh: '原样直用：尾段② To support 支持目标（消费者日益增长的期待）',
+      },
+      {
         phraseId: 'B-A-02-6',
         usedAs: 'professional service and strict supervision',
         noteZh: '原样直用：尾段②直接呼吁餐饮服务与监管升级',
-      },
-      {
-        phraseId: 'B-A-02-7',
-        usedAs: 'spending wisely',
-        noteZh: '原样取后半：尾段②自然衔接到理性餐饮消费平衡',
       },
     ],
   },
@@ -734,7 +910,7 @@ export const MATERIAL_MATCH_QUESTIONS: MaterialMatchQuestion[] = [
     acceptablePhrases: ['B-A-02-2', 'B-A-03-0', 'B-A-05-4', 'B-A-05-6'],
     recommendedPlugin: 'B',
     recommendedConclusion: '1',
-    strategyZh: '文旅热单抽屉（视角 2）几乎通吃：句 2 原样直上「文化价值与教育意义」，句 3 拼「获取知识 + 增进亲情」，插件 B 原样用「收入增长与文化自信」+「享受生活对比昂贵奢侈品」，尾段①回扣文化教育意义。',
+    strategyZh: '文旅热单抽屉（视角 2）几乎通吃：句 2 原样直上「文化价值与教育意义」，句 3 拼「获取知识 + 增进亲情」，插件 B 原样用「收入增长与文化自信」+「享受生活对比昂贵奢侈品」，尾段①直接复用文化教育意义。',
     offTrackHintZh: '馆数与人次双双强劲攀升，属于文旅消费与文化自信双利好，走插件 B + 尾段①最贴切。',
     bodyParagraph:
       'This notable trend primarily stems from two key factors. First and foremost, visiting museums stands out for its rich cultural value and educational significance. This enables citizens of all ages to access knowledge and strengthen family bonds effortlessly in their spare time. Beyond that, rising disposable income and stronger cultural confidence prompt more families to take part in cultural activities. Consequently, Chinese residents increasingly treat museum visits as a way to enjoy life rather than an expensive luxury. Taken together, these factors largely shape the steady growth in museum visits.',
@@ -785,17 +961,17 @@ export const MATERIAL_MATCH_QUESTIONS: MaterialMatchQuestion[] = [
       { label: '培养独立', value: 6, display: '6%', emphasis: 'low' },
     ],
     recommendedAngles: ['B-A-03', 'B-A-04'],
-    corePhrases: ['B-A-03-0', 'B-A-03-2', 'B-A-03-6', 'B-A-04-6'],
+    corePhrases: ['B-A-03-0', 'B-A-03-2', 'B-A-03-6', 'B-A-04-6', 'B-C-B-02'],
     acceptablePhrases: ['B-A-02-5', 'B-A-02-7', 'B-A-04-5'],
     recommendedPlugin: 'A',
     acceptablePlugins: ['B'],
     recommendedConclusion: '3',
-    strategyZh: '赏景减压占七成、交友独立仅 15%：视角 3 原样包办句 2「低门槛与放松特质」和句 3「欣赏美景与缓解压力」，插件 A 取「空闲时间 + 有效沟通」解释交友独立偏低，尾段③用「享受假期与个人成长」个人平衡收尾。',
-    offTrackHintZh: '旅游目的明显偏重「赏景+减压」，锁定视角 3；尾段选③个人规划平衡，不必呼吁政府建公共设施。',
+    strategyZh: '中段视角 3 原样包办句 2「低门槛与放松特质」和句 3「欣赏美景与缓解压力」，插件 A 取「空闲时间 + 有效沟通」解释交友独立偏低；尾段③切去「6 尾段」原样直选「放松休闲与个人成长」。',
+    offTrackHintZh: '旅游目的明显偏重「赏景+减压」，锁定视角 3；尾段选③个人规划（放松休闲与个人成长），不必呼吁政府建公共设施。',
     bodyParagraph:
       "This notable preference primarily stems from two key factors. First and foremost, enjoying scenery and relieving pressure stand out for their low entry barrier and relaxing nature. This enables university students to enjoy beautiful scenery and relieve daily stress effortlessly after busy study. Beyond that, other purposes such as making friends and developing independence rely heavily on enough free time and effective communication. Yet such opportunities remain relatively scarce during short student trips. Taken together, these factors largely shape university students' travel purposes.",
     conclusionParagraph:
-      'Overall, this pattern is understandable in modern life, yet it is essential for students to strike a balance between enjoying holidays and personal growth. With proper planning, students are likely to gain lasting benefits and enjoy a more meaningful life in the years ahead.',
+      'Overall, this pattern is understandable in modern life, yet it is essential for students to strike a balance between relaxation and personal growth. With proper planning, students are likely to gain lasting benefits and enjoy a more meaningful life in the years ahead.',
     adaptations: [
       {
         phraseId: 'B-A-03-0',
@@ -818,9 +994,9 @@ export const MATERIAL_MATCH_QUESTIONS: MaterialMatchQuestion[] = [
         noteZh: '原样取后半：直接解释广交朋友（9%）所需的社交前提',
       },
       {
-        phraseId: 'B-A-02-7',
-        usedAs: 'enjoying holidays',
-        noteZh: '原样取前半：尾段③个人平衡无缝承接',
+        phraseId: 'B-C-B-02',
+        usedAs: 'relaxation and personal growth',
+        noteZh: '原样直用：尾段③核心平衡两端，精准呼应减压与成长',
       },
     ],
   },
@@ -844,8 +1020,8 @@ export const MATERIAL_MATCH_QUESTIONS: MaterialMatchQuestion[] = [
     acceptablePhrases: ['B-A-02-0', 'B-A-02-3'],
     recommendedPlugin: 'B',
     recommendedConclusion: '3',
-    strategyZh: '视角 2 单抽屉五连原词通杀：文化价值 → 享受美食与增进亲情 → 收入增长与文化自信 → 享受生活对比昂贵奢侈品 → 尾段③原样直上「享受假期与理性消费」。',
-    offTrackHintZh: '春节花销纯粹属于传统节日人情消费与收入提升，集中在视角 2 + 尾段③，无需跨去职场或医疗抽屉。',
+    strategyZh: '中段视角 2 全程原词（文化价值 → 享受美食与增进亲情 → 收入增长与文化自信 → 享受生活对比昂贵奢侈品）；尾段③切去「6 尾段」原样直选「享受假期与理性消费」。',
+    offTrackHintZh: '春节花销纯粹属于传统节日人情消费与收入提升，集中在视角 2 + 尾段「享受假期与理性消费」，无需跨去职场或医疗抽屉。',
     bodyParagraph:
       "This notable preference primarily stems from two key factors. First and foremost, exchanging New Year gifts stands out for its rich cultural value. This enables urban residents to enjoy quality food and strengthen family bonds effortlessly during holidays. Beyond that, rising disposable income and stronger cultural confidence prompt families to spend more freely on gifts, meals, and travel. Consequently, people increasingly treat holiday spending as a way to enjoy life rather than an expensive luxury. Taken together, these factors largely shape residents' Spring Festival spending habits.",
     conclusionParagraph:
@@ -892,13 +1068,13 @@ export const MATERIAL_MATCH_QUESTIONS: MaterialMatchQuestion[] = [
       { label: '乡村人口', steps: '834M (1990) → 807M (2000) → 674M (2010)', delta: '持续缓降 ↓', direction: 'down' },
     ],
     recommendedAngles: ['B-A-05', 'B-A-04'],
-    corePhrases: ['B-A-04-6', 'B-A-05-2', 'B-A-05-6', 'B-A-05-7'],
-    acceptablePhrases: ['B-A-05-0', 'B-A-05-4', 'B-A-04-0', 'B-A-02-4'],
+    corePhrases: ['B-A-05-2', 'B-A-05-6', 'B-C-B-05', 'B-C-G-04', 'B-A-05-7'],
+    acceptablePhrases: ['B-A-04-6', 'B-A-05-0', 'B-A-05-4', 'B-A-04-0', 'B-A-02-4'],
     recommendedPlugin: 'A',
     acceptablePlugins: ['B'],
     recommendedConclusion: '2',
-    strategyZh: '城镇化拉动 + 农村资源短板，视角 5 三条专属原词全员上阵：句 2 城市「清晰发展机会 + 就近便利」，句 3 原样直上「获取优质教育医疗资源」，插件 A 原样写农村缺「资金投入与专业人才」，尾段②原样呼吁「农村优质公共服务」。',
-    offTrackHintZh: '城乡人口变迁核心是教育医疗公共资源落差与城乡均衡发展，直接抓视角 5 原词，不要套个人休闲词条。',
+    strategyZh: '中段视角 5 原词上阵（城市发展机会与就近便利 → 获取优质教育医疗资源 → 农村缺资金投入与专业人才）；尾段②切去「6 尾段」配齐三件套：平衡「城市与农村发展」+ 目标「共同福祉」+ 举措「农村优质公共服务」。',
+    offTrackHintZh: '城乡人口变迁核心是教育医疗公共资源落差与城乡均衡发展，直接抓视角 5 与尾段城乡三件套，不要套个人休闲词条。',
     bodyParagraph:
       "This notable trend primarily stems from two key factors. First and foremost, urban areas stand out for their clear development opportunities and convenient access. This enables new urban residents to access quality educational and medical resources more effectively in cities. Beyond that, quality educational and medical services in rural areas rely heavily on sufficient financial investment and qualified professionals. Yet such resources remain relatively scarce in many rural areas. Taken together, these factors largely shape China's urban and rural population shift.",
     conclusionParagraph:
@@ -925,6 +1101,16 @@ export const MATERIAL_MATCH_QUESTIONS: MaterialMatchQuestion[] = [
         noteZh: '原样直用：一整条原词落地插件 A，精准解释农村短板',
       },
       {
+        phraseId: 'B-C-B-05',
+        usedAs: 'urban and rural development',
+        noteZh: '原样直用：尾段②城乡平衡两端',
+      },
+      {
+        phraseId: 'B-C-G-04',
+        usedAs: 'shared well-being',
+        noteZh: '原样直用：尾段② To support 城乡共同福祉',
+      },
+      {
         phraseId: 'B-A-05-7',
         usedAs: 'more quality public services in rural areas',
         noteZh: '原样直用：尾段②一字不改直接呼吁补齐农村公共服务',
@@ -947,16 +1133,16 @@ export const MATERIAL_MATCH_QUESTIONS: MaterialMatchQuestion[] = [
       { label: '大一', value: 67.77, display: '67.77%', emphasis: 'neutral' },
     ],
     recommendedAngles: ['B-A-04'],
-    corePhrases: ['B-A-04-0', 'B-A-04-3', 'B-A-04-4', 'B-A-04-5'],
+    corePhrases: ['B-A-04-0', 'B-A-04-3', 'B-A-04-4', 'B-A-04-5', 'B-C-B-03'],
     acceptablePhrases: ['B-A-04-1', 'B-A-04-2'],
     recommendedPlugin: 'B',
     recommendedConclusion: '3',
-    strategyZh: '纯视角 4 四连原词零改动通关：实践价值与职业优势 → 提升专业技能增强竞争力 → 就业竞争与技术变化 → 宝贵成长机会对比额外负担，尾段③提醒平衡学业与兼职。',
-    offTrackHintZh: '大一到大四普遍兼职且大四飙升，全部 4 个槽位直接从视角 4 原样提取，无需借用健康或文旅抽屉。',
+    strategyZh: '中段纯视角 4 四连原词零改动通关（实践价值与职业优势 → 提升技能增强竞争力 → 就业竞争与技术变化 → 宝贵成长机会对比额外负担）；尾段③切去「6 尾段」原样直选「学业学习与实践技能」。',
+    offTrackHintZh: '大一到大四普遍兼职且大四飙升，全部中段直接从视角 4 原样提取，尾段选「学业学习与实践技能」，无需借用健康或文旅抽屉。',
     bodyParagraph:
       "This notable pattern primarily stems from two key factors. First and foremost, part-time jobs stand out for their high practical value and career advantages. This enables college students to improve their professional skills and boost their competitiveness more effectively in the job market. Beyond that, a competitive job market and rapid technological changes prompt senior students to prepare for future careers earlier. Consequently, college students increasingly treat part-time jobs as valuable growth opportunities rather than extra burdens. Taken together, these factors largely shape college students' participation in part-time jobs.",
     conclusionParagraph:
-      'Overall, this pattern is understandable in modern life, yet it is essential for students to strike a balance between academic studies and part-time jobs. With proper planning, students are likely to gain lasting benefits and achieve better development in the years ahead.',
+      'Overall, this pattern is understandable in modern life, yet it is essential for students to strike a balance between academic study and practical skills. With proper planning, students are likely to gain lasting benefits and achieve better development in the years ahead.',
     adaptations: [
       {
         phraseId: 'B-A-04-0',
@@ -977,6 +1163,11 @@ export const MATERIAL_MATCH_QUESTIONS: MaterialMatchQuestion[] = [
         phraseId: 'B-A-04-5',
         usedAs: 'valuable growth opportunities rather than extra burdens',
         noteZh: '原样直用：一字不改落地句 5（复数 jobs 对应复数定位）',
+      },
+      {
+        phraseId: 'B-C-B-03',
+        usedAs: 'academic study and practical skills',
+        noteZh: '原样直用：尾段③学业与实践平衡两端',
       },
     ],
   },
@@ -1004,12 +1195,12 @@ export const MATERIAL_MATCH_QUESTIONS: MaterialMatchQuestion[] = [
       ],
     },
     recommendedAngles: ['B-A-04', 'B-A-03'],
-    corePhrases: ['B-A-04-1', 'B-A-03-2', 'B-A-04-6', 'B-A-04-7'],
-    acceptablePhrases: ['B-A-03-0', 'B-A-04-4', 'B-A-05-1'],
+    corePhrases: ['B-A-04-1', 'B-A-03-2', 'B-A-04-6', 'B-C-B-04', 'B-C-G-02', 'B-A-04-7'],
+    acceptablePhrases: ['B-A-03-0', 'B-A-04-4', 'B-A-05-1', 'B-C-G-01'],
     recommendedPlugin: 'A',
     recommendedConclusion: '2',
-    strategyZh: '唯一交叉表抓极端反差：50+ 岁岗位相对「灵活安排与轻松特质」便于「缓解日常压力」；41–50 岁痛点直接原样套视角 4「发展机会与有效沟通」走插件 A，尾段②原样套「灵活工作与公平晋升」。',
-    offTrackHintZh: '41–50 岁高达 64% 不满意是典型职场痛点，必须选视角 4 插件 A + 尾段②，不可用①正向展望！',
+    strategyZh: '中段抓极端反差（50+ 岁灵活轻松减压 vs 41–50 岁缺发展机会与有效沟通）；尾段②切去「6 尾段」配齐职场三件套：平衡「工作压力与个人福祉」+ 目标「长期发展」+ 举措「灵活工作与公平晋升」。',
+    offTrackHintZh: '41–50 岁高达 64% 不满意是典型职场痛点，必须选视角 4 插件 A + 尾段②职场三件套，不可用①正向展望！',
     bodyParagraph:
       'This notable pattern primarily stems from two key factors. First and foremost, senior roles held by employees over 50 stand out for their flexible schedules and relaxing nature. This enables older employees to relieve daily stress and feel satisfied with their daily work effortlessly. Beyond that, job satisfaction among workers aged 41 to 50 relies heavily on clear development opportunities and effective communication. Yet such support remains relatively scarce in many companies. Taken together, these factors largely shape employee job satisfaction across age groups.',
     conclusionParagraph:
@@ -1034,6 +1225,16 @@ export const MATERIAL_MATCH_QUESTIONS: MaterialMatchQuestion[] = [
         phraseId: 'B-A-04-6',
         usedAs: 'clear development opportunities and effective communication',
         noteZh: '原样直用：一字不改直击 41–50 岁组职场瓶颈',
+      },
+      {
+        phraseId: 'B-C-B-04',
+        usedAs: 'work stress and personal well-being',
+        noteZh: '原样直用：尾段②职场平衡两端',
+      },
+      {
+        phraseId: 'B-C-G-02',
+        usedAs: 'long-term development',
+        noteZh: '原样直用：尾段② To support 员工长期发展',
       },
       {
         phraseId: 'B-A-04-7',
@@ -1061,7 +1262,7 @@ export const MATERIAL_MATCH_QUESTIONS: MaterialMatchQuestion[] = [
     acceptablePhrases: ['B-A-01-1', 'B-A-02-6', 'B-A-05-4'],
     recommendedPlugin: 'B',
     recommendedConclusion: '1',
-    strategyZh: '国货汽车反超外资，视角 2 四连原词通杀：性价比 + 多样选择 → 满足需求与支持国货 → 收入增长与文化自信 → 享受生活对比昂贵奢侈品，尾段①正向肯定国货崛起。',
+    strategyZh: '国货汽车反超外资，视角 2 四连原词通杀：性价比 + 多样选择 → 满足需求与支持国货 → 收入增长与文化自信 → 享受生活对比昂贵奢侈品，尾段①直接复用正向肯定。',
     offTrackHintZh: '核心亮点是国产品牌市占率跃升反超，选视角 2（性价比、支持国货、收入与文化自信）最贴切。',
     bodyParagraph:
       'This notable trend primarily stems from two key factors. First and foremost, domestic car brands stand out for their high cost-effectiveness and diverse product choices. This enables ordinary families to meet their daily needs and support domestic brands more effectively at reasonable prices. Beyond that, rising disposable income and stronger cultural confidence prompt Chinese drivers to value quality and domestic brands more. Consequently, consumers increasingly treat owning a domestic car as a way to enjoy life rather than an expensive luxury. Taken together, these factors largely shape the changing car market in China.',
@@ -1113,7 +1314,7 @@ export const MATERIAL_MATCH_QUESTIONS: MaterialMatchQuestion[] = [
     acceptablePhrases: ['B-A-01-2', 'B-A-02-4', 'B-A-02-5'],
     recommendedPlugin: 'B',
     recommendedConclusion: '1',
-    strategyZh: '数字通信普及开山题：视角 1 原词主导（高便利与多样选择 → 保持联系 + 获取知识 → 更快移动网络叠加视角 2 收入增长），句 5 拼「日常必需对比昂贵奢侈品」，尾段①肯定科技与收入增长。',
+    strategyZh: '数字通信普及开山题：视角 1 原词主导（高便利与多样选择 → 保持联系 + 获取知识 → 更快移动网络叠加视角 2 收入增长），句 5 拼「日常必需对比昂贵奢侈品」，尾段①直接复用展望。',
     offTrackHintZh: '手机用户在发展中国家暴涨十倍，主攻视角 1（便利、联系、网络）+ 视角 2（收入），适合插件 B + 尾段①。',
     bodyParagraph:
       'This notable trend primarily stems from two key factors. First and foremost, mobile phones stand out for their high accessibility and diverse product choices. This enables ordinary residents to stay connected and access knowledge effortlessly anytime and anywhere. Beyond that, rising disposable income and faster mobile networks prompt residents in developing countries to adopt mobile services faster. Consequently, people increasingly treat using mobile phones as an indispensable part of daily life rather than an expensive luxury. Taken together, these factors largely shape the global spread of mobile phones.',
@@ -1159,7 +1360,7 @@ export const MATERIAL_MATCH_QUESTIONS: MaterialMatchQuestion[] = [
   },
 
   // =========================================================================
-  // 池 2：10 道「真题同款日常微切口」陌生题（100% 检验抽屉原词现场拼装力）
+  // 池 2：10 道「真题同款日常微切口」陌生题（100% 检验中尾段全槽位组装力）
   // =========================================================================
   {
     id: 'daily-01',
@@ -1181,7 +1382,7 @@ export const MATERIAL_MATCH_QUESTIONS: MaterialMatchQuestion[] = [
     recommendedPlugin: 'B',
     acceptablePlugins: ['A'],
     recommendedConclusion: '1',
-    strategyZh: '典型「公园 20 分钟效应」民生微切口：视角 3 直接提供全套「低门槛放松 + 赏景减压 + 健康意识」，借视角 5「维护良好的公共设施」托举公园绿地建设，走插件 B + 尾段①一气呵成。',
+    strategyZh: '典型「公园 20 分钟效应」民生微切口：视角 3 直接提供全套「低门槛放松 + 赏景减压 + 健康意识」，借视角 5「维护良好的公共设施」托举公园绿地建设，走插件 B + 尾段①直接复用收尾。',
     offTrackHintZh: '年轻人在免费城市公园里减压亲近自然，主打「健康减压 + 城市绿地公共设施」，无需生套网购或职场词条。',
     bodyParagraph:
       "This notable preference primarily stems from two key factors. First and foremost, visiting city parks stands out for its low entry barrier and relaxing nature. This enables young people to enjoy beautiful scenery and relieve daily stress effortlessly after busy study or work. Beyond that, growing health awareness and well-maintained public facilities prompt young residents to spend more weekends outdoors. Consequently, they increasingly treat visiting parks as an indispensable part of daily life rather than an expensive luxury. Taken together, these factors largely shape young people's weekend leisure choices.",
@@ -1239,7 +1440,7 @@ export const MATERIAL_MATCH_QUESTIONS: MaterialMatchQuestion[] = [
     acceptablePhrases: ['B-A-04-3', 'B-A-05-4', 'B-A-04-1'],
     recommendedPlugin: 'B',
     recommendedConclusion: '1',
-    strategyZh: '与 2024 劳动课高度同源但四项收获都较积极——直接从「视角 4」一把抓齐 4 个槽位：实践价值 → 运用知识与培养协作 → 就业竞争叠加政策支持 → 视志愿活动为宝贵成长机会而非额外负担，尾段①肯定。',
+    strategyZh: '与 2024 劳动课高度同源但四项收获都较积极——直接从「视角 4」一把抓齐 4 个槽位：实践价值 → 运用知识与培养协作 → 就业竞争叠加政策支持 → 视志愿活动为宝贵成长机会而非额外负担，尾段①直接复用肯定。',
     offTrackHintZh: '四项全是积极校园实践收获且无极端失衡，套视角 4 + 插件 B + 尾段①，不用硬凑稀缺或批判角度。',
     bodyParagraph:
       "This notable pattern primarily stems from two key factors. First and foremost, campus volunteer programs stand out for their high practical value and career advantages. This enables university students to apply classroom knowledge and develop teamwork skills more effectively in real-life situations. Beyond that, a competitive job market and strong policy support prompt students to seek meaningful social practice. Consequently, they increasingly treat volunteer activities as valuable growth opportunities rather than extra burdens. Taken together, these factors largely shape university students' main gains from volunteering.",
@@ -1288,21 +1489,21 @@ export const MATERIAL_MATCH_QUESTIONS: MaterialMatchQuestion[] = [
       { label: '菜品多样', value: 10.8, display: '10.8%', emphasis: 'low' },
     ],
     recommendedAngles: ['B-A-05', 'B-A-02'],
-    corePhrases: ['B-A-05-0', 'B-A-02-1', 'B-A-02-2', 'B-A-02-6'],
-    acceptablePhrases: ['B-A-02-3', 'B-A-01-1', 'B-A-05-6'],
+    corePhrases: ['B-A-05-0', 'B-A-02-1', 'B-A-02-2', 'B-A-02-6', 'B-C-G-03'],
+    acceptablePhrases: ['B-A-02-3', 'B-A-01-1', 'B-A-05-6', 'B-A-02-7'],
     recommendedPlugin: 'A',
     recommendedConclusion: '2',
-    strategyZh: '接地气的民生便民调查，跨抽屉混搭威力最大：视角 5 的「就近便利」+ 视角 2 的「性价比」和「享受美食 + 满足日常」，插件 A 用视角 2 的「专业服务与严格监管」解释菜品与品控短板，尾段②建言社区与监管方。',
-    offTrackHintZh: '社区食堂主打「省时+实惠」，且「菜品多样」明显偏低，适合插件 A（专业服务与监管稀缺）+ 尾段②。',
+    strategyZh: '中段跨抽屉混搭（就近便利 + 性价比 → 享受美食满足日常 → 专业服务与严格监管受限）；尾段②切去「6 尾段」选目标「日益增长的期待」+ 联动举措「专业服务与严格监管」，平衡两端复用「就近便利与严格监管」。',
+    offTrackHintZh: '社区食堂主打「省时+实惠」且菜品品控偏弱，适合插件 A + 尾段②（目标选「日益增长的期待」+ 专业服务与严格监管）。',
     bodyParagraph:
       "This notable preference primarily stems from two key factors. First and foremost, community canteens stand out for their convenient access and high cost-effectiveness. This enables local residents to enjoy quality food and meet their daily needs effortlessly at reasonable prices. Beyond that, other expectations such as diverse menus and strict food safety rely heavily on professional service and strict supervision. Yet such reliable service remains relatively scarce in many older neighborhoods. Taken together, these factors largely shape residents' choices of community canteens.",
     conclusionParagraph:
-      "Overall, this pattern is understandable in modern life, yet it is essential to strike a balance between convenient access and reliable food quality. To support residents' growing expectations, communities and local regulators could provide professional service and strict supervision that cater to different needs.",
+      "Overall, this pattern is understandable in modern life, yet it is essential to strike a balance between convenient access and strict supervision. To support residents' growing expectations, communities and local regulators could provide professional service and strict supervision that cater to different needs.",
     adaptations: [
       {
         phraseId: 'B-A-05-0',
         usedAs: 'convenient access',
-        noteZh: '原样取前半：抽屉 5 社区服务无缝嫁接社区食堂',
+        noteZh: '原样取前半：抽屉 5 社区服务无缝嫁接社区食堂，尾段平衡同步复用',
       },
       {
         phraseId: 'B-A-02-1',
@@ -1320,9 +1521,14 @@ export const MATERIAL_MATCH_QUESTIONS: MaterialMatchQuestion[] = [
         noteZh: '原样取前半：配 at reasonable prices 紧扣便民实惠',
       },
       {
+        phraseId: 'B-C-G-03',
+        usedAs: 'growing expectations',
+        noteZh: '原样直用：尾段② To support 居民日益增长的期待',
+      },
+      {
         phraseId: 'B-A-02-6',
         usedAs: 'professional service and strict supervision',
-        noteZh: '原样直用：插件 A 与尾段②同时复用，直击食安与品控',
+        noteZh: '原样直用：插件 A 与尾段②双处复用，前句同步借 strict supervision',
       },
     ],
   },
@@ -1342,17 +1548,17 @@ export const MATERIAL_MATCH_QUESTIONS: MaterialMatchQuestion[] = [
       { label: '线下社交', value: 17.6, display: '17.6%', emphasis: 'low' },
     ],
     recommendedAngles: ['B-A-03', 'B-A-01'],
-    corePhrases: ['B-A-03-0', 'B-A-03-2', 'B-A-03-6', 'B-A-03-7'],
-    acceptablePhrases: ['B-A-01-1', 'B-A-04-7', 'B-A-03-3'],
+    corePhrases: ['B-A-03-0', 'B-A-03-2', 'B-A-03-6', 'B-C-B-01', 'B-C-G-01', 'B-A-03-7'],
+    acceptablePhrases: ['B-A-01-1', 'B-A-04-7', 'B-A-03-3', 'B-C-B-04'],
     recommendedPlugin: 'A',
     recommendedConclusion: '2',
     acceptableConclusions: ['3'],
-    strategyZh: '2025 老人休闲的「职场青年翻版」！几乎整套原词借用视角 3：低门槛放松解释刷手机躺平，插件 A 写户外运动和社交依赖合适场地与空闲时间，尾段②呼吁社区和企业提供便利体育设施与有组织活动。',
-    offTrackHintZh: '被动刷屏远高于主动运动社交，不是纯积极趋势——用插件 A 拆解「场地与时间稀缺」再接②机构改善或③个人平衡。',
+    strategyZh: '2025 老人休闲的「职场青年翻版」！中段全用视角 3（低门槛放松 → 缓解压力 → 场地与空闲时间受限）；尾段②切去「6 尾段」配齐三件套：平衡「被动休息与积极运动」+ 目标「身心健康」+ 举措「便利体育设施与有组织活动」。',
+    offTrackHintZh: '被动刷屏远高于主动运动社交，用插件 A 拆解「场地与时间稀缺」，再接尾段②健康三件套。',
     bodyParagraph:
       "This notable preference primarily stems from two key factors. First and foremost, watching short videos and resting at home stand out for their low entry barrier and relaxing nature. This enables busy office workers to relieve daily stress effortlessly after long working hours. Beyond that, more active choices such as outdoor sports and offline gatherings rely heavily on suitable venues and enough free time. Yet such sports facilities and organized activities remain relatively scarce in many urban communities. Taken together, these factors largely shape office workers' after-work relaxation habits.",
     conclusionParagraph:
-      "Overall, this pattern is understandable in modern life, yet it is essential to strike a balance between passive screen time and active physical exercise. To support office workers' physical and mental well-being, communities and companies could provide more accessible sports facilities and organized activities that cater to different needs.",
+      "Overall, this pattern is understandable in modern life, yet it is essential to strike a balance between passive rest and active exercise. To support office workers' physical and mental well-being, communities and companies could provide more accessible sports facilities and organized activities that cater to different needs.",
     adaptations: [
       {
         phraseId: 'B-A-03-0',
@@ -1368,6 +1574,16 @@ export const MATERIAL_MATCH_QUESTIONS: MaterialMatchQuestion[] = [
         phraseId: 'B-A-03-6',
         usedAs: 'suitable venues and enough free time',
         noteZh: '原样直用：一字未动完美打通插件 A',
+      },
+      {
+        phraseId: 'B-C-B-01',
+        usedAs: 'passive rest and active exercise',
+        noteZh: '原样直用：尾段②平衡被动躺平与积极锻炼',
+      },
+      {
+        phraseId: 'B-C-G-01',
+        usedAs: 'physical and mental well-being',
+        noteZh: '原样直用：尾段② To support 上班族身心健康',
       },
       {
         phraseId: 'B-A-03-7',
@@ -1396,7 +1612,7 @@ export const MATERIAL_MATCH_QUESTIONS: MaterialMatchQuestion[] = [
     recommendedPlugin: 'B',
     recommendedConclusion: '1',
     acceptableConclusions: ['2'],
-    strategyZh: '「性价比 + 环保」恰好命中抽屉 2 原本给新能源汽车准备的原词！叠加抽屉 1「更快移动网络」和抽屉 5 给绿色出行准备的「负责任的生活方式而非不便选择」，跨题原词直用秒杀陌生题。',
+    strategyZh: '「性价比 + 环保」恰好命中抽屉 2 原本给新能源汽车准备的原词！叠加抽屉 1「更快移动网络」和抽屉 5 给绿色出行准备的「负责任的生活方式而非不便选择」，尾段①直接复用收尾。',
     offTrackHintZh: '记住「词块按逻辑借，不按话题名死锁」——新能源的「性价比与环保」和绿色出行的「负责生活方式」放二手平台天生一对！',
     bodyParagraph:
       "This notable preference primarily stems from two key factors. First and foremost, secondhand platforms stand out for their high cost-effectiveness and eco-friendly nature. This enables urban residents to meet their daily needs effortlessly at reasonable prices while reducing waste. Beyond that, faster mobile networks and strong policy support prompt more citizens to buy and sell idle items. Consequently, urban residents increasingly treat secondhand shopping as a responsible lifestyle rather than an inconvenient choice. Taken together, these factors largely shape urban residents' reasons for using secondhand platforms.",
@@ -1443,12 +1659,12 @@ export const MATERIAL_MATCH_QUESTIONS: MaterialMatchQuestion[] = [
       { label: '老年群体（60 岁以上）', steps: '11% (2019) → 19% (2022) → 29% (2025)', delta: '仍明显偏低 ↑', direction: 'up' },
     ],
     recommendedAngles: ['B-A-01', 'B-A-05'],
-    corePhrases: ['B-A-01-1', 'B-A-01-3', 'B-A-01-6', 'B-A-05-0'],
-    acceptablePhrases: ['B-A-01-0', 'B-A-05-2', 'B-A-05-6'],
+    corePhrases: ['B-A-01-1', 'B-A-01-3', 'B-A-01-6', 'B-A-05-0', 'B-C-G-03'],
+    acceptablePhrases: ['B-A-01-0', 'B-A-05-2', 'B-A-05-6', 'B-C-G-04'],
     recommendedPlugin: 'A',
     recommendedConclusion: '2',
-    strategyZh: '双线都在涨但老年组明显落后，切忌只顾着夸科技！前两句用视角 1「高便利高效率 + 省通勤」，插件 A 直接原样上抽屉 1 专治数字鸿沟的「简洁设计与耐心指导」，尾段②呼吁社区提供「贴心日常照料与耐心指导」。',
-    offTrackHintZh: '看到「中青年高、老年人低」的代际落差，立刻触发插件 A（简洁设计与耐心指导稀缺）+ 尾段②（适老改善）。',
+    strategyZh: '中段视角 1（高便利高效率 + 省通勤 → 简洁设计与耐心指导受限）；尾段②切去「6 尾段」选目标「日益增长的期待」+ 联动举措「简洁设计与耐心指导」，平衡两端直接拼「高效率与贴心日常照料」。',
+    offTrackHintZh: '看到「中青年高、老年人低」的代际落差，立刻触发插件 A（简洁设计与耐心指导）+ 尾段②（期待目标与适老指导）。',
     bodyParagraph:
       "This notable trend primarily stems from two key factors. First and foremost, online public services and smart healthcare stand out for their high accessibility and high efficiency. This enables young and middle-aged residents to save commuting time and handle daily matters effortlessly anytime and anywhere. Beyond that, older adults' use of digital services relies heavily on simple design and patient guidance. Yet such guidance remains relatively scarce in many local communities. Taken together, these factors largely shape the age gap in using digital public services.",
     conclusionParagraph:
@@ -1462,7 +1678,7 @@ export const MATERIAL_MATCH_QUESTIONS: MaterialMatchQuestion[] = [
       {
         phraseId: 'B-A-01-0',
         usedAs: 'high efficiency',
-        noteZh: '原样取前半：中段与尾段②两处复用，突出线上办事高效率',
+        noteZh: '原样取前半：中段与尾段②平衡两端复用',
       },
       {
         phraseId: 'B-A-01-3',
@@ -1470,14 +1686,19 @@ export const MATERIAL_MATCH_QUESTIONS: MaterialMatchQuestion[] = [
         noteZh: '原样取后半：线上办事挂号不用跑腿排队，正好用省通勤时间',
       },
       {
+        phraseId: 'B-A-05-0',
+        usedAs: 'attentive daily care',
+        noteZh: '原样取后半：尾段②与高效率组成平衡两端',
+      },
+      {
+        phraseId: 'B-C-G-03',
+        usedAs: 'growing expectations',
+        noteZh: '原样直用：尾段② To support 老年人日益增长的期待',
+      },
+      {
         phraseId: 'B-A-01-6',
         usedAs: 'simple design and patient guidance',
         noteZh: '原样直用：数字鸿沟题专属原词，插件 A 与尾段②双处复用',
-      },
-      {
-        phraseId: 'B-A-05-0',
-        usedAs: 'attentive daily care',
-        noteZh: '原样取后半：尾段②精准平衡数字效率与适老化照料',
       },
     ],
   },
@@ -1502,8 +1723,8 @@ export const MATERIAL_MATCH_QUESTIONS: MaterialMatchQuestion[] = [
     acceptablePlugins: ['A'],
     recommendedConclusion: '3',
     acceptableConclusions: ['1'],
-    strategyZh: '「视角 1 AI 学习全套四连」零改动实战：高效个性化支持 → 获取知识与可靠信息 → 更快移动网络与就业竞争驱动 → 视 AI 为学习助手而非纯娱乐工具；尾段③原样直上「用 AI 工具与保持独立思考」。',
-    offTrackHintZh: '校园学习辅助主打「高效+个性化+独立思考平衡」，抽屉 1 几乎 4 槽全包，不用硬扯消费或公共设施。',
+    strategyZh: '中段视角 1 AI 三连零改动（高效个性化支持 → 获取知识与可靠信息 → 视 AI 为学习助手而非纯娱乐工具）；尾段③切去「6 尾段」原样直选「用 AI 与保持独立思考」。',
+    offTrackHintZh: '校园学习辅助主打「高效+个性化+独立思考平衡」，中段看视角 1、尾段选「用 AI 与保持独立思考」，不用硬扯消费或公共设施。',
     bodyParagraph:
       "This notable preference primarily stems from two key factors. First and foremost, AI learning tools and online courses stand out for their high efficiency and personalized support. This enables university students to access knowledge and search for reliable information effortlessly in their spare time. Beyond that, faster mobile networks and a competitive job market prompt students to rely on digital study aids more frequently. Consequently, students increasingly treat AI tools as efficient learning assistants rather than pure entertainment tools. Taken together, these factors largely shape university students' after-class study habits.",
     conclusionParagraph:
@@ -1556,17 +1777,16 @@ export const MATERIAL_MATCH_QUESTIONS: MaterialMatchQuestion[] = [
       { label: '计划转行副业', value: 28.6, display: '28.6%', emphasis: 'low' },
     ],
     recommendedAngles: ['B-A-04', 'B-A-03'],
-    corePhrases: ['B-A-04-1', 'B-A-04-3', 'B-A-04-4', 'B-A-04-5'],
-    acceptablePhrases: ['B-A-03-2', 'B-A-04-0', 'B-A-05-4'],
+    corePhrases: ['B-A-04-1', 'B-A-04-3', 'B-A-04-4', 'B-A-04-5', 'B-C-B-04'],
+    acceptablePhrases: ['B-A-03-2', 'B-A-04-0', 'B-A-05-4', 'B-C-B-03'],
     recommendedPlugin: 'B',
     recommendedConclusion: '3',
-    acceptableConclusions: ['1'],
-    strategyZh: '青年夜校/业余技能课直接命中「视角 4 终身学习全套四连」：灵活安排与技能培训 → 提升专业技能增强竞争力 → 就业竞争与科技变化驱动 → 视为宝贵成长机会而非额外负担，尾段③提醒平衡工作与自我提升。',
-    offTrackHintZh: '夜校核心是「灵活学习 + 职场竞争力 + 减压成长」，直接调用抽屉 4（可辅以抽屉 3 减压），无需套消费或农村服务。',
+    strategyZh: '中段视角 4 四连原词（灵活安排与技能培训 → 提升专业技能增强竞争力 → 就业竞争与科技变化 → 宝贵成长机会对比额外负担）；尾段③切去「6 尾段」选「工作压力与个人福祉」原词平衡日常工作与夜校自我提升。',
+    offTrackHintZh: '夜校核心是「灵活学习 + 职场竞争力 + 减压成长」，中段调视角 4，尾段选职场平衡对，无需套消费或农村服务。',
     bodyParagraph:
       "This notable preference primarily stems from two key factors. First and foremost, evening skill courses stand out for their flexible schedules and practical skill training. This enables young workers to improve their professional skills and boost their competitiveness more effectively after work. Beyond that, a competitive job market and rapid technological changes prompt young employees to keep learning new skills. Consequently, they increasingly treat after-work courses as valuable growth opportunities rather than extra burdens. Taken together, these factors largely shape young workers' motivations for taking evening courses.",
     conclusionParagraph:
-      'Overall, this pattern is understandable in modern life, yet it is essential for young workers to strike a balance between daily work demands and practical skill training. With proper planning, young employees are likely to gain lasting benefits and achieve better development in the years ahead.',
+      'Overall, this pattern is understandable in modern life, yet it is essential for young workers to strike a balance between work stress and personal well-being. With proper planning, young employees are likely to gain lasting benefits and achieve better development in the years ahead.',
     adaptations: [
       {
         phraseId: 'B-A-04-1',
@@ -1588,6 +1808,11 @@ export const MATERIAL_MATCH_QUESTIONS: MaterialMatchQuestion[] = [
         usedAs: 'valuable growth opportunities rather than extra burdens',
         noteZh: '原样直用：复数 courses 对应复数 opportunities / burdens',
       },
+      {
+        phraseId: 'B-C-B-04',
+        usedAs: 'work stress and personal well-being',
+        noteZh: '原样直用：尾段③提醒上班族在工作压力与身心福祉间保持平衡',
+      },
     ],
   },
   {
@@ -1605,17 +1830,16 @@ export const MATERIAL_MATCH_QUESTIONS: MaterialMatchQuestion[] = [
       { label: '价格与距离', value: 10.5, display: '10.5%', emphasis: 'low' },
     ],
     recommendedAngles: ['B-A-03', 'B-A-04', 'B-A-02'],
-    corePhrases: ['B-A-03-1', 'B-A-03-3', 'B-A-02-4', 'B-A-04-5'],
-    acceptablePhrases: ['B-A-03-4', 'B-A-04-0', 'B-A-04-2'],
+    corePhrases: ['B-A-03-1', 'B-A-03-3', 'B-A-02-4', 'B-A-04-5', 'B-C-B-03'],
+    acceptablePhrases: ['B-A-03-4', 'B-A-04-0', 'B-A-04-2', 'B-C-B-02'],
     recommendedPlugin: 'B',
     recommendedConclusion: '3',
-    acceptableConclusions: ['1'],
-    strategyZh: '类似 2018 选餐厅的「家长教育消费升级」：价格只占 10.5%，兴趣与综合能力占近七成！借抽屉 3（亲近自然激发好奇 + 增强体质与亲子联系）配抽屉 2（收入增长）和抽屉 4（宝贵成长机会），尾段③写平衡学业与兴趣。',
-    offTrackHintZh: '家长看重兴趣与综合能力远超价格和刷题，属于家庭教育观念升级，把抽屉 3、2、4 串联起来最自然。',
+    strategyZh: '中段借视角 3（亲近自然激发好奇 + 增强体质与亲子联系）配视角 2（收入增长）与视角 4（宝贵成长机会）；尾段③切去「6 尾段」原样直选「学业学习与实践技能」，精准平衡升学与综合素质。',
+    offTrackHintZh: '家长看重兴趣与综合能力远超价格和刷题，把视角 3/2/4 串联中段，尾段选「学业学习与实践技能」。',
     bodyParagraph:
       "This notable preference primarily stems from two key factors. First and foremost, hands-on and nature-based activities stand out for their close contact with nature and value in sparking curiosity. This enables children to improve their physical health and strengthen parent-child bonds effortlessly outside the classroom. Beyond that, rising disposable income and growing health awareness prompt parents to focus more on all-round growth. Consequently, families increasingly treat extracurricular activities as valuable growth opportunities rather than extra burdens. Taken together, these factors largely shape parents' choices of extracurricular activities.",
     conclusionParagraph:
-      "Overall, this pattern is understandable in modern life, yet it is essential for parents to strike a balance between academic study and children's personal interests. With proper planning, children are likely to gain lasting benefits and achieve better development in the years ahead.",
+      'Overall, this pattern is understandable in modern life, yet it is essential for parents to strike a balance between academic study and practical skills. With proper planning, children are likely to gain lasting benefits and achieve better development in the years ahead.',
     adaptations: [
       {
         phraseId: 'B-A-03-1',
@@ -1642,6 +1866,11 @@ export const MATERIAL_MATCH_QUESTIONS: MaterialMatchQuestion[] = [
         usedAs: 'valuable growth opportunities rather than extra burdens',
         noteZh: '原样直用：把课外兴趣定位成成长机会而非额外负担',
       },
+      {
+        phraseId: 'B-C-B-03',
+        usedAs: 'academic study and practical skills',
+        noteZh: '原样直用：尾段③平衡学业辅导与综合实践能力',
+      },
     ],
   },
   {
@@ -1667,16 +1896,16 @@ export const MATERIAL_MATCH_QUESTIONS: MaterialMatchQuestion[] = [
       ],
     },
     recommendedAngles: ['B-A-01', 'B-A-04'],
-    corePhrases: ['B-A-04-1', 'B-A-01-3', 'B-A-04-6', 'B-A-04-7'],
+    corePhrases: ['B-A-04-1', 'B-A-01-3', 'B-A-04-6', 'B-C-B-04', 'B-C-G-02', 'B-A-04-7'],
     acceptablePhrases: ['B-A-01-0', 'B-A-04-4'],
     recommendedPlugin: 'A',
     recommendedConclusion: '2',
-    strategyZh: '2012 交叉表格的现代职场版！视角 1（保持联系与省通勤）解释中坚员工为何大力支持，视角 4（发展机会与有效沟通稀缺）走插件 A 解释资深/新人顾虑，尾段②原样套「更灵活的工作安排与公平晋升机会」。',
-    offTrackHintZh: '不同工龄意见分化且老员工反对率达 40%，必须走插件 A（沟通与晋升机制稀缺）+ 尾段②（企业制度完善）。',
+    strategyZh: '2012 交叉表格的现代职场版！中段视角 1+4（灵活高效 → 保持联系省通勤 → 发展机会与有效沟通受限）；尾段②切去「6 尾段」配齐职场三件套：平衡「工作压力与个人福祉」+ 目标「长期发展」+ 举措「灵活工作与公平晋升」。',
+    offTrackHintZh: '不同工龄意见分化且老员工反对率达 40%，必须走插件 A + 尾段②职场三件套。',
     bodyParagraph:
       "This notable pattern primarily stems from two key factors. First and foremost, hybrid work stands out for its flexible schedules and high efficiency. This enables mid-career employees to stay connected and save commuting time effortlessly in their busy daily lives. Beyond that, effective cross-team collaboration and fair career evaluation rely heavily on clear development opportunities and effective communication. Yet such support remains relatively scarce in many traditional companies. Taken together, these factors largely shape employees' attitudes toward hybrid work across tenure groups.",
     conclusionParagraph:
-      "Overall, this pattern is understandable in modern life, yet it is essential to strike a balance between work flexibility and team efficiency. To support employees' long-term development, companies could provide more flexible work arrangements and fair promotion opportunities that cater to different needs.",
+      "Overall, this pattern is understandable in modern life, yet it is essential to strike a balance between work stress and personal well-being. To support employees' long-term development, companies could provide more flexible work arrangements and fair promotion opportunities that cater to different needs.",
     adaptations: [
       {
         phraseId: 'B-A-04-1',
@@ -1697,6 +1926,16 @@ export const MATERIAL_MATCH_QUESTIONS: MaterialMatchQuestion[] = [
         phraseId: 'B-A-04-6',
         usedAs: 'clear development opportunities and effective communication',
         noteZh: '原样直用：解释跨团队协作与考评顾虑为何受限',
+      },
+      {
+        phraseId: 'B-C-B-04',
+        usedAs: 'work stress and personal well-being',
+        noteZh: '原样直用：尾段②平衡工作负荷与员工福祉',
+      },
+      {
+        phraseId: 'B-C-G-02',
+        usedAs: 'long-term development',
+        noteZh: '原样直用：尾段② To support 员工长期发展',
       },
       {
         phraseId: 'B-A-04-7',

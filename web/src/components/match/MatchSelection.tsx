@@ -13,8 +13,9 @@ const SLOT_ORDER: Record<AngleSlotKey, number> = {
   '插件A·受限': 3,
   '插件B·动力': 4,
   '插件B·定位': 5,
-  '尾段②·举措': 6,
-  '尾段③·平衡': 7,
+  '尾段·平衡': 6,
+  '尾段②·目标': 7,
+  '尾段②·举措': 8,
 }
 
 const SLOT_SHORT: Record<AngleSlotKey, string> = {
@@ -23,8 +24,9 @@ const SLOT_SHORT: Record<AngleSlotKey, string> = {
   '插件A·受限': '插件A',
   '插件B·动力': 'B·动力',
   '插件B·定位': 'B·定位',
-  '尾段②·举措': '尾段②',
-  '尾段③·平衡': '尾段③',
+  '尾段·平衡': '尾段·平衡',
+  '尾段②·目标': '尾段②·目标',
+  '尾段②·举措': '尾段②·举措',
 }
 
 interface MatchSelectionProps {
@@ -80,18 +82,20 @@ export function MatchSelection({
         <span aria-live="polite" className="text-xs font-semibold text-[var(--accent-ink)] tabular-nums">已选 {selected.size} 条</span>
         {!revealed && (
           <>
-            <span className="text-[11px] text-[var(--ink2)]">建议 2–4 条</span>
+            <span className="text-[11px] text-[var(--ink2)]">中段 3–4 条 + 尾段 1–3 条</span>
             {selected.size > 0 && <button type="button" onClick={onClear} className={cn(matchButton, 'ml-auto min-h-7 px-1 text-[var(--ink2)] hover:text-[var(--accent-ink)]')}>清空</button>}
           </>
         )}
       </div>
       {selected.size ? (
-        <ul className="flex max-h-28 flex-wrap gap-1 overflow-y-auto p-0.5">
+        <ul className="flex max-h-32 flex-wrap gap-1 overflow-y-auto p-0.5">
           {[...selected]
             .sort((a, b) => SLOT_ORDER[DRAWER_PHRASE_MAP[a].slot] - SLOT_ORDER[DRAWER_PHRASE_MAP[b].slot])
             .map((id) => {
               const phrase = DRAWER_PHRASE_MAP[id]
-              const label = `${SLOT_SHORT[phrase.slot]} · 视角${phrase.angleIndex} ${phrase.zhCue}`
+              const label = phrase.drawerId === 'B-C-01'
+                ? `${SLOT_SHORT[phrase.slot]} · ${phrase.zhCue}`
+                : `${SLOT_SHORT[phrase.slot]} · ${phrase.badgeLabel} ${phrase.zhCue}`
               const classes = 'inline-flex min-h-8 items-center gap-1 rounded-lg bg-[var(--accent-soft)] px-1.5 text-left text-[calc(11px*var(--font-scale))] font-semibold leading-snug text-[var(--accent-ink)]'
               return (
                 <li key={id}>
@@ -105,7 +109,7 @@ export function MatchSelection({
             })}
         </ul>
       ) : (
-        <p className="text-xs leading-snug text-[var(--ink2)]">{revealed ? '本次直接查看了参考搭配' : '从 5 套抽屉点选 2–4 条，支持跨抽屉混搭'}</p>
+        <p className="text-xs leading-snug text-[var(--ink2)]">{revealed ? '本次直接查看了参考搭配' : '在 1–5 中段抽屉与 6 尾段词库中按骨架顺序点选'}</p>
       )}
       {!revealed && (
         <div className="space-y-2 border-t border-[var(--line)] pt-2">

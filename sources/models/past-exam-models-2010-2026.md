@@ -48,7 +48,7 @@
 >
 > This notable preference primarily stems from two key factors. First and foremost, watching TV and walking stand out for their low entry barrier and relaxing nature. This enables older adults to relieve daily stress and improve their physical health effortlessly in their daily routines. Beyond that, more active choices such as gardening, reading, and playing chess rely heavily on suitable venues and organized activities. Yet such public facilities remain relatively scarce in many neighborhoods. Taken together, these factors largely shape older adults' choices of leisure activities.
 >
-> Overall, this pattern is understandable in modern life, yet it is essential to strike a balance between passive rest and active social activities. To support older adults' physical and mental well-being, communities and local governments could provide more accessible public facilities and organized activities that cater to different needs.
+> Overall, this pattern is understandable in modern life, yet it is essential to strike a balance between passive rest and active exercise. To support older adults' physical and mental well-being, communities and local governments could provide more accessible public facilities and organized activities that cater to different needs.
 
 - **复用标签**：`多选柱图（个人标杆）`｜`6 句底座 + 插件 A（视角 1 + 视角 5）`｜`尾段②机构改善`
 
@@ -148,7 +148,7 @@
 >
 > This notable preference primarily stems from two key factors. First and foremost, exercising alone and working out with friends stand out for their low entry barrier and flexible schedules. This enables busy residents to improve their physical health and relieve daily stress effortlessly in their daily routines. Beyond that, other options such as family workouts and group activities rely heavily on suitable venues and enough free time. Yet such public facilities remain relatively scarce in many communities. Taken together, these factors largely shape urban residents' exercise habits.
 >
-> Overall, this pattern is understandable in modern life, yet it is essential to strike a balance between individual workouts and group exercise. To support residents' physical and mental well-being, communities and local governments could provide more accessible sports facilities and organized activities that cater to different needs.
+> Overall, this pattern is understandable in modern life, yet it is essential to strike a balance between individual workouts and organized activities. To support residents' physical and mental well-being, communities and local governments could provide more accessible sports facilities and organized activities that cater to different needs.
 
 - **复用标签**：`多选柱图（chosen by）`｜`6 句底座 + 插件 A（flexible nature）`｜`尾段②机构改善`
 
@@ -202,7 +202,7 @@
 >
 > This notable trend primarily stems from two key factors. First and foremost, pursuing further education stands out for its high practical value and career advantages. This enables young graduates to improve their professional skills and boost their competitiveness more effectively in the job market. Beyond that, strong financial support and professional guidance prompt ambitious graduates to start their own businesses. Consequently, they increasingly treat further study and entrepreneurship as valuable growth opportunities rather than extra burdens. Taken together, these factors largely shape university graduates' post-graduation choices.
 >
-> Overall, this trend is understandable in modern life, yet it is essential for graduates to strike a balance between academic knowledge and practical skills. With continued support from universities and society, graduates are likely to gain lasting benefits and achieve better development in the years ahead.
+> Overall, this trend is understandable in modern life, yet it is essential for graduates to strike a balance between academic study and practical skills. With continued support from universities and society, graduates are likely to gain lasting benefits and achieve better development in the years ahead.
 
 - **复用标签**：`动态对比柱图（declined / doubling）`｜`6 句底座 + 插件 B（more effectively）`｜`尾段③个人平衡`
 
@@ -227,7 +227,7 @@
 >
 > This notable preference primarily stems from two key factors. First and foremost, unique restaurants stand out for their relaxing nature and professional service. This enables consumers to enjoy quality food and strengthen family bonds effortlessly in their busy daily lives. Beyond that, rising disposable income prompts consumers to value quality and personal experience more. Consequently, they increasingly treat dining out as a way to enjoy life rather than an expensive luxury. Taken together, these factors largely shape consumers' restaurant choices.
 >
-> Overall, this pattern is understandable in modern life, yet it is essential to strike a balance between enjoying quality food and spending wisely. To support consumers' growing expectations, restaurants and local regulators could provide professional service and strict supervision that cater to different needs.
+> Overall, this pattern is understandable in modern life, yet it is essential to strike a balance between professional service and spending wisely. To support consumers' growing expectations, restaurants and local regulators could provide professional service and strict supervision that cater to different needs.
 
 - **复用标签**：`单选饼图（2017 过去时）`｜`6 句底座 + 插件 B（个人中段标杆）`｜`尾段②机构改善`
 
@@ -277,7 +277,7 @@
 >
 > This notable preference primarily stems from two key factors. First and foremost, enjoying scenery and relieving pressure stand out for their low entry barrier and relaxing nature. This enables university students to enjoy beautiful scenery and relieve daily stress effortlessly after busy study. Beyond that, other purposes such as making friends and developing independence rely heavily on enough free time and effective communication. Yet such opportunities remain relatively scarce during short student trips. Taken together, these factors largely shape university students' travel purposes.
 >
-> Overall, this pattern is understandable in modern life, yet it is essential for students to strike a balance between enjoying holidays and personal growth. With proper planning, students are likely to gain lasting benefits and enjoy a more meaningful life in the years ahead.
+> Overall, this pattern is understandable in modern life, yet it is essential for students to strike a balance between relaxation and personal growth. With proper planning, students are likely to gain lasting benefits and enjoy a more meaningful life in the years ahead.
 
 - **复用标签**：`单选饼图（accounts for the largest share）`｜`6 句底座 + 插件 A（relaxing nature）`｜`尾段③个人平衡`
 
@@ -354,7 +354,7 @@
 >
 > This notable pattern primarily stems from two key factors. First and foremost, part-time jobs stand out for their high practical value and career advantages. This enables college students to improve their professional skills and boost their competitiveness more effectively in the job market. Beyond that, a competitive job market and rapid technological changes prompt senior students to prepare for future careers earlier. Consequently, college students increasingly treat part-time jobs as valuable growth opportunities rather than extra burdens. Taken together, these factors largely shape college students' participation in part-time jobs.
 >
-> Overall, this pattern is understandable in modern life, yet it is essential for students to strike a balance between academic studies and part-time jobs. With proper planning, students are likely to gain lasting benefits and achieve better development in the years ahead.
+> Overall, this pattern is understandable in modern life, yet it is essential for students to strike a balance between academic study and practical skills. With proper planning, students are likely to gain lasting benefits and achieve better development in the years ahead.
 
 - **复用标签**：`独立柱图（降序排布·禁 account for）`｜`6 句底座 + 插件 B（practical nature）`｜`尾段③个人平衡`
 

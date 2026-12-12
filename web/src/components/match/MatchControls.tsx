@@ -21,7 +21,7 @@ export const matchPill = 'inline-flex items-center gap-1 rounded-md px-1.5 py-0.
 export function PhraseTags({ phrase }: { phrase: DrawerPhraseEntry }) {
   return (
     <>
-      <span className={cn(matchPill, 'bg-[var(--surface2)] text-[var(--ink2)]')}>视角{phrase.angleIndex}</span>
+      <span className={cn(matchPill, phrase.drawerId === 'B-C-01' ? 'bg-[var(--trap-soft)] text-[var(--trap)]' : 'bg-[var(--surface2)] text-[var(--ink2)]')}>{phrase.badgeLabel}</span>
       <span className={cn(matchPill, SLOT_COLORS[phrase.slot])}>{phrase.slot}</span>
     </>
   )

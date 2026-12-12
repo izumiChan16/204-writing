@@ -91,8 +91,9 @@ export type AngleSlotKey =
   | '插件A·受限'
   | '插件B·动力'
   | '插件B·定位'
+  | '尾段·平衡'
+  | '尾段②·目标'
   | '尾段②·举措'
-  | '尾段③·平衡'
 
 export interface AngleMemoryRow {
   slot: AngleSlotKey
