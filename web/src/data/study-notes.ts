@@ -547,6 +547,40 @@ export const STUDY_NOTES: StudyNoteItem[] = [
       },
     ],
   },
+  {
+    id: 'note-day13-plugin-b-and-close',
+    category: '核心动词与句式',
+    title: '插件 B 内外分工法则 & close 形容词防加 -ing',
+    dayTag: 'Day 13',
+    summary: '首次零模板闭卷整篇（2016 饼图）提炼出的 4 条高频实战规则，专防中尾段重复与冠词/平行滑坡。',
+    points: [
+      {
+        label: '插件 B 内外分工（彻底避免理由 1 和理由 2 说重）',
+        content:
+          '理由 1（句 2–3）解释**事物本身为什么好**（内在吸引力，如 `high accessibility and close contact with nature`）；理由 2（句 4–5）解释**外部条件为什么推着人去做**（如 `rising family disposable income and convenient public transportation`）。',
+      },
+      {
+        label: 'close contact with nature 为什么不写 closing？',
+        content:
+          '这里的 `close` 是**形容词**“亲密的/近距离的”（读 `/kləʊs/`，和 `close friend` 同词），修饰名词 `contact`，整块是纯名词短语，不含动词，绝不能加 `-ing`（`closing` 变成动词“正在关闭”）。',
+      },
+      {
+        label: 'A and B 动名词并列主语 + and 平行铁律',
+        content:
+          '① 单个动名词主语配三单，但 `making friends and developing independence` **两个动名词并列是复数**，谓语必用原形 `represent`；② 共用不定式 `to` 时前后同原形（`to enjoy ... and relieve`），`its` 后同为名词短语。',
+      },
+      {
+        label: 'heavy coursework vs curriculum & 尾段冠词',
+        content:
+          '`curriculum` 指学校一整套“课程总纲”，学生繁重学业锁死不可数 `heavy coursework`（或 `academic study`）；抽象名词 `life` 加形容词表泛指用 `a` 不用 `the`；尾段收尾锁死 `in the years ahead` 绝不漏 `the`。',
+      },
+    ],
+    examples: [
+      'First and foremost, traveling stands out for `its high accessibility and close contact with nature`.',
+      'Beyond that, `rising family disposable income and convenient public transportation` prompt students to travel.',
+      '...strike a balance between `heavy coursework` and personal relaxation ... `in the years ahead`.',
+    ],
+  },
 ]
 
 export const EXAM_SELF_CHECK: StudyNoteItem = {
