@@ -581,6 +581,39 @@ export const STUDY_NOTES: StudyNoteItem[] = [
       '...strike a balance between `heavy coursework` and personal relaxation ... `in the years ahead`.',
     ],
   },
+  {
+    id: 'note-day13-followed-by-and-number-of',
+    category: '核心动词与句式',
+    title: '彻底终结柱图/饼图串模（followed by vs while）& the number of 排雷',
+    dayTag: 'Day 13 晚',
+    summary: '把“为什么 followed by 后不能接 ranks second”“by a 奇怪吗”“the number of 不能当大量”4 个最容易现场卡壳的底层逻辑一次讲透。',
+    points: [
+      {
+        label: '1. 为什么可以用 ranks first，却不能在 followed by 后加 ranks second？',
+        content:
+          '没有连词时，一句话只能有 **1 个主角动词**。多选柱图前半句已有 `ranks first`，后面 **`followed by`** 是介词小挂件（本身就表示“紧随其后的是”），只能接 **`名词短语 + at 数据`**，绝不再接 `ranks second`；只有单选饼图前面用了连词 **`while`** 搭桥时，后面才接谓语 **`ranks second at Y%`**。',
+      },
+      {
+        label: '2. 柱图 By contrast vs 饼图 Meanwhile（10 秒防串模）',
+        content:
+          '多选柱图（总数 > 100%）前两项高、后三项明显偏低，是高低断层反差 → 句 3 锁死 **`By contrast, ... receive noticeably lower shares`**；单选饼图（总数 = 100%）按块切蛋糕依次报完 → 句 3 锁死 **`Meanwhile, ... represents Z%, whereas other ... make up ...`**。',
+      },
+      {
+        label: '3. followed by a quiet environment 里的 by a 完全自然！',
+        content:
+          '`by` 只是普通介词（如同 `written by a student`），后面接首次提及的泛指单数名词本来就必须加 **`a`**（`followed by a quiet and comfortable environment at 69.2%`），不要用特指 `the`。',
+      },
+      {
+        label: '4. the number of（数字）vs a wide range of（大量）& 斜杠图例选一半',
+        content:
+          '`the number of` 意为“……的数量”（是个数字，不能被获取）；表达“大量免费资源”用 **`a wide range of free resources`** 或直接写 **`free reading resources`**（配 `access`，不写 `read resources`）。遇到斜杠并列图例（如“离家近 / 交通便利”），考场只译最利落的一半（`Convenient transportation`），不用硬译两遍（且“离家近”静态状态用 `being close to home`，不用动态 `get close to`）。',
+      },
+    ],
+    examples: [
+      'Convenient transportation `ranks first`, cited by 78.4% of respondents, `followed by a quiet and comfortable environment at 69.2%`. `By contrast`, accessing free reading resources, making friends, and attending cultural lectures `receive noticeably lower shares`, at 45.6%, 24.5%, and 18.1% respectively.',
+      'This enables residents to `access free reading resources` and enjoy a quiet reading atmosphere effortlessly in daily life.',
+    ],
+  },
 ]
 
 export const EXAM_SELF_CHECK: StudyNoteItem = {

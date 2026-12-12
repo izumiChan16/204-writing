@@ -131,13 +131,37 @@
 2. **中尾段完全自主搭配**：插件 A（对比前两项便利安静 vs 后两项社交/讲座受限）或插件 B（便利安静 + 公共服务/阅读意识双推力）均可，按第一反应顺畅写。
 3. **交卷前 2 分钟自检加码**：重点多扫 4 项——**① 5 个原图百分比零抄错且全带 `%`**；**② `and` 前后成分/动词形态平行**；**③ 无过去年份全文一般现在时 + 所有格 `'`**；**④ 尾段 `in the years ahead` 不漏 `the`**。
 
-### 英文一稿（Draft 1 — 待晚间填写）
+### 英文一稿（Draft 1 — 纯闭卷整篇 · 186 词）
 
-> *(晚间 25–30 min 纯闭卷写作区)*
+> The bar chart illustrates the results of a survey on the main reasons for accessing the library among community residents. Getting close to home and convenient transportation ranks first, cited by 78.4% of respondents, followed by the quiet environment ranks second at 69%. By contrast, reading free resources, making friends, and attending cultural lectures receive noticeably lower shares, at 45.6%, 24.5% and 18.1% respectively.
+>
+> This notable pattern primarily stems from two key factors. First and foremost, the community library stands out for its high accessibility and low entry barrier. This enables residents to access the number of free resources and enjoy a quiet reading atmosphere effortlessly in daily life. Beyond that, other options such as attending cultural lectures rely heavily on proper arrangement and relevant support from library. Yet such facilities and organized activities remain relatively scarce in the community. Taken together, these factors largely shape residents' reasons.
+>
+> Overall, this pattern is understandable in modern life, yet it is essential to strike a balance between reading and attending lectures. To support residents' long-term development, the community could provide more accessible services that cater to different needs.
 
-### 英文二稿（Draft 2 — 待晚间填写）
+### AI 诊断批改区（任务 2 一稿）
 
-> *(底稿手术清零区)*
+- **闭卷一稿考场实得分**：**10.5–11.5 / 15 分（稳二档中上，整体结构比上午更稳）**；总硬伤 **8 处**（其中 3 处自检可救：`69%→69.2%`、`followed by ... ranks second` 串模、`from library` 漏 `the`）。
+- **核心亮点**：连续第 2 篇闭卷 **0 拼写手滑**、**时态 0 错**、**复数所有格 `residents'` 2/2 全对**、**第三段（尾段②）竟然语法 0 硬伤**，且上次的 `reasons for`、`rely heavily on`、`to access ... and enjoy ...` 平行全部清零。
+- **8 处硬伤**：
+  1. `69%` → `[拼写/标点]` 数据抄漏 → `69.2%`；
+  2. `followed by the quiet environment ranks second` → `[骨架/谓语]` 串入饼图谓语 → `followed by a quiet and comfortable environment at 69.2%`；
+  3. `Getting close to home` → `[介词/搭配]` `get close to` 是动态靠近 → `Convenient transportation`（斜杠并列选一半即可，或 `Being close to home`）；
+  4. `the quiet environment` → `[冠词]` 首次泛指用 `a` → `a quiet and comfortable environment`；
+  5. `reading free resources` → `[介词/搭配]` 图例语序与搭配 → `accessing free reading resources`；
+  6. `access the number of free resources` → `[介词/搭配]` `the number of` 指“数量” → `access free reading resources`（或 `a wide range of free resources`）；
+  7. `proper arrangement` → `[主谓/单复数]` 具体安排须复数 → `proper arrangements`（配下句 `facilities` 更推荐 `suitable venues and organized activities`）；
+  8. `from library` → `[冠词]` 单数可数裸奔 → `from the library`。
+- **参考定稿版（183 词 · 插件 A + 尾段②）**：
+  > `The bar chart illustrates the results of a survey on the main reasons for using a community library among local residents. Convenient transportation ranks first, cited by 78.4% of respondents, followed by a quiet and comfortable environment at 69.2%. By contrast, accessing free reading resources, making friends, and attending cultural lectures receive noticeably lower shares, at 45.6%, 24.5%, and 18.1% respectively.`
+  >
+  > `This notable pattern primarily stems from two key factors. First and foremost, the community library stands out for its high accessibility and low entry barrier. This enables residents to access free reading resources and enjoy a quiet reading atmosphere effortlessly in daily life. Beyond that, other options such as making friends and attending cultural lectures rely heavily on suitable venues and organized activities. Yet such facilities and organized activities remain relatively scarce in the community. Taken together, these factors largely shape residents' choices.`
+  >
+  > `Overall, this pattern is understandable in modern life, yet it is essential to strike a balance between quiet reading and cultural activities. To support residents' long-term development, the community could provide more accessible services that cater to different needs.`
+
+### 英文二稿（Draft 2 — 纸上手写订正完成）
+
+> *(用户于 23:25 在纸上完成二稿手写订正与自检修正；因已近 23:30 休整收工，任务 3「2017 双折线动态图整篇」顺延至 12/13 开工前 30 分钟补齐，任务 4「6 题 2027 预测微切口快检」拆分为 12/13–12/15 每日开工前 2 题热身。)*
 
 ---
 
@@ -157,13 +181,37 @@
 2. **数字与单位零失误**：参观人次已换算为 **`million`**（637.8 million → 781.1 million），直线上冲无明显翻倍拐点时直接用零生词退档法（`jumping / climbing from ... to ...`），不必硬憋倍数。
 3. **中尾段思路自由**：可用插件 B（内在文化价值 + 收入/文化自信外部助推）配尾段①正向展望，全程按自己最顺手的抽屉语料装配。
 
-### 英文一稿（Draft 1 — 待晚间填写）
+### 英文一稿（Draft 1 — 纯闭卷整篇 · 186 词）
 
-> *(晚间 25–30 min 纯闭卷写作区)*
+> The bar chart illustrates the results of a survey on the main reasons for accessing the library among community residents. Getting close to home and convenient transportation ranks first, cited by 78.4% of respondents, followed by the quiet environment ranks second at 69%. By contrast, reading free resources, making friends, and attending cultural lectures receive noticeably lower shares, at 45.6%, 24.5% and 18.1% respectively.
+>
+> This notable pattern primarily stems from two key factors. First and foremost, the community library stands out for its high accessibility and low entry barrier. This enables residents to access the number of free resources and enjoy a quiet reading atmosphere effortlessly in daily life. Beyond that, other options such as attending cultural lectures rely heavily on proper arrangement and relevant support from library. Yet such facilities and organized activities remain relatively scarce in the community. Taken together, these factors largely shape residents' reasons.
+>
+> Overall, this pattern is understandable in modern life, yet it is essential to strike a balance between reading and attending lectures. To support residents' long-term development, the community could provide more accessible services that cater to different needs.
 
-### 英文二稿（Draft 2 — 待晚间填写）
+### AI 诊断批改区（任务 2 一稿）
 
-> *(底稿手术清零区)*
+- **闭卷一稿考场实得分**：**10.5–11.5 / 15 分（稳二档中上，整体结构比上午更稳）**；总硬伤 **8 处**（其中 3 处自检可救：`69%→69.2%`、`followed by ... ranks second` 串模、`from library` 漏 `the`）。
+- **核心亮点**：连续第 2 篇闭卷 **0 拼写手滑**、**时态 0 错**、**复数所有格 `residents'` 2/2 全对**、**第三段（尾段②）竟然语法 0 硬伤**，且上次的 `reasons for`、`rely heavily on`、`to access ... and enjoy ...` 平行全部清零。
+- **8 处硬伤**：
+  1. `69%` → `[拼写/标点]` 数据抄漏 → `69.2%`；
+  2. `followed by the quiet environment ranks second` → `[骨架/谓语]` 串入饼图谓语 → `followed by a quiet and comfortable environment at 69.2%`；
+  3. `Getting close to home` → `[介词/搭配]` `get close to` 是动态靠近 → `Convenient transportation`（斜杠并列选一半即可，或 `Being close to home`）；
+  4. `the quiet environment` → `[冠词]` 首次泛指用 `a` → `a quiet and comfortable environment`；
+  5. `reading free resources` → `[介词/搭配]` 图例语序与搭配 → `accessing free reading resources`；
+  6. `access the number of free resources` → `[介词/搭配]` `the number of` 指“数量” → `access free reading resources`（或 `a wide range of free resources`）；
+  7. `proper arrangement` → `[主谓/单复数]` 具体安排须复数 → `proper arrangements`（配下句 `facilities` 更推荐 `suitable venues and organized activities`）；
+  8. `from library` → `[冠词]` 单数可数裸奔 → `from the library`。
+- **参考定稿版（183 词 · 插件 A + 尾段②）**：
+  > `The bar chart illustrates the results of a survey on the main reasons for using a community library among local residents. Convenient transportation ranks first, cited by 78.4% of respondents, followed by a quiet and comfortable environment at 69.2%. By contrast, accessing free reading resources, making friends, and attending cultural lectures receive noticeably lower shares, at 45.6%, 24.5%, and 18.1% respectively.`
+  >
+  > `This notable pattern primarily stems from two key factors. First and foremost, the community library stands out for its high accessibility and low entry barrier. This enables residents to access free reading resources and enjoy a quiet reading atmosphere effortlessly in daily life. Beyond that, other options such as making friends and attending cultural lectures rely heavily on suitable venues and organized activities. Yet such facilities and organized activities remain relatively scarce in the community. Taken together, these factors largely shape residents' choices.`
+  >
+  > `Overall, this pattern is understandable in modern life, yet it is essential to strike a balance between quiet reading and cultural activities. To support residents' long-term development, the community could provide more accessible services that cater to different needs.`
+
+### 英文二稿（Draft 2 — 纸上手写订正完成）
+
+> *(用户于 23:25 在纸上完成二稿手写订正与自检修正；因已近 23:30 休整收工，任务 3「2017 双折线动态图整篇」顺延至 12/13 开工前 30 分钟补齐，任务 4「6 题 2027 预测微切口快检」拆分为 12/13–12/15 每日开工前 2 题热身。)*
 
 ---
 
