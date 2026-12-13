@@ -52,13 +52,31 @@ Li Ming
   - 亮点 A/B：选你最会拼的 2 样（如校园生活讨论 `group discussions on campus life` + 问答环节 `a brief question-and-answer session` / 学习经验分享 `study tips`）；
   - 参与方式：分享你自己的学习经验 `share your own study experience`；收获：交流想法并结交新朋友 `exchange ideas and make new friends`。
 
-#### 英文一稿（Draft 1 — 15 min 纯闭卷）
+#### 英文一稿（Draft 1 — 15 min 纯闭卷 · 注：尾段末句参考模具）
 
-> *(今晚 22:05 填写)*
+> Dear Jack,
+>
+> I hope this email finds you well. I am writing to introduce the upcoming online meeting and warmly invite you to attend our meeting.
+>
+> This meeting will be held online via Zoom from 3:00 p.m. to 5:00 p.m. on July 15. It will feature group discussions, along with a brief question-and-answer session about international students' campus life. You are also welcome to apply as a volunteer to take part in the meeting organization, which will make the event truly meaningful.
+>
+> It will be a great opportunity to make friends and learn how to start your college life. Please reply to this email before Friday if you would like to join us or have any questions.
+>
+> Yours,
+> Li Ming
 
-#### 英文二稿（Draft 2 — 底稿手术清零）
+#### 英文二稿（Draft 2 — 底稿手术清零 · 已清零原 2 处搭配，附记 2 处重敲手滑 `meeting` / `students'`）
 
-> *(待订正)*
+> Dear Jack,
+>
+> I hope this email finds you well. I am writing to introduce the upcoming online meeting for international students and warmly invite you to join us.
+>
+> The meeting will be held online via Zoom from 3:00 p.m. to 5:00 p.m. on July 15. It will feature group discussions, along with a brief question-and-answer session about international students' campus life. You are also welcome to join us as a volunteer to help organize the meeting, which will make the event truly meaningful.
+>
+> It will be a great opportunity to make friends and adapt to college life. Please reply to this email before July 12 if you would like to join us or have any questions.
+>
+> Yours,
+> Li Ming
 
 ---
 
@@ -78,11 +96,29 @@ Li Ming
 
 #### 英文一稿（Draft 1 — 15 min 纯闭卷）
 
-> *(今晚 22:25 填写)*
+> Dear Classmates,
+>
+> I hope this email finds you well. I am writing to introduce the upcoming charity sale in our campus and warmly invite you to join us.
+>
+> The charity sale will be held on the school playground from 2:00 p.m. to 5:00 p.m. this Saturday. It will feature second hand books and toys, along with some stalls that will provide home-made dishes. You are also well come to apply for a stall to sale items or join us as a volunteer to help organize the event, which will make the event truly meaningful.
+>
+> This is a great opportunity to help children from poverty areas and make friends. Please reply to this email if you would like to join us or have any questions.
+>
+> Yours,
+> Li Ming
 
-#### 英文二稿（Draft 2 — 底稿手术清零）
+#### 英文二稿（Draft 2 — 底稿手术清零 ✅ 0 硬伤通关）
 
-> *(待订正)*
+> Dear Classmates,
+>
+> I hope this email finds you well. I am writing to introduce the upcoming charity sale on campus and warmly invite you to join us.
+>
+> This charity sale will be held on the school playground from 2:00 p.m. to 5:00 p.m. this Saturday. It will feature second-hand books and toys, along with some stalls that will provide home-made snacks. You are also welcome to apply for a stall to sell your items or join us as a volunteer to help organize the sale, which will make this event truly meaningful.
+>
+> It will be a great opportunity to help children in need and make friends. Please reply to this email if you would like to join us or have any questions.
+>
+> Yours,
+> Li Ming
 
 ---
 
@@ -104,7 +140,16 @@ Li Ming
 
 #### 英文一稿（Draft 1 — 15 min 纯闭卷）
 
-> *(今晚 23:05 填写)*
+> Dear Jack,
+>
+> Thank you for your warm congratulations on my award in the translation contest! Based on my experience, I am writing to share two practical suggestions on improving translation skills.
+>
+> First, you can translate a brief paragraph everyday, then , which helps you to maintain your translation skills in busy life. Second, you can use AI tools to analyze your translation works, which gives you a great chance to broaden your horizons and make further improvement.
+>
+> I hope my advice helps you make steady progress. Feel free to write back if you have any questions.
+>
+> Yours,
+> Li Ming
 
 #### 英文二稿（Draft 2 — 底稿手术清零）
 

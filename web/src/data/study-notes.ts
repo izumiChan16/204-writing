@@ -671,6 +671,34 @@ export const STUDY_NOTES: StudyNoteItem[] = [
       },
     ],
   },
+  {
+    id: 'note-day14-evening-part-a',
+    category: '词义边界与积累',
+    title: '小作文实战高频 6 钉：on campus / sell vs sale / every day vs everyday',
+    dayTag: 'Day 14 晚',
+    summary: '2021 + 2013 + 2016 三篇闭卷实战连刷直接挖出的 6 颗高复用基础钉，考前看一遍零失误。',
+    points: [
+      {
+        label: '1. 校园地点与志愿者铁搭',
+        content:
+          '“在校园里”固定用 **`on campus`**（或 `on our campus`，不用 `in`）；“当志愿者参与组织活动”锁死 **`join us as a volunteer to help organize the event / sale`**（`apply` 只配 `apply for + 职位` 或 `apply to be + 身份`，不说 `apply as`，也不把动词硬名词化成 `the meeting organization`）。',
+      },
+      {
+        label: '2. 3 组高频词性秒分',
+        content:
+          '① **`sell`（动词卖）vs `sale`（名词义卖/销售）**：`apply for a stall to sell your items`；② **`every day`（分开写，句尾状语“每天”）vs `everyday`（合写，名词前形容词“日常的”）**：`translate a short paragraph every day`；③ **`poor areas` / `children in need`**（`poverty` 是名词不能直接修饰 `areas`，优先直接借用题干词块 `in need`）。',
+      },
+      {
+        label: '3. 译文用词 + life 冠词 + 删改扫残词',
+        content:
+          '个人翻译练习用 **`your translations`** 或不可数 `your translation work`（`works` 专指文学/艺术名作）；`life` 前加形容词 `busy` 不可裸奔，须写 **`in your busy life`**（或无修饰 `in daily life`）；临场改句极易留下 `, then ,` 残词或 `welcome` 拆字成 `well come`，交卷前 30 秒逐词点读必扫清。',
+      },
+    ],
+    examples: [
+      'You are also `welcome` to `apply for a stall to sell your items` or `join us as a volunteer to help organize the sale`, which will make this event truly meaningful.',
+      'First, you can translate a short paragraph `every day` and compare it with a good reference, which helps you maintain your translation skills `in your busy life`.',
+    ],
+  },
 ]
 
 export const EXAM_SELF_CHECK: StudyNoteItem = {
