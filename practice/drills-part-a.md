@@ -144,9 +144,9 @@
 
 **板块 A｜积木 6A & 6B：感谢感受 + 追问细节 / 求建议（2010 / 2026 / 2014）**
 1. *(积木 6A · 2010 感谢美国同事款待)* 非常感谢你**在我访美期间的热情款待**。我尤其喜欢**我们在那家当地餐厅共进晚餐的夜晚**，因为这让我**感到宾至如归**。
-   > 
+   > Thank you very much for your enthusiastic treatment when I visited American. I especially loved the night we dining together at that local restaurant, as it made me feel like at home.
 2. *(积木 6B · 2026 视频追问 · 宾语从句)* 我很想听听关于你这次旅行的更多故事！**哪座城市的风景让你印象最深刻**，而且你有没有尝试**和美国食物截然不同的当地美食**？我也很好奇**你的家人对这次中国之行感觉如何**。
-   > 
+   > I would love to hear more stories about your trip! Which scenery of city you loved best, and did you try some local dishes different from American? I am also curious about how's your families' feeling about this trip.
 3. *(积木 6B · 2014 向未来室友求当地建议)* 我很想向你**请教一些关于当地生活的实用建议**。你能告诉我**我出发前应该带什么必需品**以及**去学校最方便的方式是什么**吗？我也很好奇**校园附近的天气怎么样**。
    > 
 

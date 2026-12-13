@@ -614,6 +614,63 @@ export const STUDY_NOTES: StudyNoteItem[] = [
       'This enables residents to `access free reading resources` and enjoy a quiet reading atmosphere effortlessly in daily life.',
     ],
   },
+  {
+    id: 'note-day14-axis1-and-grammar-nails',
+    category: '核心动词与句式',
+    title: '插件 B 轴①秒解「非负担非奢侈」生活题 & Day 14 高频语法钉',
+    dayTag: 'Day 14',
+    summary: '打通逛菜市场等日常微切口卡壳点，并锁死 2017 双折线与 #P1–P2 预测热身挖出的 5 颗高危语法钉。',
+    points: [
+      {
+        label: '1. rather than 后面不是找“坏词”，日常新风尚秒套轴①',
+        content:
+          '遇到菜市场、外出吃饭、买文创、Citywalk 等既不沾“额外负担”也不沾“奢侈品”的生活微切口，直接翻出插件 B **升级轴①**：**`as a way to enjoy life rather than a basic need`**（从“基本日常需求”升级为“享受生活的方式”）。',
+      },
+      {
+        label: '2. 比较级 healthier / 复合形容词 fast-paced / stronger',
+        content:
+          '辅音 + `y` 结尾双音节形容词改 `y` 为 `i` 加 `-er`：**`healthier`**（禁写 `more healthy`）；“快节奏社会”用连字符复合形容词 **`fast-paced society`**；“文化自信增强”用抽屉原词 **`stronger cultural confidence`**（禁写 `enhancing`）。',
+      },
+      {
+        label: '3. physical 不叠 body + strike a balance 只放正向项',
+        content:
+          '`physical` 本身即“身体的”，绝不叠写 `physical body`——中段用 **`improve their physical health`**，尾段用 **`physical and mental well-being`**，正好顺手避重；`strike a balance between A and B` 两边只放正向事项（如 `academic study and physical and mental well-being`，不放负面词 `stress`）。',
+      },
+      {
+        label: '4. 句 2 主语归位 + 复数不裸奔 + gain 与 enjoy 分工',
+        content:
+          '`the number of + 复数` 核心主语是单数且表数量，句 2 直接归位事物本身（`public museums stand out for their ...`）；并列谓语必加 `and`（`rose ..., and reached ...`）；泛指可数名词必用复数（`local food markets`、`from universities`），复数主语配 `are`（`students are likely to`）；`gain` 只搭 `benefits`，生活必补 `enjoy` + `in the years ahead`。',
+      },
+    ],
+    examples: [
+      'Consequently, young residents increasingly treat visiting `local food markets` `as a way to enjoy life rather than a basic need`.',
+      'With continued support `from universities`, `students are likely to` gain lasting benefits and `enjoy a healthier and more meaningful campus life in the years ahead`.',
+    ],
+  },
+  {
+    id: 'note-day14-part-a-faq',
+    category: '考场操作与自检',
+    title: '小作文极简 1-4-2 按考频策略 + 3 个高频实战答疑',
+    dayTag: 'Day 14',
+    summary: '小作文彻底收束为按考频单类焊死（先攻 🥇 邀请活动 7 句模板与 🥈 建议/计划 First...Second...），外加 3 条一秒扫盲答疑。',
+    points: [
+      {
+        label: '1. visit 动词零介词 vs stay in / visit to',
+        content:
+          '`visit` 作动词直接接国家/城市，既不加 `in` 也不加 `to`：**`when I visited the US`**（`American` 是形容词不能当国家名）；名词 `stay` 才配 `in`（`during my stay in the US`），名词 `visit` 才配 `to`（`during my visit to the US`）。',
+      },
+      {
+        label: '2. 地理拟人特例可用 \'s（city\'s / China\'s 合法）',
+        content:
+          '英文里国家、城市、时间、机构属拟人地理特例，用 **`Which city\'s scenery impressed you the most`** 和 **`China\'s`** 完全合法自然；只有纯物品/抽象概念（如新能源汽车销量）才禁 `\'s`。',
+      },
+      {
+        label: '3. 长定语秒砍名词短语 + 遇到生僻活动名 3 句保命',
+        content:
+          '小作文夸亮点绝不硬憋复杂定语从句，直接砍成极简名词短语（如 `our dinner at that local restaurant`），“宾至如归”锁死 **`feel at home`**（不加 `like`）；`curious about` 后用陈述语序且零缩写（`how your family felt`）；遇不熟的活动名（如 `charity sale`），永远编 3 件大白话：**时间地点 + 交流/展示环节 + 欢迎参与**。',
+      },
+    ],
+  },
 ]
 
 export const EXAM_SELF_CHECK: StudyNoteItem = {

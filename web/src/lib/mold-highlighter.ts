@@ -151,6 +151,7 @@ const PART_B_DATA_PATTERNS: RegExp[] = [
 const PART_A_PHRASES: Record<'verb' | 'connector' | 'chunk', string[]> = {
   verb: [
     'I am writing on behalf of the Student Union to',
+    'I am writing to introduce',
     'I am writing to',
     'am writing to',
     'I would love for you to',

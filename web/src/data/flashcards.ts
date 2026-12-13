@@ -223,7 +223,7 @@ export const CORE_FLASHCARDS: FlashcardItem[] = [
     template:
       'To help students {{adapt to}} university life in advance, the camp will include some small public lectures, campus tours, and an evening bonfire party. Anyone interested can {{sign up by sending}} a brief introduction to volunteer@abc.com {{before 7:00 p.m. on June 25}}.\n\n{{The Student Union}}',
     hint: '报名方式用 by doing，截止时间先钟点后日期，公告用学生会落款。',
-    sourceCardId: 'A-F-01',
+    sourceCardId: 'A-F-05',
   },
   {
     id: 'fc-pa-03',

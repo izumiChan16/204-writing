@@ -177,41 +177,48 @@
 | **2015** | **4,692** | **781.1** |
 
 ### 开写前 3 条核对
-1. **双时态铁律**：首段句 1（`The line chart tracks changes in ... between 2013 and 2015.`）用**一般现在时**；句 2–3 报 2013–2015 历史数据**全部切一般过去时**；中段/尾段分析普遍原因与未来展望切回**一般现在时**。
-2. **数字与单位零失误**：参观人次已换算为 **`million`**（637.8 million → 781.1 million），直线上冲无明显翻倍拐点时直接用零生词退档法（`jumping / climbing from ... to ...`），不必硬憋倍数。
-3. **中尾段思路自由**：可用插件 B（内在文化价值 + 收入/文化自信外部助推）配尾段①正向展望，全程按自己最顺手的抽屉语料装配。
+1. **双时态铁律**：首段句 1 用**一般现在时**点明图表；句 2–3 报 2013–2015 历史数据**全部切一般过去时**；中段与尾段分析原因与展望切回**一般现在时**。
+2. **数字与单位零失误**：参观人次单位已换算为 **`million`**（`637.8 million` → `781.1 million`）；两条线都是平缓稳步上升、没有陡峭翻倍拐点，直接用你最熟的基础上升动词报准起止数据即可。
+3. **中尾段自由装配**：直接按你的第一反应从抽屉里调料（如内在文化价值 + 收入/文化自信双正向推力，或对比受限思路均可），配对应尾段收口。
 
-### 英文一稿（Draft 1 — 纯闭卷整篇 · 186 词）
+### 英文一稿（Draft 1 — 25–30 min 纯闭卷整篇 · 用时约 29 min · 176 词）
 
-> The bar chart illustrates the results of a survey on the main reasons for accessing the library among community residents. Getting close to home and convenient transportation ranks first, cited by 78.4% of respondents, followed by the quiet environment ranks second at 69%. By contrast, reading free resources, making friends, and attending cultural lectures receive noticeably lower shares, at 45.6%, 24.5% and 18.1% respectively.
+> The bar chart tracks changes in the number of museums and visitors in China between 2013 and 2015. The number of museums rose steadily from 4165 in 2013 to 4510 in 2014, reached 4692 in 2015. Meanwhile, the number of visitors experienced an even sharper rise, jumping from 637.8 million in 2013 to 781.1 million in 2015.
 >
-> This notable pattern primarily stems from two key factors. First and foremost, the community library stands out for its high accessibility and low entry barrier. This enables residents to access the number of free resources and enjoy a quiet reading atmosphere effortlessly in daily life. Beyond that, other options such as attending cultural lectures rely heavily on proper arrangement and relevant support from library. Yet such facilities and organized activities remain relatively scarce in the community. Taken together, these factors largely shape residents' reasons.
+> This notable trend primarily stems from two key factors. First and foremost, the increasingly rising number of museums stand out for their high accessibility and low entry barrier. This enables residents to learn about Chinese traditional culture and relieve their work and study stress effortlessly in this fast pace society. Beyond that, rising disposable income and enhancing cultural confidence prompt residents to visit museums. Consequently, residents increasingly treat visiting museums as a way of enjoying life rather than an expensive luxury. Taken together, these factors largely shape residents' choices.
 >
-> Overall, this pattern is understandable in modern life, yet it is essential to strike a balance between reading and attending lectures. To support residents' long-term development, the community could provide more accessible services that cater to different needs.
+> Overall, this upward trend is encouraging and reflects cultural value of museums. With continued policy support from local governments, museums are likely to bring lasting benefits in the years ahead.
 
-### AI 诊断批改区（任务 2 一稿）
+---
 
-- **闭卷一稿考场实得分**：**10.5–11.5 / 15 分（稳二档中上，整体结构比上午更稳）**；总硬伤 **8 处**（其中 3 处自检可救：`69%→69.2%`、`followed by ... ranks second` 串模、`from library` 漏 `the`）。
-- **核心亮点**：连续第 2 篇闭卷 **0 拼写手滑**、**时态 0 错**、**复数所有格 `residents'` 2/2 全对**、**第三段（尾段②）竟然语法 0 硬伤**，且上次的 `reasons for`、`rely heavily on`、`to access ... and enjoy ...` 平行全部清零。
-- **8 处硬伤**：
-  1. `69%` → `[拼写/标点]` 数据抄漏 → `69.2%`；
-  2. `followed by the quiet environment ranks second` → `[骨架/谓语]` 串入饼图谓语 → `followed by a quiet and comfortable environment at 69.2%`；
-  3. `Getting close to home` → `[介词/搭配]` `get close to` 是动态靠近 → `Convenient transportation`（斜杠并列选一半即可，或 `Being close to home`）；
-  4. `the quiet environment` → `[冠词]` 首次泛指用 `a` → `a quiet and comfortable environment`；
-  5. `reading free resources` → `[介词/搭配]` 图例语序与搭配 → `accessing free reading resources`；
-  6. `access the number of free resources` → `[介词/搭配]` `the number of` 指“数量” → `access free reading resources`（或 `a wide range of free resources`）；
-  7. `proper arrangement` → `[主谓/单复数]` 具体安排须复数 → `proper arrangements`（配下句 `facilities` 更推荐 `suitable venues and organized activities`）；
-  8. `from library` → `[冠词]` 单数可数裸奔 → `from the library`。
-- **参考定稿版（183 词 · 插件 A + 尾段②）**：
-  > `The bar chart illustrates the results of a survey on the main reasons for using a community library among local residents. Convenient transportation ranks first, cited by 78.4% of respondents, followed by a quiet and comfortable environment at 69.2%. By contrast, accessing free reading resources, making friends, and attending cultural lectures receive noticeably lower shares, at 45.6%, 24.5%, and 18.1% respectively.`
+### AI 诊断批改区（任务 3 一稿 · 12/13）
+
+- **闭卷一稿考场实得分（现实估分）**：**11.5–12 / 15 分（稳二档高段，距一档门槛一步之遥）**；总硬伤 **7 处**（其中 3 处 2 分钟自检可当场救回，真正需补牢 4 处，连续 5 篇一稿硬伤 `12 → 10 → 9 → 8 → 7` 稳步压降！）。
+- **核心亮点**：连续第 **3 篇**纯闭卷 **0 拼写手滑**；**6 组原图数据 + `million` 零抄错**；**双时态 0 错**；果断用 `jumping from ... to ...` 退档非常成熟；昨天踩过的 `in the years ahead`、`residents'`、`to learn ... and relieve ...` 平行、`of enjoying` 动名词全部清零！
+- **7 处硬伤**：
+  1. `The bar chart` → `[介词/搭配]`（图表名称错位）→ `The line chart`；
+  2. `..., reached 4692 in 2015.` → `[骨架/谓语]` 逗号直连双谓语漏 `and` → `..., and reached 4,692 in 2015.`；
+  3. `the increasingly rising number of museums stand out for their` → `[主谓/单复数]` `the number of` 主语单数且语义不对位 → `public museums stand out for their`；
+  4. `Chinese traditional culture` → `[中式语序]` Day 11 老坑复发 → `traditional Chinese culture`；
+  5. `in this fast pace society` → `[词性]` 名词短语不能直接修饰名词 → `in this fast-paced society`；
+  6. `enhancing cultural confidence` → `[介词/搭配]` Day 11 老坑复发 → `stronger cultural confidence`；
+  7. `reflects cultural value of museums` → `[冠词]` `the + 名词 + of` 漏 `the` → `reflects the cultural value of museums`。
+- **参考定稿版（175 词 · 插件 B + 尾段①）**：
+  > `The line chart tracks changes in the number of museums and visitors in China between 2013 and 2015. The number of museums rose steadily from 4,165 in 2013 to 4,510 in 2014, and reached 4,692 in 2015. Meanwhile, the number of visitors experienced an even sharper rise, jumping from 637.8 million in 2013 to 781.1 million in 2015.`
   >
-  > `This notable pattern primarily stems from two key factors. First and foremost, the community library stands out for its high accessibility and low entry barrier. This enables residents to access free reading resources and enjoy a quiet reading atmosphere effortlessly in daily life. Beyond that, other options such as making friends and attending cultural lectures rely heavily on suitable venues and organized activities. Yet such facilities and organized activities remain relatively scarce in the community. Taken together, these factors largely shape residents' choices.`
+  > `This notable trend primarily stems from two key factors. First and foremost, public museums stand out for their high accessibility and low entry barrier. This enables residents to learn about traditional Chinese culture and relieve their work and study stress effortlessly in this fast-paced society. Beyond that, rising disposable income and stronger cultural confidence prompt residents to visit museums. Consequently, residents increasingly treat visiting museums as a way to enjoy life rather than an expensive luxury. Taken together, these factors largely shape residents' choices.`
   >
-  > `Overall, this pattern is understandable in modern life, yet it is essential to strike a balance between quiet reading and cultural activities. To support residents' long-term development, the community could provide more accessible services that cater to different needs.`
+  > `Overall, this upward trend is encouraging and reflects the cultural value of museums. With continued policy support from local governments, museums are likely to bring lasting benefits in the years ahead.`
 
-### 英文二稿（Draft 2 — 纸上手写订正完成）
+---
 
-> *(用户于 23:25 在纸上完成二稿手写订正与自检修正；因已近 23:30 休整收工，任务 3「2017 双折线动态图整篇」顺延至 12/13 开工前 30 分钟补齐，任务 4「6 题 2027 预测微切口快检」拆分为 12/13–12/15 每日开工前 2 题热身。)*
+### 英文二稿（Draft 2 — 底稿手术复核 · 175 词 · 0 硬伤通关 ✅）
+
+> The line chart tracks changes in the number of museums and visitors in China between 2013 and 2015. The number of museums rose steadily from 4,165 in 2013 to 4,510 in 2014, and reached 4,692 in 2015. Meanwhile, the number of visitors experienced an even sharper rise, jumping from 637.8 million in 2013 to 781.1 million in 2015.
+>
+> This notable trend primarily stems from two key factors. First and foremost, public museums stand out for their high accessibility and low entry barrier. This enables residents to learn about traditional Chinese culture and relieve their work and study stress effortlessly in this fast-paced society. Beyond that, rising disposable income and stronger cultural confidence prompt residents to visit museums. Consequently, residents increasingly treat visiting museums as a way to enjoy life rather than an expensive luxury. Taken together, these factors largely shape residents' choices.
+>
+> Overall, this upward trend is encouraging and reflects the cultural value of museums. With continued policy support from local governments, museums are likely to bring lasting benefits in the years ahead.
 
 ---
 
@@ -231,7 +238,14 @@
 | **#P5** | **某市年轻消费者体验非遗手工 / 购买博物馆文创的主要原因**（文化认同与独特设计 39%、解压治愈体验 31%、作为特色礼物 21%、其他 9%） | 单选饼图 | 视角 2 / 5 |
 | **#P6** | **【逆向短板题】某社区老年人使用线上挂号与数字生活服务时遇到的主要困难**（操作界面复杂 76%、担心网络诈骗 64%、字体过小看不清 49%；缺少智能设备 18%） | 多选柱图 | 视角 1 / 5（短板题套插件 A + 尾段②） |
 
-### 晚间抽检作答与纠偏记录区（待晚间填写）
+### 晚间抽检作答与纠偏记录区
 
-> *(晚间每抽 2 题即批即改、错词复打清零后归档于此)*
+- **12/13 热身 #P1（年轻人周末逛本地菜市场 · 插件 B）**：
+  - 突破盲区：`rather than` 后面不是硬找“坏词”，而是翻出**升级轴①（基本生存 → 品质体验）**：**`a way to enjoy life rather than a basic need`**（或 `a healthier lifestyle rather than a basic need`），一秒解决“菜市场既不是负担也不是奢侈品”的卡壳！
+  - 亮点：刚改完的 `stronger` 立刻活学活用写出 `stronger food safety awareness`！
+  - 纠偏定稿：`Beyond that, better market management and stronger food safety awareness prompt young residents to choose local food markets. Consequently, young residents increasingly treat visiting local food markets as a way to enjoy life rather than a basic need.`
+- **12/13 热身 #P2（大学生晚间校园跑步 · 句 2/3 + 尾段③）**：
+  - 纠偏定稿：
+    - 句 2–3：`First and foremost, campus running stands out for its high accessibility and low entry barrier. This enables students to relieve their heavy study stress and improve their physical health effortlessly in daily life.`
+    - 尾段：`Overall, this pattern is understandable in modern life, yet it is essential for students to strike a balance between academic study and physical and mental well-being. With continued support from universities, students are likely to gain lasting benefits and enjoy a healthier and more meaningful university life in the years ahead.`
 
