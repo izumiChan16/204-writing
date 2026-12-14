@@ -81,14 +81,14 @@
 
 ## 2023 年
 
-### Part A（47 · 友善自然档 · 积木 3 二选一推荐 + 建议尾 · 署名 `Li Ming`）
+### Part A（47 · 友善自然档 · 普适推荐模板 + 扩容建议尾 · 署名 `Li Ming`）
 > Dear David,
 >
-> Thanks for your email. I am glad that you asked for my advice. To be honest, it is hard to choose between the art exhibition and the robot show, but I would strongly recommend the robot show.
+> I hope this email finds you well. Thank you for asking for my advice. Based on your interests, I am writing to strongly recommend the robot show and share my reasons with you.
 >
-> First, since you are interested in technology, you will really enjoy trying to control a robot and experiencing cutting-edge robots from leading tech companies in person. Second, many famous tech designers will be there, which gives you a great chance to broaden your horizons and meet people with similar hobbies.
+> First, given your computer science major, the robot show is a more suitable choice, which helps you learn about state-of-the-art technologies. Second, there will be all kinds of demonstrations, which gives you a good chance to control the latest robots in person and broaden your horizons.
 >
-> I hope my advice helps you make a good choice. Feel free to write back if you have any questions.
+> I hope my advice helps you make a good choice. Please feel free to write back if you have any questions, and I would be happy to share more details anytime.
 >
 > Yours,  
 > Li Ming
@@ -165,7 +165,7 @@
 >
 > First, please bring your passport and wear comfortable shoes, which helps you enter smoothly and walk easily. Second, you can rent an English audio guide, which gives you a great chance to broaden your horizons and learn about the history of each hall.
 >
-> I hope my suggestions help you enjoy a wonderful trip. Feel free to write back if you have any questions.
+> I hope my suggestions help you enjoy a wonderful trip. Please feel free to write back if you have any questions, and I would be happy to share more details anytime.
 >
 > Yours,  
 > Li Ming
@@ -267,7 +267,7 @@
 >
 > First, you can read widely in both Chinese and English, which helps you notice natural expressions rather than translating word for word. Second, you can translate a short paragraph every day and compare it with a good reference, which gives you a great chance to broaden your horizons and fix frequent grammar mistakes.
 >
-> I hope my advice helps you make steady progress. Feel free to write back if you have any questions.
+> I hope my advice helps you make steady progress. Please feel free to write back if you have any questions, and I would be happy to share more details anytime.
 >
 > Yours,  
 > Li Ming
@@ -394,7 +394,7 @@
 >
 > First, you will have more free time at university, so gradually learning to manage your leisure time helps you study efficiently rather than waste it. Second, cultivating some hobbies and joining some clubs will help you make more friends, which gives you a great chance to broaden your horizons and enhance your sense of well-being.
 >
-> Once again, congratulations! I wish you a wonderful and fulfilling college life. Feel free to write back if you have any questions.
+> Once again, congratulations! I wish you a wonderful and fulfilling college life. Please feel free to write back if you have any questions, and I would be happy to share more details anytime.
 >
 > Yours,  
 > Zhang Wei

@@ -55,30 +55,32 @@ Li Ming
 
 > **覆盖真题**：2024（调研计划）、2023（二选一推荐）、2020（古迹+建议）、2019（提辩题）、2017（教授大纲）、2016（翻译建议）、2011（大学建议）+ 申请信预测。
 
-### A. 建议 / 二选一推荐信（友善档 `Yours, Li Ming`）
+### A. 建议 / 推荐信（统一 1 套普适模具 · 友善档 `Yours, Li Ming`）
 ```text
 Dear [人名],
 
-[Thanks for your email. I am glad that you asked for my advice. / Thank you so much for your warm congratulations!]
-(二选一必加：To be honest, it is hard to choose between [A] and [B], but I would strongly recommend [A].)
-(纯建议写：Based on my experience, I am writing to share two practical suggestions on [主题].)
+[寒暄/反应 1 句：I hope this email finds you well. / Thank you for your warm congratulations! / Congratulations on ...!]
+Based on [your interests / my experience], I am writing to [strongly recommend X and share my reasons / share two practical suggestions on Y].
 
-First, [you can + 原形 / I suggest + doing / it + 动词], which helps you [好处 1]. Second, [you can + 原形 / 完整主谓句], which gives you a great chance to broaden your horizons and [好处 2].
+First, [you can + 原形 / 完整主谓句], which helps you [好处 1]. Second, [you can + 原形 / 完整主谓句], which gives you a good chance to [好处 2] and broaden your horizons.
 
-I hope my advice helps you [make a good choice / make steady progress / enjoy a wonderful trip]. Feel free to write back if you have any questions.
+I hope my advice helps you [make a good choice / make steady progress / enjoy a wonderful trip]. Please feel free to write back if you have any questions, and I would be happy to share more details anytime.
 
 Yours,
 Li Ming
 ```
+- **1 句通杀所有建议与推荐题（彻底抛弃窄场景“二选一专用句”）**：
+  - 推荐活动/景点/书/城市（2023 / 2020 / 预测）：`Based on your interests, I am writing to strongly recommend [推荐对象] and share my reasons with you.`（或 2020 混搭：`...strongly recommend the Great Wall and share two practical suggestions for your visit.`）
+  - 纯建议信（2016 / 2011 / 预测）：`Based on my experience, I am writing to share two practical suggestions on [主题].`
 - **防缺谓语铁律**：`, which` 前必为完整主句，绝不用单独动名词接 `, which`！
 
 ### B. 分步计划 / 演讲大纲 / 提辩题（同样 `First, ... Second, ...`）
 - **第 1 段**：
   - 给搭档（2024）：`I hope this email finds you well. As we are planning [项目], I am writing to share a draft plan and ask for your thoughts.`
-  - 接受教授邀请（2017）：`Thank you very much for your kind invitation to [活动]. I am honored to accept and am writing to outline my presentation for your review.`
+  - 接受教授邀请（2017）：`Thank you very much for your kind invitation to [活动].`（或用 `entrust` 铁搭：`Thank you very much for entrusting me with [doing sth.].`）`I am honored to accept and am writing to outline my presentation for your review.`
   - 教授辩题（2019）：`Thank you for entrusting me with organizing [活动]. I am writing to propose a specific debate topic and outline the arrangements for your review.`
 - **第 2 段**：
-  - 计划/大纲：`I [suggest dividing / plan to divide] [our survey / the talk] into [three / two] clear [steps / parts]. First, [步骤/部分 1], which helps [us carry out our plan efficiently / students learn about ...]. Second / Next, [步骤/部分 2]. [Finally, we can compile all our results into a concise report.]`
+  - 计划/大纲：`I [suggest dividing / plan to divide] [our survey / the talk] into [three / two] clear [steps / parts]. First, [步骤/部分 1（举例用 such as）], which helps [us carry out our plan efficiently / students learn about ...]. Second / Next, [步骤/部分 2（再次举例换 including 防重复）]. [At the end of the talk, there will be a brief question-and-answer session. / Finally, we can compile all our results into a concise report.]`
   - 辩题版：`I would like to propose the topic: "[用引号写简单疑问句?]" This question is closely linked to students' daily lives and allows both sides to share clear views on [维度 1] and [维度 2]. As for the arrangements, the debate will be held in [地点] at [时间].`
 - **第 3 段**：
   - 搭档（`Yours,`）：`Please let me know what you think of this plan and whether we should make any changes. Looking forward to your reply.`

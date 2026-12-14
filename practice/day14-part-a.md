@@ -151,9 +151,18 @@ Li Ming
 > Yours,
 > Li Ming
 
-#### 英文二稿（Draft 2 — 底稿手术清零）
+#### 英文二稿（Draft 2 — 底稿手术清零 · 12/14 复核：原 4 处硬伤 4/4 清零，仅补 1 词 `compare it with`）
 
-> *(待订正)*
+> Dear Jack,
+>
+> Thank you for your warm congratulations on my award in the translation contest! Based on my experience, I am writing to share two practical suggestions on improving translation skills.
+>
+> First, you can translate a short paragraph every day and compare it with a good reference, which helps you maintain your translation skills in your busy life. Second, you can use AI tools to analyze your translations, which gives you a great chance to broaden your horizons and make further improvement. In this way, you can spot your weak points clearly.
+>
+> I hope my advice helps you make steady progress. Feel free to write back if you have any questions.
+>
+> Yours,
+> Li Ming
 
 ---
 
@@ -171,10 +180,149 @@ Li Ming
   - 第 3 段：`Thank you for your guidance. I would appreciate your feedback on whether this outline needs any adjustment.`
 - **10 秒大白话灵感（选自己 100% 会拼的词）**：部分 1 = 传统节日如春节和端午节（`traditional Chinese festivals such as the Spring Festival and the Dragon Boat Festival`）；部分 2 = 传统美食或剪纸（`traditional Chinese food such as dumplings` / `Chinese paper-cutting`）。
 
-#### 英文一稿（Draft 1 — 15 min 纯闭卷）
+#### 英文一稿（Draft 1 — 15 min 纯闭卷 · 正文 116 词 / 总 122 词）
 
-> *(今晚 23:30 填写)*
+> Dear Professor Williams,
+>
+> Thank you very much for your entrusting to give a presentation about Chinese culture to the group of international students. I am honored to accept and am writing to outline my presentation briefly for your review.
+>
+> I plan to divide the talk into two clear parts. First, I will introduce the traditional Chinese festivals such as the Spring Festival and the Dragon Boat Festival, which helps students learn about meaning of these festivals to Chinese. Second, I will focus on traditional handicraft, such as paper cutting. At the end of the talk, there will be a brief question-and-answer session.
+>
+> Thank you for your guidance. I would appreciate your feedback on whether this outline needs any adjustment.
+>
+> Sincerely,
+> Li Ming
 
-#### 英文二稿（Draft 2 — 底稿手术清零）
+#### 英文二稿（Draft 2 — 全闭卷重写复核 ✅ 4/5 清零；随后补重写首段 2 句，补齐 `on Chinese culture` 与 `I am honored to accept`，仅提醒 `and am writing` 勿省第二个 `am`）
 
-> *(待订正)*
+> Dear Professor Williams,
+>
+> Thank you for entrusting me with giving a talk on Chinese culture to the international students. I am honored to accept and am writing to outline my presentation for your review.
+>
+> I plan to divide the talk into two clear parts. First, I will introduce traditional Chinese festivals, such as the Spring Festival and the Dragon Boat Festival, which helps the international students learn about the meaning of these festivals to Chinese people. Second, I will focus on traditional handicrafts, including paper-cutting and tea art. At the end of the talk, there will be a brief question-and-answer session.
+>
+> Thank you for your guidance. I would appreciate your feedback on whether this outline needs any adjustment.
+>
+> Sincerely,
+> Li Ming
+
+---
+
+### 任务 5：2023 年 Part A 真题（二选一推荐 · 隔 14 天零模板闭卷复写）
+
+> **Directions:**
+> An art exhibition and a robot show will both take place on Sunday. Your friend David asks which event he should attend. Write him an email to:
+> 1) recommend one of the two events, and
+> 2) explain your recommendation.
+> *(Write about 100 words. Do not use your own name; use "Li Ming" instead.)*
+
+#### 英文一稿（Draft 1 — 12/14 纯闭卷 · 正文 123 词 / 总 128 词）
+
+> Dear David,
+>
+> I hope this emails finds you well. Thank you for asking me for advices on choosing between the art exhibition and the robot show. I am writing to share my opinion with you.
+>
+> Depending on your interests and the college major, I highly recommend you to attend the robot show. First, given your computer science major, the robot show is a more suitable choice, which helps you to learn about the state of the art technologies. Second, there will be kinds of shows, which gives you a good chance to control a latest robot in person and broaden your horizons.
+>
+> Please feel free to write back if you have any questions, and I would be happy to share more details with you anytime.
+>
+> Yours,
+> Li Ming
+
+#### 英文二稿（Draft 2 — 全新普适模具全篇重写 ✅ 原 7 坑 7/7 清零，仅提醒尾句补 `and` 防逗号粘连）
+
+> Dear David,
+>
+> I hope this email finds you well. Thank you for asking for my advice. Based on your interest, I am writing to strongly recommend the robot show and share my reasons with you.
+>
+> First, given your computer science major, the robot show is a more suitable choice, which helps you learn about state-of-the-art technologies. Second, there will be all kinds of demonstrations, which gives you a great chance to control the latest robot in person and broaden your horizons.
+>
+> Please feel free to write back if you have any questions, and I would be happy to share more details anytime.
+>
+> Yours,
+> Li Ming
+
+---
+
+### 任务 6：2014 年 Part A 真题（未来室友生活习惯 + 咨询建议 · 🥉 第三梯队首次成篇）
+
+> **Directions:**
+> Suppose you are going to study abroad and share an apartment with John, a local student. Write him an email to:
+> 1) tell him about your living habits, and
+> 2) ask for advice about living there.
+> *(Write about 100 words. Do not use your own name; use "Li Ming" instead.)*
+
+#### 英文一稿（Draft 1 — 12/14 纯闭卷 · 正文 128 词 / 总 133 词）
+
+> Dear John,
+>
+> I hope this email finds you well. As we will share an apartment next semester, I am writing to tell you about my living habits and ask you for some practical advice on local life.
+>
+> In my daily living life, I usually get up at 7:00 a.m. and go to bed at 9:00 p.m. , but no warries that I will not bother you if you get up lately. I would love to live in a neat and comfortable environment, which means I also would love to share daily housework with you.
+>
+> Before arriving, I would love to ask for your advice. Could you tell me what I should prepare in advance and how I could fit local life faster? Looking forward to your reply and meeting you soon.
+>
+> Yours,
+> Li Ming
+
+#### 英文二稿（Draft 2 — 全篇重写 ✅ 原 5 坑 5/5 清零；附记重敲 3 处小漏词：`tell you about` / `at 9:00 p.m.` / `if you are still asleep`）
+
+> Dear John,
+>
+> I hope this email finds you well. As we will share an apartment next semester, I am writing to tell you about my living habits and ask for some practical advice on local life.
+>
+> In my daily life, I usually get up at 7:00 a.m. and go to bed at 9:00 p.m., but please do not worry, as I will not disturb you if you are still asleep when I get up. I prefer living in a neat and comfortable environment, so I am happy to share housework with you.
+>
+> Before arriving, I would love to ask for your advice. Could you tell me what to prepare in advance and how to adapt to local life faster? Looking forward to your reply and meeting you soon.
+>
+> Yours,
+> Li Ming
+
+---
+
+### 任务 7：2018 年 Part A 真题（道歉 + 改期 · 礼貌正式档 · ⚪ 低频兜底闭卷复写）
+
+> **Directions:**
+> Suppose you have to cancel your travel plan and will not be able to visit Professor Smith. Write him an email to:
+> 1) apologize and explain the situation, and
+> 2) suggest a future meeting.
+> *(Write about 100 words. Do not use your own name; use "Li Ming" instead.)*
+
+#### 英文一稿（Draft 1 — 12/14 隔 13 天闭卷 · 正文 97 词 / 总 103 词）
+
+> Dear Professor Smith,
+>
+> I hope this email finds you well. I am so sorry that I have to cancel our meeting next week. I am writing to send you my sincere apology and explain the situation.
+>
+> Unfortunately, as my original travel plan conflicts with my brother's wedding, so I have to rearrange my travel plan. I deeply regret if any inconvenience caused. Would you mind rescheduling our meeting for my paper and our group project at 2:00 p.m. on July 15?
+>
+> Please let me know the proper time, thank you for your understanding. I am looking forward to your reply.
+>
+> Sincerely,
+> Li Ming
+
+#### 英文二稿（Draft 2 — 12/14 复核：`regret any inconvenience caused` 与逗号粘连已清零；抓出 3 处关键点并入 12/15 失分点专项：`as ..., which` 无主句 / `from visiting` + `will not be able to` / `reschedule to`）
+
+> Dear Professor Smith,
+>
+> I hope this email finds you well. I am so sorry that I have to cancel my travel plan and will not be able to visit you next week. I am writing to send you my sincere apology and explain the situation.
+>
+> Unfortunately, my original travel plan conflicts with my brother's wedding, which prevents me from visiting you. I deeply regret any inconvenience caused. Would you mind rescheduling our meeting to 2:00 p.m. on July 15 to discuss my paper and our group project?
+>
+> Please let me know a time that works best for you. Thank you for your understanding, and I look forward to your reply.
+>
+> Sincerely,
+> Li Ming
+
+---
+
+### 任务 8：⚪ 2012 投诉 + 2015 Notice 兜底三句闪测（12/14 收官）
+
+- **用户闭卷作答**：
+  1. `As a customer when bought a electronic dictionary in your online shop, I am writing to complain about some annoying hardware issues and ask for a proper solution.`
+  2. `I would be appreciate it if you could provide a replacement or a full refund.`
+  3. `Anyone interested could send a brief self introduction to voluneer@abc.com for signing up before 7:00 p.m. on June 25.`｜顶部标题 `Notice` + 日期｜落款 `Student Union`
+- **收口标准定稿**：
+  1. `As a customer who recently bought an electronic dictionary from your online store, I am writing to complain about some annoying hardware issues and seek a proper solution.`
+  2. `I would appreciate it if you could arrange a replacement or a full refund as soon as possible.`
+  3. `Anyone interested can sign up by sending a brief introduction to volunteer@abc.com before 7:00 p.m. on June 25.`｜顶部 `Notice` + 日期｜落款 `The Student Union`（禁写个人与大学名）

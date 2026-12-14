@@ -699,30 +699,95 @@ export const STUDY_NOTES: StudyNoteItem[] = [
       'First, you can translate a short paragraph `every day` and compare it with a good reference, which helps you maintain your translation skills `in your busy life`.',
     ],
   },
+  {
+    id: 'note-day15-four-prep-to-and-clauses',
+    category: '核心动词与句式',
+    title: '全考研仅 4 个介词 to 秒判法 + 禁 as...so / as..., which 与逗号粘连',
+    dayTag: 'Day 15',
+    summary: '终结“介词 to vs 不定式 to”焦虑，同时锁死 12/14 实战暴露的 4 条高危句法红线。',
+    points: [
+      {
+        label: '1. 全考研只记 4 个介词 to（其余全接动词原形）',
+        content:
+          '① **`look forward to`**（`to your reply and meeting you`）；② **`adapt to`**（`adapt to local life`）；③ **`cater to`**（`cater to different needs`）；④ **`reply to`**（`reply to this email`）。1 秒秒判法：把 `to` 后面换成 `it` 能说通（`look forward to it`）就是介词 `to`（后接名词/`-ing`），说不通（不能说 `want to it`）就是不定式 `to`（后接原形）。',
+      },
+      {
+        label: '2. as 与 because 的边界，以及两条禁叠铁律',
+        content:
+          '小作文交代背景/顺带说明理由放心直接用 **`as`**（仅 `mainly because / not ... but because` 必须用 `because`）。但牢记两条铁律：① **`as / because` 绝对不与 `so` 同句叠用**（二选一）；② **用 `, which` 衔接时句首绝对不加 `as`**，否则双从句导致全句无主句！',
+      },
+      {
+        label: '3. 逗号粘连 + 并列别省 am / will + 宾语从句偷懒大招',
+        content:
+          '两个完整独立句（含祈使句）绝不能只用逗号直连，必用句号或加 `and`（`...any questions, and I would be happy...` / `Please let me know... . Thank you...`）；`I am honored to accept and am writing to...` 勿省第二个 `am`；询问“我该怎么……”直接用 **`what / how + to do`**（`Could you tell me what to prepare and how to adapt to local life faster?`）零陈述语序别扭感。',
+      },
+      {
+        label: '4. 道歉与投诉 4 条铁打搭配',
+        content:
+          '① 致歉 6 词铁块：**`I deeply regret any inconvenience caused.`**（不加 `if`）；② 改期到新时间：**`reschedule our meeting to + 新时间`**；③ 投诉索赔 5 词铁块：**`I would appreciate it if`**（绝不加 `be`）；④ 修饰人用 **`who`**（`As a customer who recently bought ... from your online store`），绝不用 `when`。',
+      },
+    ],
+    examples: [
+      'Could you tell me `what to prepare in advance` and `how to adapt to local life faster`? Looking forward `to your reply and meeting you soon`.',
+      'Unfortunately, my brother\'s wedding conflicts with my schedule, `which prevents me from visiting you`. `I deeply regret any inconvenience caused.`',
+    ],
+  },
+  {
+    id: 'note-day15-vocab-boundaries',
+    category: '词义边界与积累',
+    title: '不可数 -work/advice + routine vs repetitive + 高质感进阶表达',
+    dayTag: 'Day 15',
+    summary: '整理 12/14 实战中亲手打通的词义边界、高质感进阶词块与 4 处高频基础雷区。',
+    points: [
+      {
+        label: '1. -work 家族与 advice 绝对不可数',
+        content:
+          '**`work / housework / homework / coursework / teamwork`** 与 **`advice`** 全都绝对不可数，永远不加 `-s`、不加 `a`；表达可数“各项工作任务/家务/建议条数”改用复数 **`tasks` / `chores` / `suggestions`**（`works` 专指文学艺术名作）。',
+      },
+      {
+        label: '2. 高质感表达精准边界（顺直觉用好词）',
+        content:
+          '① “把人从枯燥重复任务中解放出来并释放生产力”：**`free themselves from repetitive tasks and unleash their productivity`**（`routine tasks` 中性指常规日常工作，`repetitive tasks` 带机械枯燥色彩）；② “XX 意识/需求”拿不准能不能直拼时，万能改 **`growing awareness of ...`** 或 **`growing demand for ...`**（`demand / needs` 介词铁打 **`for`**，不用 `of`）；③ 教授托付锁死 **`for entrusting me with giving a talk`**；二次举例换 **`including`** 避开 `such as` 重复。',
+      },
+      {
+        label: '3. 4 个 1 秒救回的易混词坑',
+        content:
+          '① **`late`**（副词“晚”：`get up late`）vs **`lately`**（副词“最近”）；② **`adapt to / fit into local life`**（裸 `fit` 指尺寸合身）；③ **`Based on`**（基于/考虑到）vs `Depending on`（取决于）；④ **`the latest robots`**（最高级前铁打配 `the` 禁 `a`）与 **`an extra / expensive / electronic`**（元音音素开头铁打用 `an`）。',
+      },
+    ],
+    examples: [
+      'This enables office workers to `unleash their productivity` and `free themselves from repetitive tasks`.',
+      'Thank you for `entrusting me with giving a talk` on Chinese culture; I will focus on traditional handicrafts, `including` paper-cutting and tea art.',
+    ],
+  },
 ]
 
 export const EXAM_SELF_CHECK: StudyNoteItem = {
   id: 'note-self-check',
   category: '考场操作与自检',
   title: '交卷前 2 分钟 4 步自检',
-  dayTag: 'Day 10',
-  summary: '逐项核对主谓与冠词、时态与百分号、动词搭配和拼写。',
+  dayTag: 'Day 15 升级',
+  summary: '逐项核对主谓与冠词、逗号粘连与连词、动词铁搭和倒序拼写。',
   points: [
     {
-      label: '1. 主谓与冠词',
-      content: '扫主谓单复数、单数可数名词的冠词，以及 `own` 前的所有格。',
+      label: '1. 主谓与冠词（高频第一救分口）',
+      content:
+        '扫复数主语配 `are`（`students/residents/workers are`）、元音开头配 `an`（`an extra/expensive/electronic`）、最高级配 `the`（`the latest`）、`the + 名词 + of` 与单数可数不裸奔。',
     },
     {
-      label: '2. 时态与百分号',
-      content: '过去年份的数据句用过去时，逐个核对 `%`。',
+      label: '2. 逗号粘连与连词禁叠',
+      content:
+        '检查两完整句间是否漏了句号或 `and`；严禁 `as/because` 与 `so` 或 `, which` 同句撞车；过去年份数据句用过去时并逐个核对 `%`。',
     },
     {
-      label: '3. 动词搭配',
-      content: '检查常漏的介词或动词形式，如 `stand out for`、`rely heavily on`、`reply to` 和 `suggest doing`。',
+      label: '3. 动词铁搭与 4 个介词 to',
+      content:
+        '查 `recommend + 名词`（不接 `sb. to do`）、`appreciate it if`（不加 `be`）、`from + doing`、`reschedule to`，以及 4 个介词 `to`（`look forward to / adapt to / cater to / reply to`）。',
     },
     {
-      label: '4. 倒序查拼写',
-      content: '从最后一个词往前逐词扫字母，重点查 `business`、`activities` 和 `guidance`。',
+      label: '4. 倒序查拼写与漏词',
+      content:
+        '从最后一个词往前逐词扫字母与小词（`likely` 勿漏 `-ly`、`volunteer` 勿漏 `t`、`worry` 勿拼 `warry`、`this email` 勿加 `-s`、`tell you / at 9:00 / are asleep`）。',
     },
   ],
 }
